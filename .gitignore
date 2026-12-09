@@ -2,3 +2,10 @@ venv/
 .venv/
 __pycache__/
 *.pyc
+scratch/
+data/raw/
+dataset/public/
+.DS_Store
+logs/
+*.docx
+*.pdf
