@@ -220,7 +220,7 @@ def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[s
         cell.width = Inches(col_widths[j])
         set_cell_shading(cell, "1E3A5F")
         set_cell_margins(cell, top=hdr_pad, bottom=hdr_pad, left=48, right=48)
-        cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+        cell.vertical_alignment = WD_ALIGN_VERTICAL.TOP
         p = cell.paragraphs[0]
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
@@ -434,6 +434,7 @@ def build_final_manuscript() -> None:
         t1_rows,
         col_widths=[1.25, 1.0, 0.95, 0.95, 0.92, 0.62, 1.14],
         font_pt=7.3,
+        row_pad=26,
     )
 
     add_heading(doc, "3.3 Exact Feature Mappings, Support Gaps, and Schema Differences", level=2)
@@ -459,8 +460,8 @@ def build_final_manuscript() -> None:
         "Table 2. Canonical 11-feature SI schema mapping and exact empirical non-zero observation rates in each dataset (src/features.py).",
         ["Canonical Feature", "5-Core", "CIC-IDS-2017 (Cleaned)", "UNSW-NB15 (Recon/Normal)", "NF-ToN-IoT-v2"],
         schema_rows,
-        col_widths=[1.15, 0.48, 1.65, 1.75, 1.80],
-        font_pt=7.3,
+        col_widths=[1.12, 0.56, 1.62, 1.98, 1.55],
+        font_pt=7.2,
         footnote="Observed non-constant features: CIC-IDS-2017 = 11; UNSW-NB15 = 6 (5 physical flow metrics + 0.05% sparse RST state); NF-ToN-IoT-v2 = 5 (4 direct + derived duration/pkts)."
     )
 
@@ -479,7 +480,7 @@ def build_final_manuscript() -> None:
     )
     add_figure(doc, FIGS / "fig1_architecture.png",
                "Figure 1. PhantomTrace auditing pipeline connecting public corpora, verified SI normalization, leakage-free temporal/host-disjoint/cross-corpus splits, seven unified models, unsupervised adaptation baselines, and deduplicated cluster/bootstrap statistics.",
-               width_in=6.65)
+               width_in=5.40)
 
     # 5. Primary Benchmark & Inference
     add_heading(doc, "5. Primary Empirical Results, Schema Sensitivity, and Statistical Inference", level=1)
@@ -555,12 +556,12 @@ def build_final_manuscript() -> None:
         "Table 5. Reconciliation of Table 3 point estimates with 1,000-resample 5-seed pooled CIs (time_wise/cross-corpus), 110-IP cluster CIs (host_wise), and deduplicated unique-flow CIs (all 7 models, 5_core).",
         ["Strategy", "Model", "Table 3 MCC", "Pooled/Cluster F1 CI", "Pooled/Cluster MCC CI", "Unique-Flow MCC CI"],
         t5_ci_rows,
-        col_widths=[0.80, 1.04, 0.69, 1.43, 1.44, 1.43],
+        col_widths=[0.72, 0.96, 0.78, 1.45, 1.46, 1.46],
         font_pt=7.0,
         alignments=[
             WD_ALIGN_PARAGRAPH.LEFT,
             WD_ALIGN_PARAGRAPH.LEFT,
-            WD_ALIGN_PARAGRAPH.RIGHT,
+            WD_ALIGN_PARAGRAPH.CENTER,
             WD_ALIGN_PARAGRAPH.LEFT,
             WD_ALIGN_PARAGRAPH.LEFT,
             WD_ALIGN_PARAGRAPH.LEFT,
@@ -583,8 +584,8 @@ def build_final_manuscript() -> None:
         "Table 6. Deduplicated unique-vector Holm-McNemar contingency tests and 110-IP paired Wilcoxon tests (host_wise).",
         ["Strategy", "Model Pair", "Unique Flows", "Dedup χ²", "p_Holm", "Sig (0.05)", "110-IP Wilcoxon"],
         t6_stat_rows,
-        col_widths=[0.80, 1.56, 0.72, 0.64, 0.70, 0.66, 1.75],
-        font_pt=7.0,
+        col_widths=[0.74, 1.44, 0.88, 0.68, 0.66, 0.64, 1.79],
+        font_pt=6.9,
         alignments=[
             WD_ALIGN_PARAGRAPH.LEFT,
             WD_ALIGN_PARAGRAPH.LEFT,
@@ -594,14 +595,15 @@ def build_final_manuscript() -> None:
             WD_ALIGN_PARAGRAPH.CENTER,
             WD_ALIGN_PARAGRAPH.LEFT,
         ],
-        row_pad=30,
+        row_pad=22,
+        keep_together=True,
     )
 
     # 6. Operational Prevalence
     add_heading(doc, "6. Operational Low-Prevalence False-Alarm Audit", level=1)
     add_body(
         doc,
-        "Table 7 presents operational false-alarm volume across 1%, 5%, and 10% subsampled prevalences for all seven models. At 1% next-day prevalence (time_wise), CatBoost limits false volume to 136.3 alerts/10k flows (MCC = 0.8451, Precision@1000 = 0.9536), followed closely by LightGBM (139.1 alerts/10k, MCC = 0.8270). Under 1% IP-disjoint host_wise testing, tree ensembles maintain 383.1–405.0 alerts/10k (XGBoost MCC = 0.4400), whereas SVM (8,442.6/10k), Isolation Forest (8,279.3/10k), and MLP (7,421.3/10k) inundate SOC triage queues (Figure 3)."
+        "Table 7 presents operational false-alarm volume across 1%, 5%, and 10% subsampled prevalences for all seven models. At 1% next-day prevalence (time_wise), CatBoost limits false volume to 136.3 alerts/10k flows (MCC = 0.8451, P@1000 = 0.9536), followed closely by LightGBM (139.1 alerts/10k, MCC = 0.8270). Under 1% IP-disjoint host_wise testing, tree ensembles maintain 383.1–405.0 alerts/10k (XGBoost MCC = 0.4400), whereas SVM (8,442.6/10k), Isolation Forest (8,279.3/10k), and MLP (7,421.3/10k) inundate SOC triage queues (Figure 3)."
     )
     t7_oper_rows = []
     for s in ["time_wise", "host_wise", "unsw_to_cic"]:
