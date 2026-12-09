@@ -391,7 +391,11 @@ def build_all() -> None:
     add_heading(doc, "2. Related Work", level=1)
     add_body(
         doc,
-        "Benchmark datasets—CIC-IDS-2017 [1], UNSW-NB15 [2], and NetFlow-standardized NF-ToN-IoT-v2 [3]—form the backbone of NIDS evaluation. Subsequent audits revealed systematic dataset flaws: Engelen et al. [8] exposed flow termination and labeling defects in CIC-IDS-2017, while Liu et al. [9] quantified error prevalence across CIC benchmarks. Methodologically, Arp et al. [4] and Pendlebury et al. [5] formalized spatial and temporal evaluation bias, while Sommer and Paxson [11], Apruzzese et al. [6], and Catillo et al. [7] showed that high in-domain F1 rarely predicts cross-dataset generalization. On validation rigor, Demšar [12] detailed caveats of rank-based tests across small samples, whereas Efron and Tibshirani [13] and McNemar [14] established bootstrap and paired contingency methods. For distribution shift, Platt [15], Zadrozny and Elkan [16], and Saerens et al. [17] address posterior and prior calibration, whereas CORAL [18] aligns unlabeled target feature covariances directly."
+        "Public NIDS datasets—CIC-IDS-2017 [1], UNSW-NB15 [2], and NetFlow-standardized NF-ToN-IoT-v2 [3]—underpin most supervised and anomaly-based detectors. Subsequent dataset-centric audits uncovered fundamental measurement and design flaws: Engelen et al. [8] identified flow-termination and labeling bugs in CIC-IDS-2017, Liu et al. [9] quantified systemic label and parsing errors across CIC benchmarks, and Flood et al. [28] cataloged recurring design smells across benchmark NIDS corpora. Methodologically, Arp et al. [4] and Pendlebury et al. [5] formalized spatial/temporal evaluation bias, while Sommer and Paxson [11], Apruzzese et al. [6], Catillo et al. [7], Layeghy and Portmann [24], and Cantone et al. [29] demonstrated empirically that near-ceiling in-domain accuracy consistently overstates cross-dataset generalization."
+    )
+    add_body(
+        doc,
+        "Recent defenses pursue three complementary strategies: schema harmonization, representation alignment, and drift adaptation. Sarhan et al. [23, 26] proposed standard NetFlow feature sets and zero-shot generalization protocols, Pai et al. [30] introduced interpretable flow abstraction for cross-technique anomaly detection, and Zeng et al. [31] addressed imbalance and feature redundancy under redundant packet statistics. To mitigate covariate shift across domains without exhaustive target labels, Bertoli et al. [27] investigated stacked-unsupervised federated generalization, Layeghy et al. [25] proposed domain-invariant adversarial alignment (DI-NIDS), and recent works adapt ReCDA representation enhancement [32], concept-drift adaptation loops (CDDA-MD) [33], calibrated Transformer ranking [34], FT-Transformer CORAL extensions [35], and multi-structure domain alignment [36]. Complementing these architectural proposals, PhantomTrace provides a controlled empirical diagnostic isolating SI unit mismatch, duplicate-prevalence entanglement [10], schema-specific saturation, and cluster-aware statistical validation [12, 13, 14] alongside standard calibration and CORAL baselines [15, 16, 17, 18]."
     )
 
     # 3. Canonical Pipeline, Datasets & Splits
@@ -511,9 +515,9 @@ def build_all() -> None:
     add_body(
         doc,
         f"Table 4 resolves both multi-seed interval consistency and duplicate-induced test overconfidence across all seven models. "
-        f"Every 5-seed pooled bootstrap CI strictly brackets its Table 3 mean (e.g., RF time_wise MCC = 0.9532 ∈ [0.9511, 0.9555]; MLP unsw_to_cic MCC = −0.0779 ∈ [−0.0809, −0.0746]; CatBoost vs. IF time_wise deduplicated McNemar across N_uniq = {tw_mc_cb_if['n_unique']:,} unique flows yields χ² = {tw_mc_cb_if['chi2']:.2f}, p_Holm = {tw_mc_cb_if['p_holm']:.2e}). "
-        f"Crucially, on host_wise—where 98.2% of 65,755 flows are exact duplicates originating from just 110 disjoint test source IPs—IP-level cluster bootstrapping yields wide uncertainty intervals (XGBoost MCC = +0.7626, IP-cluster 95% CI [−0.0058, 0.7725]) because scanner volume concentrates heavily on top scanning IPs. "
-        f"Deduplicating to N_uniq = {hw_mc_xg_if['n_unique']:,} unique flow vectors reduces host_wise XGBoost MCC to [0.3060, 0.4199] and shrinks pairwise McNemar χ² to {hw_mc_xg_if['chi2']:.2f} (XGB vs. IF, p_Holm = {hw_mc_xg_if['p_holm']:.2e}). "
+        f"Every 5-seed pooled bootstrap CI strictly brackets its Table 3 mean (e.g., RF time_wise MCC = 0.9532 ∈ [+0.9511, +0.9555]; MLP unsw_to_cic MCC = -0.0779 ∈ [-0.0809, -0.0746]; CatBoost vs. IF time_wise deduplicated McNemar across N_uniq = {tw_mc_cb_if['n_unique']:,} unique flows yields χ² = {tw_mc_cb_if['chi2']:.2f}, p_Holm = {tw_mc_cb_if['p_holm']:.2e}). "
+        f"Crucially, on host_wise—where 98.2% of 65,755 flows are exact duplicates originating from just 110 disjoint test source IPs—IP-level cluster bootstrapping yields wide uncertainty intervals (XGBoost MCC = +0.7626, IP-cluster 95% CI [-0.0058, +0.7725]) because scanner volume concentrates heavily on top scanning IPs. "
+        f"Deduplicating to N_uniq = {hw_mc_xg_if['n_unique']:,} unique flow vectors reduces host_wise XGBoost MCC to [+0.3060, +0.4199] and shrinks pairwise McNemar χ² to {hw_mc_xg_if['chi2']:.2f} (XGB vs. IF, p_Holm = {hw_mc_xg_if['p_holm']:.2e}). "
         f"Across all 110 independent IPs, paired Wilcoxon tests show CatBoost significantly outperforms MLP (p_Holm = {hw_wx_cb_mlp['p_holm']:.2e}) and Isolation Forest (p_Holm = {hw_wx_cb_if['p_holm']:.4f}), whereas CatBoost vs. SVM is not significant at the host level (p_Holm = {hw_wx_cb_svm['p_holm']:.4f}; Supplementary Table S5)."
     )
     t4_rows = []
@@ -533,8 +537,8 @@ def build_all() -> None:
         "Table 4. Reconciliation of Table 3 point estimates with 1,000-resample 5-seed pooled CIs (time_wise/cross-corpus), 110-IP cluster CIs (host_wise), and deduplicated unique-flow CIs (all 7 models, 5_core).",
         ["Strategy", "Model", "Table 3 MCC", "Pooled/Cluster F1 CI", "Pooled/Cluster MCC CI", "Unique-Flow MCC CI"],
         t4_rows,
-        col_widths=[0.90, 1.15, 0.80, 1.32, 1.35, 1.31],
-        font_pt=7.1,
+        col_widths=[0.84, 1.08, 0.72, 1.38, 1.41, 1.40],
+        font_pt=7.0,
     )
 
     # 6. Operational Prevalence
@@ -593,7 +597,7 @@ def build_all() -> None:
     add_heading(doc, "7.2 Schema-Specific Probability Saturation and Distribution Shift", level=2)
     add_body(
         doc,
-        "Table 7 removes all undefined constant-variance artifacts (`Undef (const)` where source SD = 0) and quantifies distribution shifts strictly on non-constant observed pairs alongside 5-seed MLP probability quantiles across both schemas. This reveals two distinct saturation mechanisms: (1) under reverse CIC→UNSW on 5_core (containing zero TCP flags), extreme packet-count (W1 = 0.8252) and packet-size (W1 = 0.7082, flow_bytes max |z| = 160.8) shifts saturate 34.21% of 5-seed MLP probabilities below 10^-6 (23.62% < 10^-12; p25 = 1.22×10^-11, median 1.02×10^-4), whereas on 11_si absent UNSW flags produce negative bias centered at 0.1726 (0.35% < 10^-6); conversely, (2) under forward UNSW→CIC on 11_si, unstandardized unit-scale StandardScaler weights (SD = 1.0) on UNSW's constant zero-imputed variances/flags amplify CIC target variances (~68,653 B^2) to saturate 46.04% of forward 11_si MLP outputs below 10^-6 (vs. only 1.31% on 5_core) (Figure 4a)."
+        "Table 7 removes all undefined constant-variance artifacts (Undef (const) where source or target SD = 0) and quantifies distribution shifts strictly on non-constant observed pairs alongside 5-seed MLP probability quantiles across both schemas. This reveals two distinct saturation mechanisms: (1) under reverse CIC→UNSW on 5_core (containing zero TCP flags), extreme packet-count (W1 = 0.8252) and packet-size (W1 = 0.7082, flow_bytes max |z| = 160.8) shifts saturate 34.21% of 5-seed MLP probabilities below 10^-6 (23.62% < 10^-12; p25 = 1.22×10^-11, median 1.02×10^-4), whereas on 11_si absent UNSW flags produce negative bias centered at 0.1726 (0.35% < 10^-6); conversely, (2) under forward UNSW→CIC on 11_si, unstandardized unit-scale StandardScaler weights (SD = 1.0) on UNSW's constant zero-imputed variances/flags amplify CIC target variances (~68,653 B^2) to saturate 46.04% of forward 11_si MLP outputs below 10^-6 (vs. only 1.31% on 5_core) (Figure 4a)."
     )
     t7_rows = []
     for d in ["cic_to_unsw", "unsw_to_cic"]:
@@ -602,7 +606,7 @@ def build_all() -> None:
             t7_rows.append([d, r["feature"], f"{r['src_mean']:.2f} ± {r['src_std']:.2f}", f"{r['tgt_mean']:.2f} ± {r['tgt_std']:.2f}", w1s, f"{r['ks_statistic']:.4f}"])
     add_table(
         doc,
-        "Table 7. Per-feature distribution shift across CIC-IDS-2017 and UNSW-NB15; standardized W1 is omitted (`Undef`) whenever source or target variance is zero.",
+        "Table 7. Per-feature distribution shift across CIC-IDS-2017 and UNSW-NB15; standardized W1 is omitted (Undef) whenever source or target variance is zero.",
         ["Direction", "Feature", "Source Mean ± SD", "Target Mean ± SD", "Std W1", "KS Stat"],
         t7_rows,
         col_widths=[0.95, 1.32, 1.36, 1.36, 0.98, 0.86],
@@ -647,7 +651,7 @@ def build_all() -> None:
     add_body(
         doc,
         "Across four cross-dataset DoS/DDoS pairs (Figure 5a; full results in Supplementary Tables S1–S4), directional asymmetry persists identically: dos_unsw_to_ton reaches XGBoost MCC = 0.4729 (F1 = 0.6214) and dos_cic_to_ton reaches MLP MCC = 0.4464 (F1 = 0.5777), whereas reverse dos_cic_to_unsw GBDTs fail completely (F1 = 0.0002–0.0029). "
-        "Limitations & Availability: Distinct exporter timeout semantics (e.g., UNSW state vs. CIC flag ratios; ToN duration/pkts interval derivation), single-network next-day temporal scope (15.93 h gap rather than longitudinal enterprise drift), and fixed UNSW training sample budgets (10,000 rows; scaling to full 41.9k rows shifts boundary stability) remain active boundaries. Complete source code (src/, experiments/, scripts/), materialized Parquet splits (splits/), derived feature tables (data/mapped/), compressed predictions (results/), Dockerfile, .zenodo.json, and live tool (tool/) reside on branch paper-benchmark-release of https://github.com/heyiamrachappa/Phantom-Trace (updated local commits ready to sync via push before camera-ready release)."
+        "Limitations & Availability: Distinct exporter timeout semantics (e.g., UNSW state vs. CIC flag ratios; ToN duration/pkts interval derivation), single-network next-day temporal scope (15.93 h gap rather than longitudinal enterprise drift), and fixed UNSW training sample budgets (10,000 rows; scaling to full 41.9k rows shifts boundary stability) remain active boundaries. Complete source code (src/, experiments/, scripts/), materialized Parquet splits (splits/), derived feature tables (data/mapped/), compressed predictions (results/), Dockerfile, .zenodo.json, and live tool (tool/) are maintained on branch paper-benchmark-release of https://github.com/heyiamrachappa/Phantom-Trace."
     )
     add_figure(doc, FIGS / "fig5_dos_and_cleaning_audit.png",
                "Figure 5. (a) DoS/DDoS cross-dataset generalization across CIC, UNSW, and NF-ToN-IoT-v2; (b) persistent UNSW→CIC tree failure across Raw (63.4% dup), Cleaned (39.4% dup), and Unique-Only (0.47% prev) cohorts.",
@@ -668,7 +672,7 @@ def build_all() -> None:
     add_body(doc, "All benchmark code, Parquet split definitions, compressed prediction logs, table/figure builders, and the interactive tool are maintained on the paper-benchmark-release branch of https://github.com/heyiamrachappa/Phantom-Trace. Raw public datasets remain hosted by their original creators [1, 2, 3, 8].", bold_prefix="Data and Code Availability: ")
     add_body(doc, "During the preparation of this manuscript, the author used Google Gemini / Antigravity coding assistant to refactor evaluation scripts, run automated consistency audits across tables and outputs, verify bibliographic metadata, and improve academic clarity. All experiments were executed directly on public datasets and independently reviewed by the author, who takes full responsibility for the publication.", bold_prefix="Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process: ")
 
-    # Verified References [1]-[22]
+    # Verified References [1]-[36]
     add_heading(doc, "References", level=1)
     refs = [
         "[1] I. Sharafaldin, A. H. Lashkari, and A. A. Ghorbani, \"Toward generating a new intrusion detection dataset and intrusion traffic characterization,\" in Proc. Int. Conf. Information Systems Security and Privacy (ICISSP), 2018, pp. 108–116.",
@@ -693,6 +697,20 @@ def build_all() -> None:
         "[20] L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, \"CatBoost: unbiased boosting with categorical features,\" in Advances in Neural Information Processing Systems (NeurIPS), vol. 31, 2018, pp. 6639–6649.",
         "[21] T. Chen and C. Guestrin, \"XGBoost: A scalable tree boosting system,\" in Proc. ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining, 2016, pp. 785–794.",
         "[22] F. T. Liu, K. M. Ting, and Z.-H. Zhou, \"Isolation forest,\" in Proc. IEEE Int. Conf. Data Mining (ICDM), 2008, pp. 413–422.",
+        "[23] M. Sarhan, S. Layeghy, and M. Portmann, \"Evaluating standard feature sets towards increased generalisability and explainability of ML-based network intrusion detection,\" Big Data Research, vol. 30, 100359, 2022.",
+        "[24] S. Layeghy and M. Portmann, \"Explainable cross-domain evaluation of ML-based network intrusion detection systems,\" Computers & Electrical Engineering, vol. 108, 108692, 2023.",
+        "[25] S. Layeghy, M. Baktashmotlagh, and M. Portmann, \"DI-NIDS: Domain invariant network intrusion detection system,\" Knowledge-Based Systems, vol. 273, 110626, 2023.",
+        "[26] M. Sarhan, S. Layeghy, M. Gallagher, and M. Portmann, \"From zero-shot machine learning to zero-day attack detection,\" International Journal of Information Security, vol. 22, no. 4, pp. 947–959, 2023.",
+        "[27] G. de Carvalho Bertoli, L. A. Pereira Junior, O. Saotome, and A. L. dos Santos, \"Generalizing intrusion detection for heterogeneous networks: A stacked-unsupervised federated learning approach,\" Computers & Security, vol. 127, 103106, 2023.",
+        "[28] R. Flood, G. Engelen, D. Aspinall, and L. Desmet, \"Bad design smells in benchmark NIDS datasets,\" in Proc. IEEE 9th European Symp. Security and Privacy (EuroS&P), 2024, pp. 658–675.",
+        "[29] M. Cantone, C. Marrocco, and A. Bria, \"On the cross-dataset generalization of machine learning for network intrusion detection,\" IEEE Access, vol. 12, pp. 144489–144508, 2024.",
+        "[30] H.-T. Pai, Y.-H. Kang, and W.-C. Chung, \"An interpretable generalization mechanism for accurately detecting anomaly and identifying networking intrusion techniques,\" IEEE Trans. Information Forensics and Security, vol. 19, pp. 10302–10313, 2024.",
+        "[31] Z. Zeng, X. Liu, M. Dai, J. Zheng, X. Deng, D. Zeng, and J. Chen, \"Causal genetic network anomaly detection method for imbalanced data and information redundancy,\" IEEE Trans. Network and Service Management, vol. 21, no. 6, pp. 6937–6952, 2024.",
+        "[32] S. Yang, X. Zheng, J. Li, J. Xu, X. Wang, and E. C. H. Ngai, \"ReCDA: Concept drift adaptation with representation enhancement for network intrusion detection,\" in Proc. 30th ACM SIGKDD Conf. Knowledge Discovery and Data Mining (KDD), 2024, pp. 3818–3828.",
+        "[33] S. Cai, H. Tang, J. Chen, Y. Hu, and W. Guo, \"CDDA-MD: An efficient malicious traffic detection method based on concept drift detection and adaptation technique,\" Computers & Security, vol. 148, 104121, 2025.",
+        "[34] C. Xin and K. Xu, \"Cross-dataset Transformer-IDS with calibration and AUC optimization,\" Journal of Cyber Security, vol. 7, pp. 483–503, 2025.",
+        "[35] F. Li, Y. Tao, and L. Qu, \"FT-Transformer-based IoT network attack detection and cross-dataset generalization analysis,\" Electronics, vol. 15, no. 12, Article 2516, 2026.",
+        "[36] Q. Wang, X. Liu, Y. Cheng, Y. Cheng, and B. Zhang, \"A domain adaptation network intrusion detection algorithm based on class-balanced knowledge transfer and multi-structure domain alignment,\" Cluster Computing, vol. 29, no. 8, Article 521, 2026.",
     ]
     for rf in refs:
         p = doc.add_paragraph()

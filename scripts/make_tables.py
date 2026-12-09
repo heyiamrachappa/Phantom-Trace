@@ -420,10 +420,10 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
         "legend.fontsize": 8,
     })
 
-    # Fig 1: Clean PhantomTrace Q1 Evaluation Architecture
-    fig, ax = plt.subplots(figsize=(10.5, 4.2), dpi=300)
+    # Fig 1: Clean PhantomTrace Evaluation Architecture (generous vertical padding so zero top clipping occurs)
+    fig, ax = plt.subplots(figsize=(10.5, 4.4), dpi=300)
     ax.set_xlim(0, 100)
-    ax.set_ylim(0, 42)
+    ax.set_ylim(0, 45)
     ax.axis("off")
 
     def box(x, y, w, h, title, body, fc="#F0F4F8", ec="#1E3A5F"):
@@ -439,28 +439,28 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
         ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", color="#1E3A5F", lw=1.6))
 
     box(1.5, 23, 21, 15, "Public Corpora", "Engelen CIC-IDS-2017\nUNSW-NB15 (Recon & DoS)\nNF-ToN-IoT-v2 (3.38M flows)", fc="#EFF6FF")
-    box(1.5, 4, 21, 14, "Canonical SI & Schema", "Seconds & s^2 Normalization\n5-Core Common-Support\nvs. 11-SI Feature Schema", fc="#ECFEFF")
-    arrow(12.0, 22.4, 12.0, 18.7)
+    box(1.5, 3, 21, 14.5, "Canonical SI & Schema", "Seconds & s^2 Normalization\n5-Core Common-Support\nvs. 11-SI Feature Schema", fc="#ECFEFF")
+    arrow(12.0, 22.3, 12.0, 18.3)
 
-    box(27, 8, 22, 30, "Leakage-Free Splits",
+    box(27, 7, 22, 31, "Leakage-Free Splits",
         "• UNSW → CIC & CIC → UNSW\n• UNSW/CIC → NF-ToN-IoT-v2\n• Next-Day Temporal (15.9h gap)\n• Zero-IP-Overlap Host-Wise\n• DoS / DDoS Generalization\n• 1% / 5% / 10% Operational Grid",
         fc="#FEFCE8", ec="#854D0E")
     arrow(23.2, 30, 26.3, 26)
-    arrow(23.2, 11, 26.3, 18)
+    arrow(23.2, 10.5, 26.3, 17.5)
 
     box(53.0, 23, 22.5, 15, "7 Unified Models (5 Seeds)", "RF, XGBoost, LightGBM,\nCatBoost, Single-Fit SVM,\nIF (val-F1), MLP", fc="#F0FDF4", ec="#166534")
-    box(53.0, 4, 22.5, 14, "Calibration & Adaptation", "Platt, Isotonic, Prev-Adjust,\nUnsupervised Quantile Align\n& Unsupervised CORAL", fc="#FFF7ED", ec="#9A3412")
+    box(53.0, 3, 22.5, 14.5, "Calibration & Adaptation", "Platt, Isotonic, Prev-Adjust,\nUnsupervised Quantile Align\n& Unsupervised CORAL", fc="#FFF7ED", ec="#9A3412")
     arrow(49.7, 27, 52.3, 30)
-    arrow(49.7, 16, 52.3, 11)
+    arrow(49.7, 15.5, 52.3, 10.5)
 
-    box(79.5, 8, 19.0, 30, "Audits & CI Stats",
+    box(79.5, 7, 19.0, 31, "Audits & CI Stats",
         "MCC, BA, FPR,\nAlerts/10k, P@1k\nPooled & Cluster CIs\nDedup McNemar Tests\nW1 & KS Collapse\nAudit",
         fc="#FAF5FF", ec="#6B21A8")
     arrow(76.2, 30, 78.8, 26)
-    arrow(76.2, 11, 78.8, 18)
+    arrow(76.2, 10.5, 78.8, 17.5)
 
-    ax.set_title("PhantomTrace Reproducible Intrusion Detection Auditing Architecture", pad=8)
-    fig.savefig(FIGURES_DIR / "fig1_architecture.png", bbox_inches="tight", dpi=300)
+    ax.text(50, 42.5, "PhantomTrace Reproducible Intrusion Detection Auditing Architecture", ha="center", va="center", fontweight="bold", fontsize=11.0, color="#0F172A")
+    fig.savefig(FIGURES_DIR / "fig1_architecture.png", bbox_inches="tight", pad_inches=0.25, dpi=300)
     plt.close(fig)
 
     # Fig 2: Primary 5-Core MCC across Time-Wise, Host-Wise & Cross-Dataset Strategies
