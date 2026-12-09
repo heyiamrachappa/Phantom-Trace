@@ -1,0 +1,279 @@
+{
+  "all_positive_reference": {
+    "prevalence": 0.38103461541749667,
+    "f1": 0.5518103763131341,
+    "mcc": 0.0,
+    "balanced_accuracy": 0.5,
+    "roc_auc": 0.5,
+    "pr_auc": 0.38103461541749667,
+    "ppr": 1.0,
+    "precision": 0.38103461541749667,
+    "recall": 1.0
+  },
+  "results": {
+    "unsw_to_ton": {
+      "random_forest": {
+        "f1": {
+          "mean": 0.0024,
+          "std": 0.0005
+        },
+        "mcc": {
+          "mean": -0.1251,
+          "std": 0.0255
+        },
+        "balanced_accuracy": {
+          "mean": 0.4785,
+          "std": 0.0075
+        },
+        "roc_auc": {
+          "mean": 0.4723,
+          "std": 0.115
+        },
+        "pr_auc": {
+          "mean": 0.3883,
+          "std": 0.0668
+        },
+        "ppr": {
+          "mean": 0.028,
+          "std": 0.0096
+        }
+      },
+      "xgboost": {
+        "f1": {
+          "mean": 0.7001,
+          "std": 0.0
+        },
+        "mcc": {
+          "mean": 0.5865,
+          "std": 0.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.7656,
+          "std": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.768,
+          "std": 0.0
+        },
+        "pr_auc": {
+          "mean": 0.711,
+          "std": 0.0
+        },
+        "ppr": {
+          "mean": 0.2622,
+          "std": 0.0
+        }
+      },
+      "svm": {
+        "f1": {
+          "mean": 0.5711,
+          "std": 0.0
+        },
+        "mcc": {
+          "mean": 0.1585,
+          "std": 0.0002
+        },
+        "balanced_accuracy": {
+          "mean": 0.5565,
+          "std": 0.0001
+        },
+        "roc_auc": {
+          "mean": 0.3583,
+          "std": 0.0
+        },
+        "pr_auc": {
+          "mean": 0.4202,
+          "std": 0.0
+        },
+        "ppr": {
+          "mean": 0.8604,
+          "std": 0.0001
+        }
+      },
+      "isolation_forest": {
+        "f1": {
+          "mean": 0.5538,
+          "std": 0.0017
+        },
+        "mcc": {
+          "mean": 0.0773,
+          "std": 0.01
+        },
+        "balanced_accuracy": {
+          "mean": 0.523,
+          "std": 0.0036
+        },
+        "roc_auc": {
+          "mean": 0.6124,
+          "std": 0.0797
+        },
+        "pr_auc": {
+          "mean": 0.5021,
+          "std": 0.0915
+        },
+        "ppr": {
+          "mean": 0.9089,
+          "std": 0.0061
+        }
+      },
+      "mlp": {
+        "f1": {
+          "mean": 0.575,
+          "std": 0.0002
+        },
+        "mcc": {
+          "mean": 0.1806,
+          "std": 0.0004
+        },
+        "balanced_accuracy": {
+          "mean": 0.5484,
+          "std": 0.0006
+        },
+        "roc_auc": {
+          "mean": 0.3664,
+          "std": 0.0
+        },
+        "pr_auc": {
+          "mean": 0.3799,
+          "std": 0.0018
+        },
+        "ppr": {
+          "mean": 0.9269,
+          "std": 0.002
+        }
+      }
+    },
+    "cic_to_ton": {
+      "random_forest": {
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "mcc": {
+          "mean": -0.0056,
+          "std": 0.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.4968,
+          "std": 0.0107
+        },
+        "pr_auc": {
+          "mean": 0.3821,
+          "std": 0.0086
+        },
+        "ppr": {
+          "mean": 0.0001,
+          "std": 0.0
+        }
+      },
+      "xgboost": {
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "mcc": {
+          "mean": -0.0056,
+          "std": 0.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.5965,
+          "std": 0.0
+        },
+        "pr_auc": {
+          "mean": 0.4386,
+          "std": 0.0
+        },
+        "ppr": {
+          "mean": 0.0001,
+          "std": 0.0
+        }
+      },
+      "svm": {
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "mcc": {
+          "mean": -0.0032,
+          "std": 0.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.3329,
+          "std": 0.0
+        },
+        "pr_auc": {
+          "mean": 0.412,
+          "std": 0.0
+        },
+        "ppr": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "isolation_forest": {
+        "f1": {
+          "mean": 0.0472,
+          "std": 0.1055
+        },
+        "mcc": {
+          "mean": -0.0153,
+          "std": 0.0302
+        },
+        "balanced_accuracy": {
+          "mean": 0.4941,
+          "std": 0.0133
+        },
+        "roc_auc": {
+          "mean": 0.5154,
+          "std": 0.0826
+        },
+        "pr_auc": {
+          "mean": 0.4169,
+          "std": 0.048
+        },
+        "ppr": {
+          "mean": 0.0448,
+          "std": 0.1002
+        }
+      },
+      "mlp": {
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "mcc": {
+          "mean": -0.0067,
+          "std": 0.0005
+        },
+        "balanced_accuracy": {
+          "mean": 0.4999,
+          "std": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.4553,
+          "std": 0.063
+        },
+        "pr_auc": {
+          "mean": 0.459,
+          "std": 0.0245
+        },
+        "ppr": {
+          "mean": 0.0001,
+          "std": 0.0
+        }
+      }
+    }
+  }
+}

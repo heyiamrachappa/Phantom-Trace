@@ -1,0 +1,6 @@
+Strategy,Model,F1 (11),F1 (20),MCC (11),MCC (20)
+unsw_to_cic,Random Forest,0.5161,0.0803,0.1719,-0.2413
+unsw_to_cic,Isolation Forest,0.0667,0.4427,-0.2025,0.1472
+pcap_wise,Random Forest,0.9923,0.7952,0.8631,0.7096
+pcap_wise,Isolation Forest,0.5962,0.0013,0.5335,0.0009
+pcap_wise,MLP,0.0016,0.1952,-0.0254,-0.0211

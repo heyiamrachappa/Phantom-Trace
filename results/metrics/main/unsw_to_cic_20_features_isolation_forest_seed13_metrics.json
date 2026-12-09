@@ -1,0 +1,71 @@
+{
+  "strategy": "unsw_to_cic",
+  "schema": "20_features",
+  "features_used": [
+    "flow_duration",
+    "flow_packet_count",
+    "flow_bytes",
+    "flow_syn_ratio",
+    "flow_ack_ratio",
+    "flow_rst_ratio",
+    "flow_fin_ratio",
+    "flow_size_mean",
+    "flow_size_var",
+    "flow_interval_mean",
+    "flow_interval_var",
+    "host_port_entropy",
+    "host_dst_entropy",
+    "host_dst_diversity",
+    "host_syn_ratio",
+    "host_failed_flow_ratio",
+    "host_packet_rate",
+    "host_interval_mean",
+    "host_interval_var",
+    "host_packet_size_var"
+  ],
+  "features_count": 20,
+  "model": "isolation_forest",
+  "seed": 13,
+  "train_time_sec": 0.2261,
+  "predict_time_sec": 0.21,
+  "hyperparameters": {
+    "n_jobs": -1,
+    "contamination": 0.1,
+    "random_state": 13
+  },
+  "validation_f1": 0.6147368421052631,
+  "test_metrics": {
+    "accuracy": 0.6006629965074292,
+    "precision": 0.9833851227091128,
+    "recall": 0.5854275467186811,
+    "f1": 0.7339317830435743,
+    "mcc": 0.20359104790370144,
+    "balanced_accuracy": 0.7141137733593406,
+    "ppr": 0.5600781388740899,
+    "roc_auc": 0.8398415456490278,
+    "pr_auc": 0.9739261724624014,
+    "roc_auc_raw_score": 0.8398415456490278,
+    "prevalence": 0.9408038832652578,
+    "confusion_matrix": {
+      "tn": 8428,
+      "fp": 1572,
+      "fn": 65888,
+      "tp": 93042,
+      "matrix": [
+        [
+          8428,
+          1572
+        ],
+        [
+          65888,
+          93042
+        ]
+      ]
+    }
+  },
+  "system_info": {
+    "python_version": "3.14.4",
+    "cpu_count": 16,
+    "ram_gb": 15.9
+  }
+}

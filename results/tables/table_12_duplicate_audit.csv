@@ -1,0 +1,6 @@
+Strategy,Train N,Train dup.,Test N,Test dup.,Test rows also in train,Leakage
+time_wise,7071,51.52%,2021,41.71%,1107,54.77%
+unsw_to_cic,4303,15.59%,168930,93.66%,0,0.00%
+cic_to_unsw,5186,48.92%,5277,14.29%,0,0.00%
+pcap_wise,86,90.70%,168930,93.66%,0,0.00%
+host_wise,70,91.43%,14,78.57%,5,35.71%

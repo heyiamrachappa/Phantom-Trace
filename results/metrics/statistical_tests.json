@@ -1,0 +1,1894 @@
+{
+  "unsw_to_cic": {
+    "accuracy": {
+      "friedman": {
+        "statistic": 16.8,
+        "p_value": 0.002114,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 3.0,
+          "p_value_raw": 0.3125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 1.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 5.0,
+          "p_value_raw": 0.625,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "f1": {
+      "friedman": {
+        "statistic": 16.8,
+        "p_value": 0.002114,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 3.0,
+          "p_value_raw": 0.3125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 1.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 3.0,
+          "p_value_raw": 0.3125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "mcc": {
+      "friedman": {
+        "statistic": 18.08,
+        "p_value": 0.00119,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 2.0,
+          "p_value_raw": 0.1875,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 1.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "roc_auc": {
+      "friedman": {
+        "statistic": 19.04,
+        "p_value": 0.000772,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 7.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "pr_auc": {
+      "friedman": {
+        "statistic": 19.04,
+        "p_value": 0.000772,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 7.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    }
+  },
+  "cic_to_unsw": {
+    "accuracy": {
+      "friedman": {
+        "statistic": 16.0,
+        "p_value": 0.003019,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        }
+      }
+    },
+    "f1": {
+      "friedman": {
+        "statistic": 16.0,
+        "p_value": 0.003019,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        }
+      }
+    },
+    "mcc": {
+      "friedman": {
+        "statistic": 16.0,
+        "p_value": 0.003019,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        }
+      }
+    },
+    "roc_auc": {
+      "friedman": {
+        "statistic": 18.4,
+        "p_value": 0.001031,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 4.0,
+          "p_value_raw": 0.4375,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 1.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        }
+      }
+    },
+    "pr_auc": {
+      "friedman": {
+        "statistic": 19.04,
+        "p_value": 0.000772,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 4.0,
+          "p_value_raw": 0.4375,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        }
+      }
+    }
+  },
+  "time_wise": {
+    "accuracy": {
+      "friedman": {
+        "statistic": 19.7975,
+        "p_value": 0.000548,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "f1": {
+      "friedman": {
+        "statistic": 20.0,
+        "p_value": 0.000499,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "mcc": {
+      "friedman": {
+        "statistic": 19.2,
+        "p_value": 0.000718,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 1.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "roc_auc": {
+      "friedman": {
+        "statistic": 17.12,
+        "p_value": 0.001832,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 3.0,
+          "p_value_raw": 0.3125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 6.0,
+          "p_value_raw": 0.8125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "pr_auc": {
+      "friedman": {
+        "statistic": 17.12,
+        "p_value": 0.001832,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 3.0,
+          "p_value_raw": 0.3125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 6.0,
+          "p_value_raw": 0.75,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    }
+  },
+  "pcap_wise": {
+    "accuracy": {
+      "friedman": {
+        "statistic": 15.84,
+        "p_value": 0.003242,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 3.0,
+          "p_value_raw": 0.3125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 5.0,
+          "p_value_raw": 0.625,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 2.0,
+          "p_value_raw": 0.1875,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        }
+      }
+    },
+    "f1": {
+      "friedman": {
+        "statistic": 14.6531,
+        "p_value": 0.005478,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 3.0,
+          "p_value_raw": 0.3125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 5.0,
+          "p_value_raw": 0.625,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 1.0,
+          "p_value_raw": 0.25,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        }
+      }
+    },
+    "mcc": {
+      "friedman": {
+        "statistic": 16.48,
+        "p_value": 0.002438,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 5.0,
+          "p_value_raw": 0.625,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 5.0,
+          "p_value_raw": 0.625,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 5.0,
+          "p_value_raw": 0.6875,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "roc_auc": {
+      "friedman": {
+        "statistic": 19.36,
+        "p_value": 0.000668,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 1.0,
+          "p_value_raw": 0.125,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "pr_auc": {
+      "friedman": {
+        "statistic": 19.04,
+        "p_value": 0.000772,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 4.0,
+          "p_value_raw": 0.4375,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    }
+  },
+  "host_wise": {
+    "accuracy": {
+      "friedman": {
+        "statistic": null,
+        "p_value": null,
+        "significant_005": false,
+        "note": "identical outputs"
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        }
+      }
+    },
+    "f1": {
+      "friedman": {
+        "statistic": null,
+        "p_value": null,
+        "significant_005": false,
+        "note": "identical outputs"
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        }
+      }
+    },
+    "mcc": {
+      "friedman": {
+        "statistic": null,
+        "p_value": null,
+        "significant_005": false,
+        "note": "identical outputs"
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        }
+      }
+    },
+    "roc_auc": {
+      "friedman": {
+        "statistic": 20.0,
+        "p_value": 0.000499,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    },
+    "pr_auc": {
+      "friedman": {
+        "statistic": 20.0,
+        "p_value": 0.000499,
+        "significant_005": true,
+        "models_compared": [
+          "random_forest",
+          "xgboost",
+          "svm",
+          "isolation_forest",
+          "mlp"
+        ]
+      },
+      "wilcoxon_posthoc": {
+        "random_forest vs xgboost": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "random_forest vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "random_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs svm": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "xgboost vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "svm vs isolation_forest": {
+          "statistic": 0.0,
+          "p_value_raw": 1.0,
+          "p_value_bonferroni": 1.0,
+          "significant_005": false
+        },
+        "svm vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        },
+        "isolation_forest vs mlp": {
+          "statistic": 0.0,
+          "p_value_raw": 0.0625,
+          "p_value_bonferroni": 0.625,
+          "significant_005": false
+        }
+      }
+    }
+  }
+}

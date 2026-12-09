@@ -1,0 +1,587 @@
+{
+  "unsw_to_cic": {
+    "random_forest": [
+      {
+        "feature": "flow_ack_ratio",
+        "permutation_importance_mean": 0.040514,
+        "permutation_importance_std": 0.00194,
+        "tree_importance": 0.001007
+      },
+      {
+        "feature": "flow_interval_mean",
+        "permutation_importance_mean": 0.031018,
+        "permutation_importance_std": 0.013044,
+        "tree_importance": 0.101952
+      },
+      {
+        "feature": "flow_packet_count",
+        "permutation_importance_mean": 0.011807,
+        "permutation_importance_std": 0.003912,
+        "tree_importance": 0.171698
+      },
+      {
+        "feature": "flow_interval_var",
+        "permutation_importance_mean": 0.01078,
+        "permutation_importance_std": 0.002753,
+        "tree_importance": 4e-05
+      },
+      {
+        "feature": "flow_size_var",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_rst_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_fin_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.00024
+      },
+      {
+        "feature": "flow_syn_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.000937
+      },
+      {
+        "feature": "flow_bytes",
+        "permutation_importance_mean": -0.009565,
+        "permutation_importance_std": 0.002492,
+        "tree_importance": 0.261546
+      },
+      {
+        "feature": "flow_size_mean",
+        "permutation_importance_mean": -0.112482,
+        "permutation_importance_std": 0.007912,
+        "tree_importance": 0.33387
+      },
+      {
+        "feature": "flow_duration",
+        "permutation_importance_mean": -0.118682,
+        "permutation_importance_std": 0.006297,
+        "tree_importance": 0.128711
+      }
+    ],
+    "xgboost": [
+      {
+        "feature": "flow_packet_count",
+        "permutation_importance_mean": 0.065897,
+        "permutation_importance_std": 0.004646,
+        "tree_importance": 0.351169
+      },
+      {
+        "feature": "flow_bytes",
+        "permutation_importance_mean": 0.032598,
+        "permutation_importance_std": 0.00697,
+        "tree_importance": 0.078536
+      },
+      {
+        "feature": "flow_interval_var",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_syn_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_size_var",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_fin_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_rst_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_ack_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_interval_mean",
+        "permutation_importance_mean": -0.100083,
+        "permutation_importance_std": 0.008862,
+        "tree_importance": 0.082895
+      },
+      {
+        "feature": "flow_size_mean",
+        "permutation_importance_mean": -0.109344,
+        "permutation_importance_std": 0.008304,
+        "tree_importance": 0.47206
+      },
+      {
+        "feature": "flow_duration",
+        "permutation_importance_mean": -0.109977,
+        "permutation_importance_std": 0.008531,
+        "tree_importance": 0.01534
+      }
+    ],
+    "mlp": [
+      {
+        "feature": "flow_ack_ratio",
+        "permutation_importance_mean": 0.085165,
+        "permutation_importance_std": 0.003301
+      },
+      {
+        "feature": "flow_interval_var",
+        "permutation_importance_mean": 0.04562,
+        "permutation_importance_std": 0.002292
+      },
+      {
+        "feature": "flow_interval_mean",
+        "permutation_importance_mean": 0.019856,
+        "permutation_importance_std": 0.005344
+      },
+      {
+        "feature": "flow_size_mean",
+        "permutation_importance_mean": 0.004178,
+        "permutation_importance_std": 0.001905
+      },
+      {
+        "feature": "flow_packet_count",
+        "permutation_importance_mean": 0.000455,
+        "permutation_importance_std": 1.8e-05
+      },
+      {
+        "feature": "flow_bytes",
+        "permutation_importance_mean": 0.000128,
+        "permutation_importance_std": 5e-06
+      },
+      {
+        "feature": "flow_size_var",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0
+      },
+      {
+        "feature": "flow_rst_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0
+      },
+      {
+        "feature": "flow_syn_ratio",
+        "permutation_importance_mean": -3e-06,
+        "permutation_importance_std": 4e-06
+      },
+      {
+        "feature": "flow_duration",
+        "permutation_importance_mean": -0.000167,
+        "permutation_importance_std": 1.8e-05
+      },
+      {
+        "feature": "flow_fin_ratio",
+        "permutation_importance_mean": -0.007943,
+        "permutation_importance_std": 0.0
+      }
+    ]
+  },
+  "cic_to_unsw": {
+    "random_forest": [
+      {
+        "feature": "flow_packet_count",
+        "permutation_importance_mean": 0.091271,
+        "permutation_importance_std": 0.001334,
+        "tree_importance": 0.057033
+      },
+      {
+        "feature": "flow_size_var",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.093159
+      },
+      {
+        "feature": "flow_interval_var",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.031731
+      },
+      {
+        "feature": "flow_ack_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.074443
+      },
+      {
+        "feature": "flow_size_mean",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.260571
+      },
+      {
+        "feature": "flow_rst_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_fin_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.003748
+      },
+      {
+        "feature": "flow_syn_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.001026
+      },
+      {
+        "feature": "flow_duration",
+        "permutation_importance_mean": -0.003563,
+        "permutation_importance_std": 0.001338,
+        "tree_importance": 0.143035
+      },
+      {
+        "feature": "flow_interval_mean",
+        "permutation_importance_mean": -0.007167,
+        "permutation_importance_std": 0.000914,
+        "tree_importance": 0.051939
+      },
+      {
+        "feature": "flow_bytes",
+        "permutation_importance_mean": -0.05301,
+        "permutation_importance_std": 0.006767,
+        "tree_importance": 0.283316
+      }
+    ],
+    "xgboost": [
+      {
+        "feature": "flow_duration",
+        "permutation_importance_mean": 0.262402,
+        "permutation_importance_std": 0.007797,
+        "tree_importance": 0.012354
+      },
+      {
+        "feature": "flow_interval_mean",
+        "permutation_importance_mean": 0.201699,
+        "permutation_importance_std": 0.003413,
+        "tree_importance": 0.004157
+      },
+      {
+        "feature": "flow_interval_var",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.000803
+      },
+      {
+        "feature": "flow_size_var",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.001096
+      },
+      {
+        "feature": "flow_fin_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.001578
+      },
+      {
+        "feature": "flow_ack_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.232921
+      },
+      {
+        "feature": "flow_rst_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_syn_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 8.4e-05
+      },
+      {
+        "feature": "flow_packet_count",
+        "permutation_importance_mean": -0.014134,
+        "permutation_importance_std": 0.00103,
+        "tree_importance": 0.067894
+      },
+      {
+        "feature": "flow_bytes",
+        "permutation_importance_mean": -0.13442,
+        "permutation_importance_std": 0.003307,
+        "tree_importance": 0.671391
+      },
+      {
+        "feature": "flow_size_mean",
+        "permutation_importance_mean": -0.156417,
+        "permutation_importance_std": 0.003963,
+        "tree_importance": 0.007723
+      }
+    ],
+    "mlp": [
+      {
+        "feature": "flow_packet_count",
+        "permutation_importance_mean": 0.181002,
+        "permutation_importance_std": 0.006156
+      },
+      {
+        "feature": "flow_size_mean",
+        "permutation_importance_mean": 0.077941,
+        "permutation_importance_std": 0.004001
+      },
+      {
+        "feature": "flow_bytes",
+        "permutation_importance_mean": 0.019093,
+        "permutation_importance_std": 0.002853
+      },
+      {
+        "feature": "flow_ack_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0
+      },
+      {
+        "feature": "flow_size_var",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0
+      },
+      {
+        "feature": "flow_interval_var",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0
+      },
+      {
+        "feature": "flow_fin_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0
+      },
+      {
+        "feature": "flow_syn_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0
+      },
+      {
+        "feature": "flow_rst_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0
+      },
+      {
+        "feature": "flow_interval_mean",
+        "permutation_importance_mean": -0.0,
+        "permutation_importance_std": 1e-06
+      },
+      {
+        "feature": "flow_duration",
+        "permutation_importance_mean": -0.000209,
+        "permutation_importance_std": 0.000281
+      }
+    ]
+  },
+  "time_wise": {
+    "random_forest": [
+      {
+        "feature": "flow_ack_ratio",
+        "permutation_importance_mean": 0.008267,
+        "permutation_importance_std": 0.000645,
+        "tree_importance": 0.079315
+      },
+      {
+        "feature": "flow_bytes",
+        "permutation_importance_mean": 0.001066,
+        "permutation_importance_std": 0.000182,
+        "tree_importance": 0.28591
+      },
+      {
+        "feature": "flow_size_mean",
+        "permutation_importance_mean": 0.000657,
+        "permutation_importance_std": 0.000116,
+        "tree_importance": 0.257536
+      },
+      {
+        "feature": "flow_duration",
+        "permutation_importance_mean": 0.000511,
+        "permutation_importance_std": 0.000197,
+        "tree_importance": 0.140162
+      },
+      {
+        "feature": "flow_size_var",
+        "permutation_importance_mean": 0.000254,
+        "permutation_importance_std": 8e-06,
+        "tree_importance": 0.094673
+      },
+      {
+        "feature": "flow_packet_count",
+        "permutation_importance_mean": 0.000155,
+        "permutation_importance_std": 3e-06,
+        "tree_importance": 0.051319
+      },
+      {
+        "feature": "flow_interval_mean",
+        "permutation_importance_mean": 0.000122,
+        "permutation_importance_std": 2.4e-05,
+        "tree_importance": 0.065406
+      },
+      {
+        "feature": "flow_interval_var",
+        "permutation_importance_mean": 6.2e-05,
+        "permutation_importance_std": 7e-06,
+        "tree_importance": 0.0213
+      },
+      {
+        "feature": "flow_fin_ratio",
+        "permutation_importance_mean": 9e-06,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.002883
+      },
+      {
+        "feature": "flow_rst_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_syn_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.001497
+      }
+    ],
+    "xgboost": [
+      {
+        "feature": "flow_bytes",
+        "permutation_importance_mean": 0.054008,
+        "permutation_importance_std": 0.003735,
+        "tree_importance": 0.714023
+      },
+      {
+        "feature": "flow_ack_ratio",
+        "permutation_importance_mean": 0.028307,
+        "permutation_importance_std": 0.002098,
+        "tree_importance": 0.218331
+      },
+      {
+        "feature": "flow_duration",
+        "permutation_importance_mean": 0.006403,
+        "permutation_importance_std": 0.000381,
+        "tree_importance": 0.012684
+      },
+      {
+        "feature": "flow_size_mean",
+        "permutation_importance_mean": 0.000609,
+        "permutation_importance_std": 0.000342,
+        "tree_importance": 0.006552
+      },
+      {
+        "feature": "flow_interval_mean",
+        "permutation_importance_mean": 0.000109,
+        "permutation_importance_std": 9.9e-05,
+        "tree_importance": 0.003898
+      },
+      {
+        "feature": "flow_packet_count",
+        "permutation_importance_mean": 9.6e-05,
+        "permutation_importance_std": 1.8e-05,
+        "tree_importance": 0.03693
+      },
+      {
+        "feature": "flow_size_var",
+        "permutation_importance_mean": 2.9e-05,
+        "permutation_importance_std": 3e-06,
+        "tree_importance": 0.001212
+      },
+      {
+        "feature": "flow_interval_var",
+        "permutation_importance_mean": 2.2e-05,
+        "permutation_importance_std": 1.6e-05,
+        "tree_importance": 0.004757
+      },
+      {
+        "feature": "flow_fin_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.001387
+      },
+      {
+        "feature": "flow_rst_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.0
+      },
+      {
+        "feature": "flow_syn_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0,
+        "tree_importance": 0.000226
+      }
+    ],
+    "mlp": [
+      {
+        "feature": "flow_size_mean",
+        "permutation_importance_mean": 0.267957,
+        "permutation_importance_std": 0.010508
+      },
+      {
+        "feature": "flow_ack_ratio",
+        "permutation_importance_mean": 0.099145,
+        "permutation_importance_std": 0.003529
+      },
+      {
+        "feature": "flow_packet_count",
+        "permutation_importance_mean": 0.070255,
+        "permutation_importance_std": 0.004607
+      },
+      {
+        "feature": "flow_duration",
+        "permutation_importance_mean": 0.027793,
+        "permutation_importance_std": 0.003114
+      },
+      {
+        "feature": "flow_size_var",
+        "permutation_importance_mean": 0.016782,
+        "permutation_importance_std": 0.002234
+      },
+      {
+        "feature": "flow_interval_mean",
+        "permutation_importance_mean": 0.004284,
+        "permutation_importance_std": 0.000505
+      },
+      {
+        "feature": "flow_bytes",
+        "permutation_importance_mean": 0.002355,
+        "permutation_importance_std": 0.000479
+      },
+      {
+        "feature": "flow_interval_var",
+        "permutation_importance_mean": 0.001706,
+        "permutation_importance_std": 0.000657
+      },
+      {
+        "feature": "flow_fin_ratio",
+        "permutation_importance_mean": 0.000106,
+        "permutation_importance_std": 2.1e-05
+      },
+      {
+        "feature": "flow_rst_ratio",
+        "permutation_importance_mean": 0.0,
+        "permutation_importance_std": 0.0
+      },
+      {
+        "feature": "flow_syn_ratio",
+        "permutation_importance_mean": -8e-05,
+        "permutation_importance_std": 0.000163
+      }
+    ]
+  }
+}

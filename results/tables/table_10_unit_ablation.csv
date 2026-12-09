@@ -1,0 +1,11 @@
+Direction,Representation,RF,XGB,SVM,IF,MLP
+UNSW -> CIC,(a) Original,0.5161,0.2270,0.0000,0.0667,0.9946
+UNSW -> CIC,"(b) IAT-only, first pass",0.9851,0.9860,0.0060,0.4465,0.9903
+UNSW -> CIC,(c) IAT mean removed,0.9829,0.9802,0.0000,0.0001,0.9916
+UNSW -> CIC,(d) Complete correction,0.9824,0.9830,0.0060,0.4214,0.9900
+UNSW -> CIC,"(d') IF, default threshold",—,—,—,0.9764,—
+CIC -> UNSW,(a) Original,0.0011,0.0011,0.0011,0.0005,0.0011
+CIC -> UNSW,"(b) IAT-only, first pass",0.0011,0.0011,0.0011,0.0020,0.0974
+CIC -> UNSW,(c) IAT mean removed,0.0011,0.0011,0.0000,0.0007,0.0011
+CIC -> UNSW,(d) Complete correction,0.0011,0.0011,0.0011,0.0032,0.0011
+CIC -> UNSW,"(d') IF, default threshold",—,—,—,0.6598,—

@@ -1,0 +1,6 @@
+Strategy,F1,MCC,ROC-AUC
+unsw_to_cic,16.80 (p = 0.0021),18.08 (p = 0.0012),19.04 (p = 0.0008)
+cic_to_unsw,16.00 (p = 0.0030),16.00 (p = 0.0030),18.40 (p = 0.0010)
+time_wise,20.00 (p = 0.0005),19.20 (p = 0.0007),17.12 (p = 0.0018)
+pcap_wise,14.65 (p = 0.0055),16.48 (p = 0.0024),19.36 (p = 0.0007)
+host_wise,undefined (identical outputs),undefined (identical outputs),20.00 (p = 0.0005)
