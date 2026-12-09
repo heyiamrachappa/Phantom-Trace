@@ -1,7 +1,0 @@
-Setting,Model,Leading features (ΔROC-AUC)
-unsw_to_cic,XGBoost,flow_packet_count +0.0659 (gain 0.351); flow_bytes +0.0326 (gain 0.079)
-unsw_to_cic,MLP,flow_ack_ratio +0.0852; flow_interval_var +0.0456; flow_interval_mean +0.0199; flow_size_mean +0.0042
-cic_to_unsw,XGBoost,flow_duration +0.2624 (gain 0.012); flow_interval_mean +0.2017 (gain 0.004)
-cic_to_unsw,MLP,flow_packet_count +0.1810; flow_size_mean +0.0779; flow_bytes +0.0191
-time_wise,XGBoost,flow_bytes +0.0540 (gain 0.714); flow_ack_ratio +0.0283 (gain 0.218); flow_duration +0.0064 (gain 0.013); flow_size_mean +0.0006 (gain 0.007)
-time_wise,MLP,flow_size_mean +0.2680; flow_ack_ratio +0.0991; flow_packet_count +0.0703; flow_duration +0.0278

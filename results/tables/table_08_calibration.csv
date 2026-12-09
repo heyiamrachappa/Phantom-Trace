@@ -1,0 +1,169 @@
+Direction,Schema,Model,Method,F1,MCC,BA,FPR,Threshold
+unsw_to_cic,5_core,Random Forest,Uncalibrated (τ=0.5),0.0000,-0.3032,0.3891,0.2219,0.5000
+unsw_to_cic,5_core,Random Forest,Platt (τ=0.5),0.0000,-0.2870,0.3991,0.2018,0.5000
+unsw_to_cic,5_core,Random Forest,Isotonic (τ=0.5),0.0000,-0.4021,0.3239,0.3522,0.5000
+unsw_to_cic,5_core,Random Forest,Source-Optimal F1,0.0000,-0.4015,0.3243,0.3513,0.3840
+unsw_to_cic,5_core,Random Forest,Prevalence-Adjusted (Oracle),0.0000,-0.3211,0.3778,0.2445,0.5000
+unsw_to_cic,5_core,Random Forest,Target-Optimal MCC (Oracle),0.5402,0.1461,0.5313,0.9348,0.0154
+unsw_to_cic,5_core,XGBoost,Uncalibrated (τ=0.5),0.0000,-0.2889,0.3980,0.2040,0.5000
+unsw_to_cic,5_core,XGBoost,Platt (τ=0.5),0.0000,-0.2880,0.3986,0.2029,0.5000
+unsw_to_cic,5_core,XGBoost,Isotonic (τ=0.5),0.0000,-0.3050,0.3880,0.2240,0.5000
+unsw_to_cic,5_core,XGBoost,Source-Optimal F1,0.0000,-0.3029,0.3893,0.2213,0.4489
+unsw_to_cic,5_core,XGBoost,Prevalence-Adjusted (Oracle),0.0000,-0.2957,0.3938,0.2124,0.5000
+unsw_to_cic,5_core,XGBoost,Target-Optimal MCC (Oracle),0.6195,0.3802,0.6615,0.6763,0.0279
+unsw_to_cic,5_core,LightGBM,Uncalibrated (τ=0.5),0.0000,-0.3261,0.3746,0.2509,0.5000
+unsw_to_cic,5_core,LightGBM,Platt (τ=0.5),0.0000,-0.3146,0.3819,0.2362,0.5000
+unsw_to_cic,5_core,LightGBM,Isotonic (τ=0.5),0.0000,-0.2404,0.4264,0.1472,0.5000
+unsw_to_cic,5_core,LightGBM,Source-Optimal F1,0.0000,-0.1956,0.4496,0.1007,0.7287
+unsw_to_cic,5_core,LightGBM,Prevalence-Adjusted (Oracle),0.0000,-0.3419,0.3643,0.2714,0.5000
+unsw_to_cic,5_core,LightGBM,Target-Optimal MCC (Oracle),0.6019,0.3392,0.6360,0.7236,0.0320
+unsw_to_cic,5_core,CatBoost,Uncalibrated (τ=0.5),0.0000,-0.3406,0.3651,0.2699,0.5000
+unsw_to_cic,5_core,CatBoost,Platt (τ=0.5),0.0000,-0.3200,0.3784,0.2432,0.5000
+unsw_to_cic,5_core,CatBoost,Isotonic (τ=0.5),0.0000,-0.3087,0.3850,0.2301,0.5000
+unsw_to_cic,5_core,CatBoost,Source-Optimal F1,0.0000,-0.3045,0.3875,0.2250,0.5981
+unsw_to_cic,5_core,CatBoost,Prevalence-Adjusted (Oracle),0.0000,-0.3487,0.3597,0.2806,0.5000
+unsw_to_cic,5_core,CatBoost,Target-Optimal MCC (Oracle),0.5779,0.2772,0.5978,0.8000,0.0286
+unsw_to_cic,5_core,SVM (RBF+Platt),Uncalibrated (τ=0.5),0.6666,0.4733,0.7243,0.5507,0.5000
+unsw_to_cic,5_core,SVM (RBF+Platt),Platt (τ=0.5),0.6724,0.4838,0.7314,0.5366,0.5000
+unsw_to_cic,5_core,SVM (RBF+Platt),Isotonic (τ=0.5),0.6438,0.4300,0.6951,0.6092,0.5000
+unsw_to_cic,5_core,SVM (RBF+Platt),Source-Optimal F1,0.6417,0.4258,0.6922,0.6150,0.3947
+unsw_to_cic,5_core,SVM (RBF+Platt),Prevalence-Adjusted (Oracle),0.6604,0.4617,0.7165,0.5663,0.5000
+unsw_to_cic,5_core,SVM (RBF+Platt),Target-Optimal MCC (Oracle),0.9926,0.9886,0.9956,0.0074,0.9238
+unsw_to_cic,5_core,Isolation Forest,Uncalibrated (τ=0.5),0.0000,-0.3831,0.3368,0.3264,0.5000
+unsw_to_cic,5_core,Isolation Forest,Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+unsw_to_cic,5_core,Isolation Forest,Isotonic (τ=0.5),0.0000,-0.1540,0.4491,0.1018,0.5000
+unsw_to_cic,5_core,Isolation Forest,Source-Optimal F1,0.0000,-0.3795,0.3392,0.3217,0.5001
+unsw_to_cic,5_core,Isolation Forest,Prevalence-Adjusted (Oracle),0.6098,0.3589,0.6473,0.7045,0.5000
+unsw_to_cic,5_core,Isolation Forest,Target-Optimal MCC (Oracle),0.6611,0.4619,0.7171,0.5636,0.4967
+unsw_to_cic,5_core,MLP,Uncalibrated (τ=0.5),0.2579,-0.0779,0.4666,0.4666,0.5000
+unsw_to_cic,5_core,MLP,Platt (τ=0.5),0.2544,-0.0836,0.4627,0.4743,0.5000
+unsw_to_cic,5_core,MLP,Isotonic (τ=0.5),0.2454,-0.0744,0.4689,0.4619,0.5000
+unsw_to_cic,5_core,MLP,Source-Optimal F1,0.2454,-0.0742,0.4691,0.4617,0.5096
+unsw_to_cic,5_core,MLP,Prevalence-Adjusted (Oracle),0.2502,-0.1056,0.4478,0.5042,0.5000
+unsw_to_cic,5_core,MLP,Target-Optimal MCC (Oracle),0.6932,0.4608,0.7079,0.5808,0.2818
+unsw_to_cic,11_si,Random Forest,Uncalibrated (τ=0.5),0.0000,-0.2989,0.3918,0.2164,0.5000
+unsw_to_cic,11_si,Random Forest,Platt (τ=0.5),0.0000,-0.2750,0.4064,0.1873,0.5000
+unsw_to_cic,11_si,Random Forest,Isotonic (τ=0.5),0.0000,-0.4333,0.3030,0.3941,0.5000
+unsw_to_cic,11_si,Random Forest,Source-Optimal F1,0.0000,-0.4333,0.3030,0.3941,0.3560
+unsw_to_cic,11_si,Random Forest,Prevalence-Adjusted (Oracle),0.0000,-0.3187,0.3793,0.2415,0.5000
+unsw_to_cic,11_si,Random Forest,Target-Optimal MCC (Oracle),0.5419,0.1501,0.5348,0.9262,0.0252
+unsw_to_cic,11_si,XGBoost,Uncalibrated (τ=0.5),0.0000,-0.2889,0.3980,0.2040,0.5000
+unsw_to_cic,11_si,XGBoost,Platt (τ=0.5),0.0000,-0.2880,0.3986,0.2029,0.5000
+unsw_to_cic,11_si,XGBoost,Isotonic (τ=0.5),0.0000,-0.3050,0.3880,0.2240,0.5000
+unsw_to_cic,11_si,XGBoost,Source-Optimal F1,0.0000,-0.3029,0.3893,0.2213,0.4489
+unsw_to_cic,11_si,XGBoost,Prevalence-Adjusted (Oracle),0.0000,-0.2957,0.3938,0.2124,0.5000
+unsw_to_cic,11_si,XGBoost,Target-Optimal MCC (Oracle),0.6195,0.3802,0.6615,0.6763,0.0279
+unsw_to_cic,11_si,LightGBM,Uncalibrated (τ=0.5),0.0000,-0.3261,0.3746,0.2509,0.5000
+unsw_to_cic,11_si,LightGBM,Platt (τ=0.5),0.0000,-0.3146,0.3819,0.2362,0.5000
+unsw_to_cic,11_si,LightGBM,Isotonic (τ=0.5),0.0000,-0.2404,0.4264,0.1472,0.5000
+unsw_to_cic,11_si,LightGBM,Source-Optimal F1,0.0000,-0.1956,0.4496,0.1007,0.7287
+unsw_to_cic,11_si,LightGBM,Prevalence-Adjusted (Oracle),0.0000,-0.3419,0.3643,0.2714,0.5000
+unsw_to_cic,11_si,LightGBM,Target-Optimal MCC (Oracle),0.6019,0.3392,0.6360,0.7236,0.0320
+unsw_to_cic,11_si,CatBoost,Uncalibrated (τ=0.5),0.0000,-0.3256,0.3748,0.2504,0.5000
+unsw_to_cic,11_si,CatBoost,Platt (τ=0.5),0.0000,-0.3063,0.3871,0.2258,0.5000
+unsw_to_cic,11_si,CatBoost,Isotonic (τ=0.5),0.0000,-0.3153,0.3808,0.2384,0.5000
+unsw_to_cic,11_si,CatBoost,Source-Optimal F1,0.0000,-0.3135,0.3819,0.2362,0.5457
+unsw_to_cic,11_si,CatBoost,Prevalence-Adjusted (Oracle),0.0000,-0.3345,0.3690,0.2619,0.5000
+unsw_to_cic,11_si,CatBoost,Target-Optimal MCC (Oracle),0.5727,0.2642,0.5890,0.8191,0.0241
+unsw_to_cic,11_si,SVM (RBF+Platt),Uncalibrated (τ=0.5),0.0002,-0.1085,0.4837,0.0328,0.5000
+unsw_to_cic,11_si,SVM (RBF+Platt),Platt (τ=0.5),0.0002,-0.1083,0.4837,0.0327,0.5000
+unsw_to_cic,11_si,SVM (RBF+Platt),Isotonic (τ=0.5),0.0003,-0.1091,0.4835,0.0332,0.5000
+unsw_to_cic,11_si,SVM (RBF+Platt),Source-Optimal F1,0.0003,-0.1091,0.4835,0.0332,0.3974
+unsw_to_cic,11_si,SVM (RBF+Platt),Prevalence-Adjusted (Oracle),0.0003,-0.1085,0.4837,0.0328,0.5000
+unsw_to_cic,11_si,SVM (RBF+Platt),Target-Optimal MCC (Oracle),0.5252,0.0337,0.5016,0.9968,0.1724
+unsw_to_cic,11_si,Isolation Forest,Uncalibrated (τ=0.5),0.0000,-0.3599,0.3511,0.2977,0.5000
+unsw_to_cic,11_si,Isolation Forest,Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+unsw_to_cic,11_si,Isolation Forest,Isotonic (τ=0.5),0.0000,-0.2077,0.4410,0.1179,0.5000
+unsw_to_cic,11_si,Isolation Forest,Source-Optimal F1,0.0000,-0.3196,0.3758,0.2484,0.5006
+unsw_to_cic,11_si,Isolation Forest,Prevalence-Adjusted (Oracle),0.6103,0.3601,0.6481,0.7029,0.5000
+unsw_to_cic,11_si,Isolation Forest,Target-Optimal MCC (Oracle),0.6500,0.4405,0.7026,0.5924,0.4935
+unsw_to_cic,11_si,MLP,Uncalibrated (τ=0.5),0.0004,-0.2646,0.4011,0.1981,0.5000
+unsw_to_cic,11_si,MLP,Platt (τ=0.5),0.0005,-0.2692,0.3982,0.2040,0.5000
+unsw_to_cic,11_si,MLP,Isotonic (τ=0.5),0.0005,-0.2441,0.4157,0.1690,0.5000
+unsw_to_cic,11_si,MLP,Source-Optimal F1,0.0005,-0.2465,0.4140,0.1723,0.4864
+unsw_to_cic,11_si,MLP,Prevalence-Adjusted (Oracle),0.0005,-0.2790,0.3919,0.2165,0.5000
+unsw_to_cic,11_si,MLP,Target-Optimal MCC (Oracle),0.7406,0.5100,0.7569,0.4856,0.0036
+cic_to_unsw,5_core,Random Forest,Uncalibrated (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,Random Forest,Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,Random Forest,Isotonic (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,Random Forest,Source-Optimal F1,0.0000,0.0000,0.5000,0.0000,0.5700
+cic_to_unsw,5_core,Random Forest,Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,Random Forest,Target-Optimal MCC (Oracle),0.3384,0.1658,0.5731,0.1253,0.0089
+cic_to_unsw,5_core,XGBoost,Uncalibrated (τ=0.5),0.0001,0.0024,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,XGBoost,Platt (τ=0.5),0.0001,0.0024,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,XGBoost,Isotonic (τ=0.5),0.0001,0.0024,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,XGBoost,Source-Optimal F1,0.0001,0.0024,0.5000,0.0000,0.8798
+cic_to_unsw,5_core,XGBoost,Prevalence-Adjusted (Oracle),0.0001,0.0024,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,XGBoost,Target-Optimal MCC (Oracle),0.5274,0.3269,0.6547,0.1714,0.0013
+cic_to_unsw,5_core,LightGBM,Uncalibrated (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,LightGBM,Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,LightGBM,Isotonic (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,LightGBM,Source-Optimal F1,0.0000,0.0000,0.5000,0.0000,0.8397
+cic_to_unsw,5_core,LightGBM,Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,LightGBM,Target-Optimal MCC (Oracle),0.5792,0.3030,0.6546,0.5331,0.0000
+cic_to_unsw,5_core,CatBoost,Uncalibrated (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,CatBoost,Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,CatBoost,Isotonic (τ=0.5),0.0000,-0.0015,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,CatBoost,Source-Optimal F1,0.0000,0.0000,0.5000,0.0000,0.5916
+cic_to_unsw,5_core,CatBoost,Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,CatBoost,Target-Optimal MCC (Oracle),0.5429,0.3655,0.6681,0.1410,0.0033
+cic_to_unsw,5_core,SVM (RBF+Platt),Uncalibrated (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,SVM (RBF+Platt),Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,SVM (RBF+Platt),Isotonic (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,SVM (RBF+Platt),Source-Optimal F1,0.0000,0.0000,0.5000,0.0000,0.9775
+cic_to_unsw,5_core,SVM (RBF+Platt),Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,SVM (RBF+Platt),Target-Optimal MCC (Oracle),0.6196,0.4069,0.6944,0.5876,0.0000
+cic_to_unsw,5_core,Isolation Forest,Uncalibrated (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,Isolation Forest,Platt (τ=0.5),0.5282,0.3302,0.6558,0.1678,0.5000
+cic_to_unsw,5_core,Isolation Forest,Isotonic (τ=0.5),0.0003,0.0048,0.5001,0.0000,0.5000
+cic_to_unsw,5_core,Isolation Forest,Source-Optimal F1,0.0003,0.0048,0.5001,0.0000,0.4998
+cic_to_unsw,5_core,Isolation Forest,Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,Isolation Forest,Target-Optimal MCC (Oracle),0.6832,0.5183,0.7674,0.4363,0.4656
+cic_to_unsw,5_core,MLP,Uncalibrated (τ=0.5),0.0001,0.0024,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,MLP,Platt (τ=0.5),0.0001,0.0024,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,MLP,Isotonic (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,MLP,Source-Optimal F1,0.0000,0.0000,0.5000,0.0000,0.9362
+cic_to_unsw,5_core,MLP,Prevalence-Adjusted (Oracle),0.0001,0.0069,0.5000,0.0000,0.5000
+cic_to_unsw,5_core,MLP,Target-Optimal MCC (Oracle),0.7643,0.6464,0.8427,0.2817,0.0008
+cic_to_unsw,11_si,Random Forest,Uncalibrated (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,Random Forest,Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,Random Forest,Isotonic (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,Random Forest,Source-Optimal F1,0.0000,0.0000,0.5000,0.0000,0.5660
+cic_to_unsw,11_si,Random Forest,Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,Random Forest,Target-Optimal MCC (Oracle),0.1081,0.0318,0.5095,0.0853,0.0320
+cic_to_unsw,11_si,XGBoost,Uncalibrated (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,XGBoost,Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,XGBoost,Isotonic (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,XGBoost,Source-Optimal F1,0.0000,0.0000,0.5000,0.0000,0.6438
+cic_to_unsw,11_si,XGBoost,Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,XGBoost,Target-Optimal MCC (Oracle),0.5745,0.3165,0.6313,0.7239,0.0002
+cic_to_unsw,11_si,LightGBM,Uncalibrated (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,LightGBM,Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,LightGBM,Isotonic (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,LightGBM,Source-Optimal F1,0.0000,0.0000,0.5000,0.0000,0.8373
+cic_to_unsw,11_si,LightGBM,Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,LightGBM,Target-Optimal MCC (Oracle),0.4210,0.1229,0.5620,0.3055,0.0000
+cic_to_unsw,11_si,CatBoost,Uncalibrated (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,CatBoost,Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,CatBoost,Isotonic (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,CatBoost,Source-Optimal F1,0.0000,0.0000,0.5000,0.0000,0.7972
+cic_to_unsw,11_si,CatBoost,Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,CatBoost,Target-Optimal MCC (Oracle),0.6393,0.4233,0.7194,0.4046,0.0002
+cic_to_unsw,11_si,SVM (RBF+Platt),Uncalibrated (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,SVM (RBF+Platt),Platt (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,SVM (RBF+Platt),Isotonic (τ=0.5),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,SVM (RBF+Platt),Source-Optimal F1,0.0000,0.0000,0.5000,0.0000,0.9945
+cic_to_unsw,11_si,SVM (RBF+Platt),Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,SVM (RBF+Platt),Target-Optimal MCC (Oracle),0.7085,0.5601,0.7931,0.3861,0.0040
+cic_to_unsw,11_si,Isolation Forest,Uncalibrated (τ=0.5),0.6676,0.4899,0.7501,0.4618,0.5000
+cic_to_unsw,11_si,Isolation Forest,Platt (τ=0.5),0.5170,0.3032,0.6452,0.1908,0.5000
+cic_to_unsw,11_si,Isolation Forest,Isotonic (τ=0.5),0.6432,0.4468,0.7302,0.4125,0.5000
+cic_to_unsw,11_si,Isolation Forest,Source-Optimal F1,0.6646,0.4854,0.7477,0.4678,0.5002
+cic_to_unsw,11_si,Isolation Forest,Prevalence-Adjusted (Oracle),0.0000,0.0000,0.5000,0.0000,0.5000
+cic_to_unsw,11_si,Isolation Forest,Target-Optimal MCC (Oracle),0.6907,0.5271,0.7747,0.4057,0.5023
+cic_to_unsw,11_si,MLP,Uncalibrated (τ=0.5),0.0003,-0.0111,0.4997,0.0007,0.5000
+cic_to_unsw,11_si,MLP,Platt (τ=0.5),0.0003,-0.0111,0.4997,0.0007,0.5000
+cic_to_unsw,11_si,MLP,Isotonic (τ=0.5),0.0002,-0.0066,0.4998,0.0004,0.5000
+cic_to_unsw,11_si,MLP,Source-Optimal F1,0.0002,-0.0066,0.4998,0.0004,0.7058
+cic_to_unsw,11_si,MLP,Prevalence-Adjusted (Oracle),0.0002,-0.0076,0.4998,0.0004,0.5000
+cic_to_unsw,11_si,MLP,Target-Optimal MCC (Oracle),0.7481,0.6220,0.8290,0.3119,0.1965

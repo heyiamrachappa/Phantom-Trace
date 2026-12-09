@@ -1,6 +1,0 @@
-Strategy,Train N,Train Prev,Val N,Test N,Test Prev,All-Positive F1
-time_wise,7071,0.511,1010,2021,0.490,0.658
-unsw_to_cic,4303,0.343,538,168930,0.941,0.969
-cic_to_unsw,5186,0.505,916,5277,0.333,0.500
-pcap_wise,86,0.826,16,168930,0.941,0.969
-host_wise,70,0.900,18,14,0.357,0.526

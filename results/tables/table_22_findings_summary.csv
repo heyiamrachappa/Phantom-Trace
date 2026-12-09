@@ -1,8 +1,0 @@
-Finding,Key evidence,Where
-Transfer is directional,UNSW->CIC MLP F1 0.995 (MCC 0.918); CIC->UNSW all F1 <= 0.0011,Tables 7-8
-Unit mismatch breaks tree models,RF 0.516 -> 0.982; XGB 0.227 -> 0.983,Tables 10-11
-Reverse failure is calibration,Target-optimal MCC up to 0.67,Table 17
-Duplicates inflate scores,54.8% leakage; 93.7% intra-test copies; MLP -> 0.356 on unique,Tables 12-15
-Oracle recoveries are trivial,"SVM and IF Prev-Adj: PPR = 1.000, MCC = 0.000",Table 16
-MLP forward relies on off-support,MCC 0.818 -> 0.394 on 5 core features,Table 19
-Only XGBoost transfers to ToN-IoT,"NF-ToN-IoT-v2 XGB F1 0.700, MCC 0.587",Table 18

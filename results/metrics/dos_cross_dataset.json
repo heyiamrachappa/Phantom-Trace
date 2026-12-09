@@ -1,0 +1,1762 @@
+{
+  "all_positive_reference": {
+    "dos_unsw_to_cic": {
+      "prevalence": 0.3333333333333333,
+      "f1": 0.5,
+      "mcc": 0.0,
+      "balanced_accuracy": 0.5,
+      "fpr": 1.0,
+      "ppr": 1.0,
+      "alerts_per_10k": 10000.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.3333333333333333,
+      "precision": 0.3333333333333333,
+      "recall": 1.0
+    },
+    "dos_cic_to_unsw": {
+      "prevalence": 0.3333333333333333,
+      "f1": 0.5,
+      "mcc": 0.0,
+      "balanced_accuracy": 0.5,
+      "fpr": 1.0,
+      "ppr": 1.0,
+      "alerts_per_10k": 10000.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.3333333333333333,
+      "precision": 0.3333333333333333,
+      "recall": 1.0
+    },
+    "dos_unsw_to_ton": {
+      "prevalence": 0.4,
+      "f1": 0.5714285714285715,
+      "mcc": 0.0,
+      "balanced_accuracy": 0.5,
+      "fpr": 1.0,
+      "ppr": 1.0,
+      "alerts_per_10k": 10000.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.4,
+      "precision": 0.4,
+      "recall": 1.0
+    },
+    "dos_cic_to_ton": {
+      "prevalence": 0.4,
+      "f1": 0.5714285714285715,
+      "mcc": 0.0,
+      "balanced_accuracy": 0.5,
+      "fpr": 1.0,
+      "ppr": 1.0,
+      "alerts_per_10k": 10000.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.4,
+      "precision": 0.4,
+      "recall": 1.0
+    }
+  },
+  "results": {
+    "dos_unsw_to_cic": {
+      "5_core": {
+        "random_forest": {
+          "f1": {
+            "mean": 0.3252,
+            "std": 0.0275
+          },
+          "mcc": {
+            "mean": -0.0405,
+            "std": 0.0542
+          },
+          "balanced_accuracy": {
+            "mean": 0.4791,
+            "std": 0.028
+          },
+          "roc_auc": {
+            "mean": 0.498,
+            "std": 0.0141
+          },
+          "pr_auc": {
+            "mean": 0.3326,
+            "std": 0.0148
+          },
+          "fpr": {
+            "mean": 0.3849,
+            "std": 0.0372
+          },
+          "ppr": {
+            "mean": 0.3709,
+            "std": 0.0201
+          }
+        },
+        "xgboost": {
+          "f1": {
+            "mean": 0.3179,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0949,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4501,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.4098,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.2829,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.4641,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.4308,
+            "std": 0.0
+          }
+        },
+        "lightgbm": {
+          "f1": {
+            "mean": 0.3201,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.1099,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4419,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.4865,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.3046,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.4955,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.4568,
+            "std": 0.0
+          }
+        },
+        "catboost": {
+          "f1": {
+            "mean": 0.5685,
+            "std": 0.0417
+          },
+          "mcc": {
+            "mean": 0.2841,
+            "std": 0.0832
+          },
+          "balanced_accuracy": {
+            "mean": 0.6483,
+            "std": 0.0434
+          },
+          "roc_auc": {
+            "mean": 0.6927,
+            "std": 0.0702
+          },
+          "pr_auc": {
+            "mean": 0.4712,
+            "std": 0.076
+          },
+          "fpr": {
+            "mean": 0.4879,
+            "std": 0.0329
+          },
+          "ppr": {
+            "mean": 0.5868,
+            "std": 0.0135
+          }
+        },
+        "svm": {
+          "f1": {
+            "mean": 0.0375,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.3454,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.3433,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.1362,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.2053,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.3458,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.2413,
+            "std": 0.0
+          }
+        },
+        "isolation_forest": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0573,
+            "std": 0.0639
+          },
+          "balanced_accuracy": {
+            "mean": 0.4905,
+            "std": 0.0149
+          },
+          "roc_auc": {
+            "mean": 0.2126,
+            "std": 0.0153
+          },
+          "pr_auc": {
+            "mean": 0.2265,
+            "std": 0.0027
+          },
+          "fpr": {
+            "mean": 0.0189,
+            "std": 0.0298
+          },
+          "ppr": {
+            "mean": 0.0126,
+            "std": 0.0198
+          }
+        },
+        "mlp": {
+          "f1": {
+            "mean": 0.0972,
+            "std": 0.0048
+          },
+          "mcc": {
+            "mean": -0.1668,
+            "std": 0.0475
+          },
+          "balanced_accuracy": {
+            "mean": 0.4344,
+            "std": 0.0234
+          },
+          "roc_auc": {
+            "mean": 0.1955,
+            "std": 0.0573
+          },
+          "pr_auc": {
+            "mean": 0.2178,
+            "std": 0.0101
+          },
+          "fpr": {
+            "mean": 0.2028,
+            "std": 0.0489
+          },
+          "ppr": {
+            "mean": 0.1591,
+            "std": 0.0333
+          }
+        }
+      },
+      "11_si": {
+        "random_forest": {
+          "f1": {
+            "mean": 0.31,
+            "std": 0.0469
+          },
+          "mcc": {
+            "mean": -0.0424,
+            "std": 0.0699
+          },
+          "balanced_accuracy": {
+            "mean": 0.4786,
+            "std": 0.0351
+          },
+          "roc_auc": {
+            "mean": 0.5086,
+            "std": 0.0375
+          },
+          "pr_auc": {
+            "mean": 0.3359,
+            "std": 0.0274
+          },
+          "fpr": {
+            "mean": 0.3574,
+            "std": 0.0312
+          },
+          "ppr": {
+            "mean": 0.3432,
+            "std": 0.0193
+          }
+        },
+        "xgboost": {
+          "f1": {
+            "mean": 0.3179,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0949,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4501,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.4098,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.2829,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.4641,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.4308,
+            "std": 0.0
+          }
+        },
+        "lightgbm": {
+          "f1": {
+            "mean": 0.3201,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.1099,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4419,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.4865,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.3046,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.4955,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.4568,
+            "std": 0.0
+          }
+        },
+        "catboost": {
+          "f1": {
+            "mean": 0.4874,
+            "std": 0.1291
+          },
+          "mcc": {
+            "mean": 0.1611,
+            "std": 0.1951
+          },
+          "balanced_accuracy": {
+            "mean": 0.5854,
+            "std": 0.1028
+          },
+          "roc_auc": {
+            "mean": 0.6096,
+            "std": 0.1172
+          },
+          "pr_auc": {
+            "mean": 0.4026,
+            "std": 0.0928
+          },
+          "fpr": {
+            "mean": 0.4534,
+            "std": 0.0518
+          },
+          "ppr": {
+            "mean": 0.5103,
+            "std": 0.0624
+          }
+        },
+        "svm": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0214,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4993,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.529,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.3478,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0014,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0009,
+            "std": 0.0
+          }
+        },
+        "isolation_forest": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0283,
+            "std": 0.0338
+          },
+          "balanced_accuracy": {
+            "mean": 0.4974,
+            "std": 0.0036
+          },
+          "roc_auc": {
+            "mean": 0.2235,
+            "std": 0.0121
+          },
+          "pr_auc": {
+            "mean": 0.2275,
+            "std": 0.0027
+          },
+          "fpr": {
+            "mean": 0.0051,
+            "std": 0.0072
+          },
+          "ppr": {
+            "mean": 0.0034,
+            "std": 0.0048
+          }
+        },
+        "mlp": {
+          "f1": {
+            "mean": 0.1288,
+            "std": 0.2804
+          },
+          "mcc": {
+            "mean": 0.0562,
+            "std": 0.2072
+          },
+          "balanced_accuracy": {
+            "mean": 0.5392,
+            "std": 0.0944
+          },
+          "roc_auc": {
+            "mean": 0.2549,
+            "std": 0.3464
+          },
+          "pr_auc": {
+            "mean": 0.395,
+            "std": 0.1602
+          },
+          "fpr": {
+            "mean": 0.1177,
+            "std": 0.246
+          },
+          "ppr": {
+            "mean": 0.1438,
+            "std": 0.3089
+          }
+        }
+      }
+    },
+    "dos_cic_to_unsw": {
+      "5_core": {
+        "random_forest": {
+          "f1": {
+            "mean": 0.0002,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0145,
+            "std": 0.0015
+          },
+          "balanced_accuracy": {
+            "mean": 0.4996,
+            "std": 0.0001
+          },
+          "roc_auc": {
+            "mean": 0.362,
+            "std": 0.0378
+          },
+          "pr_auc": {
+            "mean": 0.3115,
+            "std": 0.0022
+          },
+          "fpr": {
+            "mean": 0.0009,
+            "std": 0.0001
+          },
+          "ppr": {
+            "mean": 0.0006,
+            "std": 0.0001
+          }
+        },
+        "xgboost": {
+          "f1": {
+            "mean": 0.0016,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0058,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4998,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.7425,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.6221,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0012,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0011,
+            "std": 0.0
+          }
+        },
+        "lightgbm": {
+          "f1": {
+            "mean": 0.0029,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0098,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4995,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.7387,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.6136,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0024,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0021,
+            "std": 0.0
+          }
+        },
+        "catboost": {
+          "f1": {
+            "mean": 0.001,
+            "std": 0.0001
+          },
+          "mcc": {
+            "mean": 0.0012,
+            "std": 0.0035
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0001
+          },
+          "roc_auc": {
+            "mean": 0.6326,
+            "std": 0.0724
+          },
+          "pr_auc": {
+            "mean": 0.482,
+            "std": 0.0596
+          },
+          "fpr": {
+            "mean": 0.0005,
+            "std": 0.0002
+          },
+          "ppr": {
+            "mean": 0.0005,
+            "std": 0.0001
+          }
+        },
+        "svm": {
+          "f1": {
+            "mean": 0.0697,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0621,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.484,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.4124,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.2878,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0734,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0627,
+            "std": 0.0
+          }
+        },
+        "isolation_forest": {
+          "f1": {
+            "mean": 0.6172,
+            "std": 0.0374
+          },
+          "mcc": {
+            "mean": 0.3813,
+            "std": 0.0768
+          },
+          "balanced_accuracy": {
+            "mean": 0.697,
+            "std": 0.0482
+          },
+          "roc_auc": {
+            "mean": 0.7496,
+            "std": 0.0149
+          },
+          "pr_auc": {
+            "mean": 0.6155,
+            "std": 0.0246
+          },
+          "fpr": {
+            "mean": 0.4082,
+            "std": 0.1674
+          },
+          "ppr": {
+            "mean": 0.5396,
+            "std": 0.1355
+          }
+        },
+        "mlp": {
+          "f1": {
+            "mean": 0.0724,
+            "std": 0.0038
+          },
+          "mcc": {
+            "mean": -0.05,
+            "std": 0.0111
+          },
+          "balanced_accuracy": {
+            "mean": 0.4873,
+            "std": 0.0034
+          },
+          "roc_auc": {
+            "mean": 0.4308,
+            "std": 0.0013
+          },
+          "pr_auc": {
+            "mean": 0.297,
+            "std": 0.0014
+          },
+          "fpr": {
+            "mean": 0.068,
+            "std": 0.0097
+          },
+          "ppr": {
+            "mean": 0.0596,
+            "std": 0.0075
+          }
+        }
+      },
+      "11_si": {
+        "random_forest": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.3345,
+            "std": 0.0244
+          },
+          "pr_auc": {
+            "mean": 0.3098,
+            "std": 0.0025
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "xgboost": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.7415,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.637,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "lightgbm": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.7614,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.642,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "catboost": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.5051,
+            "std": 0.0879
+          },
+          "pr_auc": {
+            "mean": 0.3892,
+            "std": 0.0473
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "svm": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.5328,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.3368,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "isolation_forest": {
+          "f1": {
+            "mean": 0.5673,
+            "std": 0.0133
+          },
+          "mcc": {
+            "mean": 0.2767,
+            "std": 0.0303
+          },
+          "balanced_accuracy": {
+            "mean": 0.6327,
+            "std": 0.0224
+          },
+          "roc_auc": {
+            "mean": 0.7407,
+            "std": 0.0078
+          },
+          "pr_auc": {
+            "mean": 0.617,
+            "std": 0.0124
+          },
+          "fpr": {
+            "mean": 0.621,
+            "std": 0.0778
+          },
+          "ppr": {
+            "mean": 0.7095,
+            "std": 0.0632
+          }
+        },
+        "mlp": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0022,
+            "std": 0.003
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.4646,
+            "std": 0.0725
+          },
+          "pr_auc": {
+            "mean": 0.3058,
+            "std": 0.0331
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0001
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "dos_unsw_to_ton": {
+      "5_core": {
+        "random_forest": {
+          "f1": {
+            "mean": 0.4142,
+            "std": 0.01
+          },
+          "mcc": {
+            "mean": 0.3259,
+            "std": 0.011
+          },
+          "balanced_accuracy": {
+            "mean": 0.6158,
+            "std": 0.0046
+          },
+          "roc_auc": {
+            "mean": 0.7409,
+            "std": 0.0393
+          },
+          "pr_auc": {
+            "mean": 0.6604,
+            "std": 0.0367
+          },
+          "fpr": {
+            "mean": 0.0486,
+            "std": 0.0037
+          },
+          "ppr": {
+            "mean": 0.1413,
+            "std": 0.0042
+          }
+        },
+        "xgboost": {
+          "f1": {
+            "mean": 0.6214,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.4729,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.711,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.7851,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.7429,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0886,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.2574,
+            "std": 0.0
+          }
+        },
+        "lightgbm": {
+          "f1": {
+            "mean": 0.589,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.4411,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.6925,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.8797,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.7791,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0868,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.2408,
+            "std": 0.0
+          }
+        },
+        "catboost": {
+          "f1": {
+            "mean": 0.3211,
+            "std": 0.0465
+          },
+          "mcc": {
+            "mean": -0.2766,
+            "std": 0.2649
+          },
+          "balanced_accuracy": {
+            "mean": 0.3655,
+            "std": 0.1287
+          },
+          "roc_auc": {
+            "mean": 0.3871,
+            "std": 0.0085
+          },
+          "pr_auc": {
+            "mean": 0.4558,
+            "std": 0.0189
+          },
+          "fpr": {
+            "mean": 0.6319,
+            "std": 0.2776
+          },
+          "ppr": {
+            "mean": 0.5243,
+            "std": 0.1747
+          }
+        },
+        "svm": {
+          "f1": {
+            "mean": 0.1004,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0506,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4863,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.8226,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.6631,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0871,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0762,
+            "std": 0.0
+          }
+        },
+        "isolation_forest": {
+          "f1": {
+            "mean": 0.0132,
+            "std": 0.0153
+          },
+          "mcc": {
+            "mean": -0.0725,
+            "std": 0.0474
+          },
+          "balanced_accuracy": {
+            "mean": 0.4884,
+            "std": 0.0073
+          },
+          "roc_auc": {
+            "mean": 0.4173,
+            "std": 0.0063
+          },
+          "pr_auc": {
+            "mean": 0.4833,
+            "std": 0.0129
+          },
+          "fpr": {
+            "mean": 0.0304,
+            "std": 0.017
+          },
+          "ppr": {
+            "mean": 0.0211,
+            "std": 0.0122
+          }
+        },
+        "mlp": {
+          "f1": {
+            "mean": 0.3905,
+            "std": 0.0671
+          },
+          "mcc": {
+            "mean": 0.2934,
+            "std": 0.0732
+          },
+          "balanced_accuracy": {
+            "mean": 0.6041,
+            "std": 0.0285
+          },
+          "roc_auc": {
+            "mean": 0.6441,
+            "std": 0.049
+          },
+          "pr_auc": {
+            "mean": 0.6557,
+            "std": 0.0396
+          },
+          "fpr": {
+            "mean": 0.0567,
+            "std": 0.0213
+          },
+          "ppr": {
+            "mean": 0.14,
+            "std": 0.0262
+          }
+        }
+      },
+      "11_si": {
+        "random_forest": {
+          "f1": {
+            "mean": 0.4169,
+            "std": 0.0208
+          },
+          "mcc": {
+            "mean": 0.3127,
+            "std": 0.0247
+          },
+          "balanced_accuracy": {
+            "mean": 0.6139,
+            "std": 0.0094
+          },
+          "roc_auc": {
+            "mean": 0.7578,
+            "std": 0.0288
+          },
+          "pr_auc": {
+            "mean": 0.6657,
+            "std": 0.0277
+          },
+          "fpr": {
+            "mean": 0.0591,
+            "std": 0.0123
+          },
+          "ppr": {
+            "mean": 0.1502,
+            "std": 0.0124
+          }
+        },
+        "xgboost": {
+          "f1": {
+            "mean": 0.6214,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.4729,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.711,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.7851,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.7429,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0886,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.2574,
+            "std": 0.0
+          }
+        },
+        "lightgbm": {
+          "f1": {
+            "mean": 0.589,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.4411,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.6925,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.8797,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.7791,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0868,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.2408,
+            "std": 0.0
+          }
+        },
+        "catboost": {
+          "f1": {
+            "mean": 0.3505,
+            "std": 0.0796
+          },
+          "mcc": {
+            "mean": -0.1688,
+            "std": 0.3108
+          },
+          "balanced_accuracy": {
+            "mean": 0.4178,
+            "std": 0.1515
+          },
+          "roc_auc": {
+            "mean": 0.4285,
+            "std": 0.0907
+          },
+          "pr_auc": {
+            "mean": 0.4767,
+            "std": 0.0449
+          },
+          "fpr": {
+            "mean": 0.5316,
+            "std": 0.2874
+          },
+          "ppr": {
+            "mean": 0.4658,
+            "std": 0.1674
+          }
+        },
+        "svm": {
+          "f1": {
+            "mean": 0.1016,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.051,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4861,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.8149,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.6536,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0885,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0773,
+            "std": 0.0
+          }
+        },
+        "isolation_forest": {
+          "f1": {
+            "mean": 0.0211,
+            "std": 0.0353
+          },
+          "mcc": {
+            "mean": -0.0722,
+            "std": 0.0524
+          },
+          "balanced_accuracy": {
+            "mean": 0.4902,
+            "std": 0.0085
+          },
+          "roc_auc": {
+            "mean": 0.4181,
+            "std": 0.0037
+          },
+          "pr_auc": {
+            "mean": 0.4859,
+            "std": 0.0107
+          },
+          "fpr": {
+            "mean": 0.0313,
+            "std": 0.0101
+          },
+          "ppr": {
+            "mean": 0.0234,
+            "std": 0.012
+          }
+        },
+        "mlp": {
+          "f1": {
+            "mean": 0.4012,
+            "std": 0.0763
+          },
+          "mcc": {
+            "mean": 0.2874,
+            "std": 0.0635
+          },
+          "balanced_accuracy": {
+            "mean": 0.606,
+            "std": 0.0295
+          },
+          "roc_auc": {
+            "mean": 0.6551,
+            "std": 0.0576
+          },
+          "pr_auc": {
+            "mean": 0.6635,
+            "std": 0.0441
+          },
+          "fpr": {
+            "mean": 0.0672,
+            "std": 0.0157
+          },
+          "ppr": {
+            "mean": 0.152,
+            "std": 0.033
+          }
+        }
+      }
+    },
+    "dos_cic_to_ton": {
+      "5_core": {
+        "random_forest": {
+          "f1": {
+            "mean": 0.0581,
+            "std": 0.0607
+          },
+          "mcc": {
+            "mean": 0.0718,
+            "std": 0.069
+          },
+          "balanced_accuracy": {
+            "mean": 0.5114,
+            "std": 0.0154
+          },
+          "roc_auc": {
+            "mean": 0.5654,
+            "std": 0.0653
+          },
+          "pr_auc": {
+            "mean": 0.5633,
+            "std": 0.0595
+          },
+          "fpr": {
+            "mean": 0.0084,
+            "std": 0.0057
+          },
+          "ppr": {
+            "mean": 0.0176,
+            "std": 0.0162
+          }
+        },
+        "xgboost": {
+          "f1": {
+            "mean": 0.0007,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0253,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.499,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.4448,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.5403,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0024,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0016,
+            "std": 0.0
+          }
+        },
+        "lightgbm": {
+          "f1": {
+            "mean": 0.0016,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0121,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4995,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.2838,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.377,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0017,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0013,
+            "std": 0.0
+          }
+        },
+        "catboost": {
+          "f1": {
+            "mean": 0.0017,
+            "std": 0.0012
+          },
+          "mcc": {
+            "mean": -0.0231,
+            "std": 0.0172
+          },
+          "balanced_accuracy": {
+            "mean": 0.4986,
+            "std": 0.0018
+          },
+          "roc_auc": {
+            "mean": 0.3694,
+            "std": 0.0659
+          },
+          "pr_auc": {
+            "mean": 0.4569,
+            "std": 0.0535
+          },
+          "fpr": {
+            "mean": 0.0036,
+            "std": 0.0042
+          },
+          "ppr": {
+            "mean": 0.0025,
+            "std": 0.0027
+          }
+        },
+        "svm": {
+          "f1": {
+            "mean": 0.0003,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": -0.0446,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.4974,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.8547,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.7535,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0053,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0032,
+            "std": 0.0
+          }
+        },
+        "isolation_forest": {
+          "f1": {
+            "mean": 0.3033,
+            "std": 0.001
+          },
+          "mcc": {
+            "mean": -0.5173,
+            "std": 0.0137
+          },
+          "balanced_accuracy": {
+            "mean": 0.26,
+            "std": 0.0045
+          },
+          "roc_auc": {
+            "mean": 0.3636,
+            "std": 0.0332
+          },
+          "pr_auc": {
+            "mean": 0.4736,
+            "std": 0.0181
+          },
+          "fpr": {
+            "mean": 0.8999,
+            "std": 0.0113
+          },
+          "ppr": {
+            "mean": 0.708,
+            "std": 0.0077
+          }
+        },
+        "mlp": {
+          "f1": {
+            "mean": 0.5777,
+            "std": 0.0069
+          },
+          "mcc": {
+            "mean": 0.4464,
+            "std": 0.0057
+          },
+          "balanced_accuracy": {
+            "mean": 0.6893,
+            "std": 0.0033
+          },
+          "roc_auc": {
+            "mean": 0.7891,
+            "std": 0.01
+          },
+          "pr_auc": {
+            "mean": 0.7247,
+            "std": 0.0057
+          },
+          "fpr": {
+            "mean": 0.0705,
+            "std": 0.0052
+          },
+          "ppr": {
+            "mean": 0.222,
+            "std": 0.0066
+          }
+        }
+      },
+      "11_si": {
+        "random_forest": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.4806,
+            "std": 0.1141
+          },
+          "pr_auc": {
+            "mean": 0.4911,
+            "std": 0.1152
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "xgboost": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.1167,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.2891,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "lightgbm": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.2321,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.3106,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "catboost": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.4478,
+            "std": 0.1559
+          },
+          "pr_auc": {
+            "mean": 0.4924,
+            "std": 0.117
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "svm": {
+          "f1": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mcc": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.5981,
+            "std": 0.0
+          },
+          "pr_auc": {
+            "mean": 0.6304,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ppr": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "isolation_forest": {
+          "f1": {
+            "mean": 0.3048,
+            "std": 0.0042
+          },
+          "mcc": {
+            "mean": -0.5314,
+            "std": 0.0042
+          },
+          "balanced_accuracy": {
+            "mean": 0.2562,
+            "std": 0.0028
+          },
+          "roc_auc": {
+            "mean": 0.336,
+            "std": 0.0109
+          },
+          "pr_auc": {
+            "mean": 0.4497,
+            "std": 0.0129
+          },
+          "fpr": {
+            "mean": 0.9139,
+            "std": 0.0034
+          },
+          "ppr": {
+            "mean": 0.7188,
+            "std": 0.0048
+          }
+        },
+        "mlp": {
+          "f1": {
+            "mean": 0.5249,
+            "std": 0.0804
+          },
+          "mcc": {
+            "mean": 0.4087,
+            "std": 0.0642
+          },
+          "balanced_accuracy": {
+            "mean": 0.6656,
+            "std": 0.0368
+          },
+          "roc_auc": {
+            "mean": 0.6487,
+            "std": 0.1853
+          },
+          "pr_auc": {
+            "mean": 0.6338,
+            "std": 0.1065
+          },
+          "fpr": {
+            "mean": 0.0614,
+            "std": 0.0072
+          },
+          "ppr": {
+            "mean": 0.1939,
+            "std": 0.0365
+          }
+        }
+      }
+    }
+  }
+}

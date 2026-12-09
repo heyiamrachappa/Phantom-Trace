@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Regenerate paper Tables 3-22 (CSV + Markdown) and Figures 2-5 solely from `results/`."""
+"""Regenerate all Q1 PhantomTrace tables (CSV + Markdown) and 300 DPI single-layer PNG figures solely from `results/`."""
+
+from __future__ import annotations
 
 import json
 from pathlib import Path
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.patches as patches
 import numpy as np
 import pandas as pd
 
@@ -14,13 +18,37 @@ RESULTS_DIR = ROOT / "results"
 TABLES_DIR = RESULTS_DIR / "tables"
 FIGURES_DIR = RESULTS_DIR / "figures"
 
+MODEL_ORDER = [
+    "random_forest",
+    "xgboost",
+    "lightgbm",
+    "catboost",
+    "svm",
+    "isolation_forest",
+    "mlp",
+]
+
 MODEL_LABELS = {
-    "mlp": "MLP",
     "random_forest": "Random Forest",
     "xgboost": "XGBoost",
-    "svm": "SVM",
+    "lightgbm": "LightGBM",
+    "catboost": "CatBoost",
+    "svm": "SVM (RBF+Platt)",
     "isolation_forest": "Isolation Forest",
+    "mlp": "MLP",
 }
+
+MODEL_SHORT = {
+    "random_forest": "RF",
+    "xgboost": "XGB",
+    "lightgbm": "LGBM",
+    "catboost": "CatBoost",
+    "svm": "SVM",
+    "isolation_forest": "IF",
+    "mlp": "MLP",
+}
+
+STRAT_ORDER = ["time_wise", "host_wise", "unsw_to_cic", "cic_to_unsw", "unsw_to_ton", "cic_to_ton"]
 
 
 def _load(rel_path: str) -> dict:
@@ -57,411 +85,518 @@ def _write_table(name: str, df: pd.DataFrame, md_sections: list[str], title: str
     md_sections.append(f"### {title}\n\n{_df_to_md(df)}\n")
 
 
-def make_all_tables() -> None:
+def make_all_tables() -> dict:
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
-    splits = _load("unified_splits_report.json")
-    mapping = _load("feature_mapping_report.json")
-    main_all = _load("metrics/main_summary.json")
-    main_res = main_all["results"]
-    main_refs = main_all["all_positive_reference"]
-    stats = _load("metrics/statistical_tests.json")
-    unit_ab = _load("ablation/unit_mismatch_ablation.json")
-    unit_bench = _load("ablation/complete_unit_benchmark.json")
-    dup_audit = _load("metrics/duplicate_audit.json")
-    dup_caps = _load("metrics/duplicate_sensitivity.json")
-    ctrl_prev = _load("metrics/controlled_prevalence.json")
-    calib = _load("calibration/threshold_calibration.json")
-    ton = _load("metrics/third_dataset_ton_iot.json")
-    comm = _load("ablation/common_support.json")
-    imp = _load("shap/feature_importance_summary.json")
+    splits = _load("q1_splits_report.json")
+    prim = _load("metrics/primary_benchmark.json")
+    oper = _load("metrics/operational_prevalence.json")
+    unit_dedup = _load("ablation/unit_cleaning_dedup.json")
+    cal_adapt = _load("calibration/q1_calibration_adaptation.json")
+    dos = _load("metrics/dos_cross_dataset.json")
+    stats = _load("metrics/q1_statistics_and_shift.json")
+    imp = _load("shap/q1_importance.json")
 
-    md = ["# PhantomTrace Regenerated Paper Tables (from `results/`)\n"]
+    md = ["# PhantomTrace Q1 Regenerated Tables (Solely from `results/`)\n"]
 
-    # Table 3: Split construction
-    t3_rows = []
-    for s in ["time_wise", "unsw_to_cic", "cic_to_unsw", "pcap_wise", "host_wise"]:
+    # Table 1: Q1 Dataset Splits
+    t1_rows = []
+    for s in ["time_wise", "host_wise", "unsw_to_cic", "cic_to_unsw", "dos_unsw_to_cic", "dos_cic_to_unsw"]:
         r = splits[s]
         pi = r["test"]["prevalence"]
-        all_pos = (2 * pi) / (1 + pi) if pi > 0 else 0.0
+        all_pos = (2.0 * pi) / (1.0 + pi) if pi > 0 else 0.0
+        extra = "—"
+        if "temporal_gap_hours" in r:
+            extra = f"Overnight gap {r['temporal_gap_hours']:.2f} h"
+        elif "ip_counts" in r:
+            ic = r["ip_counts"]
+            extra = f"IPs tr/va/te={ic['train_ips']}/{ic['val_ips']}/{ic['test_ips']} (overlap={ic['overlap']})"
+        t1_rows.append({
+            "Strategy": s,
+            "Train N (Prev)": f"{r['train']['total']:,} ({r['train']['prevalence']:.3f})",
+            "Val N (Prev)": f"{r['val']['total']:,} ({r['val']['prevalence']:.3f})",
+            "Test N (Prev)": f"{r['test']['total']:,} ({pi:.3f})",
+            "Train/Test Dup %": f"{r['train']['dup_pct_11']:.2f}% / {r['test']['dup_pct_11']:.2f}%",
+            "All-Pos F1": _fmt(all_pos, 4),
+            "Isolation Guarantee": extra,
+        })
+    _write_table("table_01_splits", pd.DataFrame(t1_rows), md, "Table 1: Q1 Split Construction & Isolation")
+
+    # Table 2: Canonical SI Feature Schema & Support
+    schema_specs = [
+        ("flow_duration", "Yes", "Flow Duration (μs → s)", "dur (s)", "FLOW_DURATION_MILLISECONDS (ms → s)"),
+        ("flow_packet_count", "Yes", "Tot Fwd+Bwd Pkts", "spkts + dpkts", "IN_PKTS + OUT_PKTS"),
+        ("flow_bytes", "Yes", "TotLen Fwd+Bwd Pkts", "sbytes + dbytes", "IN_BYTES + OUT_BYTES"),
+        ("flow_size_mean", "Yes", "flow_bytes / flow_packet_count", "flow_bytes / flow_packet_count", "flow_bytes / flow_packet_count"),
+        ("flow_interval_mean", "Yes", "Flow IAT Mean (μs → s)", "0.5*(sinpkt + dinpkt) (ms → s)", "Zero-imputed (absent)"),
+        ("flow_size_var", "No (11_si)", "(Packet Length Std)^2", "Zero-imputed (absent)", "Zero-imputed (absent)"),
+        ("flow_interval_var", "No (11_si)", "(Flow IAT Std)^2 (μs^2 → s^2)", "Zero-imputed (absent)", "Zero-imputed (absent)"),
+        ("flow_fin_ratio", "No (11_si)", "FIN Flag Count / pkts", "state == FIN", "Zero-imputed (TCP_FLAGS mask)"),
+        ("flow_syn_ratio", "No (11_si)", "SYN Flag Count / pkts", "state == SYN", "Zero-imputed (TCP_FLAGS mask)"),
+        ("flow_rst_ratio", "No (11_si)", "RST Flag Count / pkts", "state == RST", "Zero-imputed (TCP_FLAGS mask)"),
+        ("flow_ack_ratio", "No (11_si)", "ACK Flag Count / pkts", "Zero-imputed (absent)", "Zero-imputed (TCP_FLAGS mask)"),
+    ]
+    t2_df = pd.DataFrame(
+        schema_specs,
+        columns=["Canonical SI Feature", "5-Core", "CIC-IDS-2017 Mapping", "UNSW-NB15 Mapping", "NF-ToN-IoT-v2 Mapping"],
+    )
+    _write_table("table_02_feature_schema", t2_df, md, "Table 2: Canonical 11-Feature SI Schema & 5-Core Support")
+
+    # Table 3: Primary 5-Core Benchmark across all 6 strategies
+    t3_rows = []
+    for s in STRAT_ORDER:
+        ref = prim["all_positive_reference"][s]
+        for m in MODEL_ORDER:
+            d = prim["results"][s]["5_core"][m]
+            t3_rows.append({
+                "Strategy": s,
+                "Model": MODEL_LABELS[m],
+                "F1 (mean ± SD)": _fmt_ms(d["f1"], 4),
+                "MCC": _fmt(d["mcc"]["mean"], 4),
+                "BA": _fmt(d["balanced_accuracy"]["mean"], 4),
+                "ROC-AUC": _fmt(d["roc_auc"]["mean"], 4),
+                "FPR": _fmt(d["fpr"]["mean"], 4),
+                "Alerts/10k": f"{d['alerts_per_10k']['mean']:.1f}",
+                "P@1000": _fmt(d["precision_at_1000"]["mean"], 4),
+            })
         t3_rows.append({
             "Strategy": s,
-            "Train N": r["train"]["total"],
-            "Train Prev": _fmt(r["train"]["prevalence"], 3),
-            "Val N": r["val"]["total"],
-            "Test N": r["test"]["total"],
-            "Test Prev": _fmt(pi, 3),
-            "All-Positive F1": _fmt(all_pos, 3),
+            "Model": "All-Positive Reference",
+            "F1 (mean ± SD)": _fmt(ref["f1"], 4),
+            "MCC": "0.0000",
+            "BA": "0.5000",
+            "ROC-AUC": "0.5000",
+            "FPR": "1.0000",
+            "Alerts/10k": "10000.0",
+            "P@1000": _fmt(ref["precision"], 4),
         })
-    _write_table("table_03_splits", pd.DataFrame(t3_rows), md, "Table 3: Split Construction")
+    _write_table("table_03_primary_5core", pd.DataFrame(t3_rows), md, "Table 3: Primary Unit-Corrected 5-Core Common-Support Benchmark")
 
-    # Table 4: Canonical feature mapping
+    # Table 4: 5-Core vs 11-SI Feature Schema Comparison
     t4_rows = []
-    for feat in mapping["canonical_schema"][:11]:
-        t4_rows.append({
-            "Feature": feat,
-            "CIC-IDS-2017": f"{mapping['cic_ids_2017_mapping'][feat]['source_col']} ({mapping['cic_ids_2017_mapping'][feat]['note']})",
-            "UNSW-NB15": f"{mapping['unsw_nb15_mapping'][feat]['source_col']} ({mapping['unsw_nb15_mapping'][feat]['note']})",
-            "NF-ToN-IoT-v2": f"{mapping['ton_iot_mapping'][feat]['source_col']} ({mapping['ton_iot_mapping'][feat]['note']})",
-        })
-    _write_table("table_04_feature_mapping", pd.DataFrame(t4_rows), md, "Table 4: Canonical Flow-Level Features & Units")
+    for s in STRAT_ORDER:
+        for m in MODEL_ORDER:
+            d5 = prim["results"][s]["5_core"][m]
+            d11 = prim["results"][s]["11_si"][m]
+            t4_rows.append({
+                "Strategy": s,
+                "Model": MODEL_LABELS[m],
+                "5-Core F1": _fmt(d5["f1"]["mean"], 4),
+                "11-SI F1": _fmt(d11["f1"]["mean"], 4),
+                "5-Core MCC": _fmt(d5["mcc"]["mean"], 4),
+                "11-SI MCC": _fmt(d11["mcc"]["mean"], 4),
+                "ΔMCC (11−5)": f"{d11['mcc']['mean'] - d5['mcc']['mean']:+.4f}",
+                "5-Core ROC": _fmt(d5["roc_auc"]["mean"], 4),
+                "11-SI ROC": _fmt(d11["roc_auc"]["mean"], 4),
+            })
+    _write_table("table_04_schema_5core_vs_11si", pd.DataFrame(t4_rows), md, "Table 4: Schema Sensitivity — 5-Core vs 11-SI Features")
 
-    # Table 5: Headline forward-transfer (UNSW -> CIC)
+    # Table 5: Operational Low-Prevalence Evaluation (1%, 5%, 10%)
     t5_rows = []
-    for m in ["mlp", "random_forest", "xgboost", "svm", "isolation_forest"]:
-        exp_m = main_res["unsw_to_cic"]["11_features"][m]
-        uni_m = unit_bench["results"]["unsw_to_cic"][m]
-        com_m = comm["unsw_to_cic_5_core"]["models"][m]
-        uniq_m = dup_caps["unsw_to_cic"]["cap_1"]["models"][m]
-        t5_rows.append({
-            "Model": MODEL_LABELS[m],
-            "As exported (F1 / MCC)": f"{exp_m['f1']['mean']:.3f} / {exp_m['mcc']['mean']:.3f}",
-            "Units corrected (F1 / MCC)": f"{uni_m['f1']['mean']:.3f} / {uni_m['mcc']['mean']:.3f}",
-            "Common-support 5 (F1 / MCC)": f"{com_m['f1']['mean']:.3f} / {com_m['mcc']['mean']:.3f}",
-            "Unique flows F1": f"{uniq_m['f1']['mean']:.3f}",
-        })
-    ref_u2c = main_refs["unsw_to_cic"]
-    ref_uniq = dup_caps["unsw_to_cic"]["cap_1"]["all_positive_f1"]
-    t5_rows.append({
-        "Model": "All-positive reference",
-        "As exported (F1 / MCC)": f"{ref_u2c['f1']:.3f} / 0.000",
-        "Units corrected (F1 / MCC)": f"{ref_u2c['f1']:.3f} / 0.000",
-        "Common-support 5 (F1 / MCC)": f"{ref_u2c['f1']:.3f} / 0.000",
-        "Unique flows F1": f"{ref_uniq:.3f}",
-    })
-    _write_table("table_05_headline_forward", pd.DataFrame(t5_rows), md, "Table 5: Headline Forward Transfer (UNSW -> CIC)")
-
-    # Table 6: Temporal holdout (time_wise)
-    t6_rows = []
-    for m in ["random_forest", "xgboost", "mlp", "svm", "isolation_forest"]:
-        r = main_res["time_wise"]["11_features"][m]
-        t6_rows.append({
-            "Model": MODEL_LABELS[m],
-            "F1": _fmt_ms(r["f1"]),
-            "MCC": _fmt_ms(r["mcc"]),
-            "ROC-AUC": _fmt_ms(r["roc_auc"]),
-            "PR-AUC": _fmt_ms(r["pr_auc"]),
-            "Accuracy": _fmt_ms(r["accuracy"]),
-        })
-    rtw = main_refs["time_wise"]
-    t6_rows.append({"Model": "All-positive reference", "F1": _fmt(rtw["f1"], 3), "MCC": "0.000", "ROC-AUC": "0.500", "PR-AUC": _fmt(rtw["pr_auc"], 3), "Accuracy": _fmt(rtw["prevalence"], 3)})
-    _write_table("table_06_temporal_holdout", pd.DataFrame(t6_rows), md, "Table 6: Temporal Holdout (time_wise)")
-
-    # Table 7 & Table 8: Cross-dataset forward and reverse
-    for tbl_id, strat, order in [
-        ("table_07_forward_unsw_to_cic", "unsw_to_cic", ["mlp", "random_forest", "xgboost", "isolation_forest", "svm"]),
-        ("table_08_reverse_cic_to_unsw", "cic_to_unsw", ["random_forest", "xgboost", "svm", "isolation_forest", "mlp"]),
-    ]:
-        rows = []
-        for m in order:
-            r = main_res[strat]["11_features"][m]
-            roc_val = r["roc_auc_raw_score"]["mean"] if (strat == "cic_to_unsw" and m == "svm") else r["roc_auc"]["mean"]
-            rows.append({
-                "Model": MODEL_LABELS[m],
-                "F1": _fmt_ms(r["f1"]),
-                "MCC": _fmt(r["mcc"]["mean"]),
-                "BA": _fmt(r["balanced_accuracy"]["mean"]),
-                "ROC-AUC": _fmt(roc_val),
-                "PPR": _fmt(r["ppr"]["mean"]),
-            })
-        ref = main_refs[strat]
-        rows.append({"Model": "All-positive reference", "F1": _fmt(ref["f1"]), "MCC": "0.0000", "BA": "0.5000", "ROC-AUC": "0.5000", "PPR": "1.0000"})
-        _write_table(tbl_id, pd.DataFrame(rows), md, f"{tbl_id.replace('_', ' ').title()}")
-
-    # Table 9: Omnibus Friedman statistics
-    t9_rows = []
-    for strat in ["unsw_to_cic", "cic_to_unsw", "time_wise", "pcap_wise", "host_wise"]:
-        row = {"Strategy": strat}
-        for met, label in [("f1", "F1"), ("mcc", "MCC"), ("roc_auc", "ROC-AUC")]:
-            fr = stats[strat][met]["friedman"]
-            row[label] = "undefined (identical outputs)" if fr["statistic"] is None else f"{fr['statistic']:.2f} (p = {fr['p_value']:.4f})"
-        t9_rows.append(row)
-    _write_table("table_09_statistics", pd.DataFrame(t9_rows), md, "Table 9: Omnibus Friedman Tests")
-
-    # Table 10: Feature-unit ablation
-    t10_rows = []
-    rep_map = [
-        ("original_raw", "(a) Original"),
-        ("iat_only_first_pass", "(b) IAT-only, first pass"),
-        ("iat_mean_removed", "(c) IAT mean removed"),
-        ("complete_correction", "(d) Complete correction"),
-    ]
-    for direction, dir_lbl in [("unsw_to_cic", "UNSW -> CIC"), ("cic_to_unsw", "CIC -> UNSW")]:
-        for rep_k, rep_lbl in rep_map:
-            row = {"Direction": dir_lbl, "Representation": rep_lbl}
-            for m, col in [("random_forest", "RF"), ("xgboost", "XGB"), ("svm", "SVM"), ("isolation_forest", "IF"), ("mlp", "MLP")]:
-                row[col] = _fmt(unit_ab[direction][rep_k][m]["f1"]["mean"])
-            t10_rows.append(row)
-        t10_rows.append({
-            "Direction": dir_lbl,
-            "Representation": "(d') IF, default threshold",
-            "RF": "—", "XGB": "—", "SVM": "—",
-            "IF": _fmt(unit_ab[direction]["complete_correction_if_zero"]["f1"]["mean"]),
-            "MLP": "—",
-        })
-    _write_table("table_10_unit_ablation", pd.DataFrame(t10_rows), md, "Table 10: Feature-Unit Ablation")
-
-    # Table 11: Complete unit-corrected benchmark
-    t11_rows = []
-    for strat in ["unsw_to_cic", "cic_to_unsw", "pcap_wise", "time_wise"]:
-        for m in ["mlp", "random_forest", "xgboost", "isolation_forest", "svm"]:
-            r = unit_bench["results"][strat][m]
-            t11_rows.append({
-                "Strategy": strat,
-                "Model": MODEL_LABELS[m],
-                "F1": _fmt_ms(r["f1"]),
-                "MCC": _fmt(r["mcc"]["mean"]),
-                "BA": _fmt(r["balanced_accuracy"]["mean"]),
-                "ROC-AUC": _fmt(r["roc_auc"]["mean"]),
-                "PPR": _fmt(r["ppr"]["mean"]),
-            })
-    _write_table("table_11_complete_unit_benchmark", pd.DataFrame(t11_rows), md, "Table 11: Complete Unit-Corrected Benchmark")
-
-    # Table 12: Duplicate & leakage audit
-    t12_rows = []
-    for strat in ["time_wise", "unsw_to_cic", "cic_to_unsw", "pcap_wise", "host_wise"]:
-        d = dup_audit[strat]
-        t12_rows.append({
-            "Strategy": strat,
-            "Train N": d["train_n"],
-            "Train dup.": f"{d['train_dup_pct']:.2f}%",
-            "Test N": d["test_n"],
-            "Test dup.": f"{d['test_dup_pct']:.2f}%",
-            "Test rows also in train": d["test_rows_in_train"],
-            "Leakage": f"{d['leakage_pct']:.2f}%",
-        })
-    _write_table("table_12_duplicate_audit", pd.DataFrame(t12_rows), md, "Table 12: Duplicate & Train-Test Leakage Audit")
-
-    # Table 13: Duplicate caps UNSW -> CIC
-    t13_rows = []
-    cap_labels = [("cap_1", "k <= 1 (unique)"), ("cap_2", "k <= 2"), ("cap_5", "k <= 5"), ("cap_10", "k <= 10"), ("uncapped", "Uncapped")]
-    for ck, cl in cap_labels:
-        d = dup_caps["unsw_to_cic"][ck]
-        row = {"Cap": cl, "Test N": d["test_n"], "Attacks": d["attacks"], "Prev.": _fmt(d["prevalence"], 3)}
-        for m, col in [("random_forest", "RF"), ("xgboost", "XGB"), ("mlp", "MLP"), ("isolation_forest", "IF"), ("svm", "SVM")]:
-            row[col] = _fmt(d["models"][m]["f1"]["mean"])
-        t13_rows.append(row)
-    _write_table("table_13_dup_caps_unsw_to_cic", pd.DataFrame(t13_rows), md, "Table 13: Duplicate-Cap Analysis (UNSW -> CIC)")
-
-    # Table 14: Duplicate caps time_wise & cic_to_unsw
-    t14_rows = []
-    for strat in ["time_wise", "cic_to_unsw"]:
-        for ck, cl in cap_labels:
-            d = dup_caps[strat][ck]
-            row = {"Strategy": strat, "Cap": cl, "Test N": d["test_n"], "Prev.": _fmt(d["prevalence"], 3)}
-            for m, col in [("random_forest", "RF"), ("xgboost", "XGB"), ("mlp", "MLP"), ("isolation_forest", "IF"), ("svm", "SVM")]:
-                row[col] = _fmt(d["models"][m]["f1"]["mean"])
-            t14_rows.append(row)
-    _write_table("table_14_dup_caps_time_and_reverse", pd.DataFrame(t14_rows), md, "Table 14: Duplicate-Cap Analysis (time_wise & CIC -> UNSW)")
-
-    # Table 15: Controlled prevalence
-    t15_rows = []
-    for m in ["random_forest", "xgboost", "mlp", "svm", "isolation_forest"]:
-        t15_rows.append({
-            "Model": MODEL_LABELS[m],
-            "pi=0.941 full (N=168930)": _fmt_ms(ctrl_prev["full_0941"]["models"][m]["f1"]),
-            "pi=0.941 unique (N=2041)": _fmt_ms(ctrl_prev["unique_controlled_0941"]["models"][m]["f1"]),
-            "pi=0.179 unique (N=10711)": _fmt_ms(ctrl_prev["unique_0179"]["models"][m]["f1"]),
-            "pi=0.179 full (N=12184)": _fmt_ms(ctrl_prev["full_controlled_0179"]["models"][m]["f1"]),
-        })
-    _write_table("table_15_controlled_prevalence", pd.DataFrame(t15_rows), md, "Table 15: Controlled-Prevalence Decoupling")
-
-    # Table 16: Calibration UNSW -> CIC
-    t16_rows = []
-    for m in ["svm", "isolation_forest", "xgboost", "random_forest", "mlp"]:
-        cm = calib["results"]["unsw_to_cic"][m]
-        row = {"Model": MODEL_LABELS[m]}
-        for meth, lbl in [
-            ("uncalibrated", "Uncalibrated"), ("platt_fixed05", "Platt"), ("isotonic_fixed05", "Isotonic"),
-            ("source_optimal", "Source-optimal"), ("prevalence_adjusted", "Prev.-adjusted (oracle)"), ("target_optimal_f1", "Target-optimal (oracle)")
-        ]:
-            row[lbl] = f"{cm[meth]['f1']['mean']:.3f} / {cm[meth]['mcc']['mean']:.3f}"
-        t16_rows.append(row)
-    _write_table("table_16_calibration_unsw_to_cic", pd.DataFrame(t16_rows), md, "Table 16: Calibration on UNSW -> CIC (F1 / MCC)")
-
-    # Table 17: Calibration CIC -> UNSW
-    t17_rows = []
-    for m in ["isolation_forest", "mlp", "svm", "xgboost", "random_forest"]:
-        cm = calib["results"]["cic_to_unsw"][m]
-        t17_rows.append({
-            "Model": MODEL_LABELS[m],
-            "Uncal.": _fmt(cm["uncalibrated"]["f1"]["mean"]),
-            "Platt": _fmt(cm["platt_fixed05"]["f1"]["mean"]),
-            "Isotonic": _fmt(cm["isotonic_fixed05"]["f1"]["mean"]),
-            "Source-opt.": _fmt(cm["source_optimal"]["f1"]["mean"]),
-            "Prev.-adj.": _fmt(cm["prevalence_adjusted"]["f1"]["mean"]),
-            "Oracle best F1 (F1 / MCC)": f"{cm['target_optimal_f1']['f1']['mean']:.3f} / {cm['target_optimal_f1']['mcc']['mean']:.3f}",
-            "Oracle best MCC (F1 / MCC)": f"{cm['target_optimal_mcc']['f1']['mean']:.3f} / {cm['target_optimal_mcc']['mcc']['mean']:.3f}",
-        })
-    _write_table("table_17_calibration_cic_to_unsw", pd.DataFrame(t17_rows), md, "Table 17: Calibration on CIC -> UNSW")
-
-    # Table 18: Third-dataset NF-ToN-IoT-v2
-    t18_rows = []
-    for dir_k, src_lbl, order in [
-        ("unsw_to_ton", "UNSW-NB15", ["xgboost", "mlp", "svm", "isolation_forest", "random_forest"]),
-        ("cic_to_ton", "CIC-IDS-2017", ["random_forest", "xgboost", "svm", "isolation_forest", "mlp"]),
-    ]:
-        for m in order:
-            r = ton["results"][dir_k][m]
-            t18_rows.append({
-                "Source": src_lbl,
-                "Model": MODEL_LABELS[m],
-                "F1": _fmt(r["f1"]["mean"]),
-                "MCC": _fmt(r["mcc"]["mean"]),
-                "BA": _fmt(r["balanced_accuracy"]["mean"]),
-                "ROC-AUC": _fmt(r["roc_auc"]["mean"]),
-                "PPR": _fmt(r["ppr"]["mean"]),
-            })
-    tref = ton["all_positive_reference"]
-    t18_rows.append({"Source": "All-positive reference", "Model": "—", "F1": _fmt(tref["f1"]), "MCC": "0.0000", "BA": "0.5000", "ROC-AUC": "0.5000", "PPR": "1.0000"})
-    _write_table("table_18_third_dataset_ton_iot", pd.DataFrame(t18_rows), md, "Table 18: Third-Dataset Evaluation on NF-ToN-IoT-v2")
-
-    # Table 19: Common-support ablation (UNSW -> CIC, unit-corrected)
-    t19_rows = []
-    for m in ["random_forest", "xgboost", "svm", "isolation_forest", "mlp"]:
-        u11 = unit_bench["results"]["unsw_to_cic"][m]
-        u7 = comm["unsw_to_cic_7_common"]["models"][m]
-        u5 = comm["unsw_to_cic_5_core"]["models"][m]
-        t19_rows.append({
-            "Model": MODEL_LABELS[m],
-            "11 features (F1 / MCC)": f"{u11['f1']['mean']:.3f} / {u11['mcc']['mean']:.3f}",
-            "7 common features (F1 / MCC)": f"{u7['f1']['mean']:.3f} / {u7['mcc']['mean']:.3f}",
-            "5 core features (F1 / MCC)": f"{u5['f1']['mean']:.3f} / {u5['mcc']['mean']:.3f}",
-        })
-    t19_rows.append({"Model": "All-positive reference", "11 features (F1 / MCC)": "0.970 / 0.000", "7 common features (F1 / MCC)": "0.970 / 0.000", "5 core features (F1 / MCC)": "0.970 / 0.000"})
-    _write_table("table_19_common_support", pd.DataFrame(t19_rows), md, "Table 19: Common-Support Feature Ablation (UNSW -> CIC)")
-
-    # Table 20: Feature-schema sensitivity (|delta F1| > 0.05)
-    t20_rows = []
-    for strat in ["unsw_to_cic", "cic_to_unsw", "time_wise", "pcap_wise", "host_wise"]:
-        for m in ["random_forest", "xgboost", "svm", "isolation_forest", "mlp"]:
-            r11 = main_res[strat]["11_features"][m]
-            r20 = main_res[strat]["20_features"][m]
-            if abs(r11["f1"]["mean"] - r20["f1"]["mean"]) > 0.05:
-                t20_rows.append({
-                    "Strategy": strat,
+    for s in ["unsw_to_cic", "time_wise", "host_wise"]:
+        for pv in ["prev_1pct", "prev_5pct", "prev_10pct"]:
+            obj = oper["results"][s][pv]
+            pi = obj["attacks"] / obj["test_n"]
+            for m in MODEL_ORDER:
+                d = obj["models"][m]
+                t5_rows.append({
+                    "Strategy": s,
+                    "Prevalence": f"{pi:.2%}",
                     "Model": MODEL_LABELS[m],
-                    "F1 (11)": _fmt(r11["f1"]["mean"]),
-                    "F1 (20)": _fmt(r20["f1"]["mean"]),
-                    "MCC (11)": _fmt(r11["mcc"]["mean"]),
-                    "MCC (20)": _fmt(r20["mcc"]["mean"]),
+                    "F1": _fmt(d["f1"]["mean"], 4),
+                    "MCC": _fmt(d["mcc"]["mean"], 4),
+                    "BA": _fmt(d["balanced_accuracy"]["mean"], 4),
+                    "FPR": _fmt(d["fpr"]["mean"], 4),
+                    "Alerts/10k": f"{d['alerts_per_10k']['mean']:.1f}",
+                    "P@1000": _fmt(d["precision_at_1000"]["mean"], 4),
                 })
-    _write_table("table_20_schema_sensitivity", pd.DataFrame(t20_rows), md, "Table 20: Feature-Schema Sensitivity (|ΔF1| > 0.05)")
+    _write_table("table_05_operational_prevalence", pd.DataFrame(t5_rows), md, "Table 5: Operational Low-Prevalence Evaluation (1%, 5%, 10%)")
 
-    # Table 21: Permutation & tree-gain importance
-    t21_rows = []
-    for strat in ["unsw_to_cic", "cic_to_unsw", "time_wise"]:
-        for m in ["xgboost", "mlp"]:
-            feats = []
-            for item in imp[strat][m]:
-                val = item["permutation_importance_mean"]
-                if val <= 0.0005:
-                    continue
-                gain_str = f" (gain {item['tree_importance']:.3f})" if "tree_importance" in item else ""
-                feats.append(f"{item['feature']} +{val:.4f}{gain_str}")
-            t21_rows.append({"Setting": strat, "Model": MODEL_LABELS[m], "Leading features (ΔROC-AUC)": "; ".join(feats[:4])})
-    _write_table("table_21_importance", pd.DataFrame(t21_rows), md, "Table 21: Permutation Importance (ΔROC-AUC)")
+    # Table 6: Unit-Mismatch Diagnostic Ablation & Raw vs Cleaned CIC-IDS-2017
+    t6_rows = []
+    for key_label, key in [
+        ("UNSW→CIC (11_si)", "unsw_to_cic_si_11"),
+        ("UNSW→CIC (Uncorrected μs)", "unsw_to_cic_uncorrected_11"),
+        ("CIC→UNSW (11_si)", "cic_to_unsw_si_11"),
+        ("CIC→UNSW (Uncorrected μs)", "cic_to_unsw_uncorrected_11"),
+    ]:
+        for m in MODEL_ORDER:
+            d = unit_dedup["unit_ablation"][key][m]
+            t6_rows.append({
+                "Experiment": "Unit Ablation",
+                "Condition": key_label,
+                "Model": MODEL_LABELS[m],
+                "F1": _fmt(d["f1"]["mean"], 4),
+                "MCC": _fmt(d["mcc"]["mean"], 4),
+                "ROC-AUC": _fmt(d["roc_auc"]["mean"], 4),
+                "FPR": _fmt(d["fpr"]["mean"], 4),
+            })
+    for key_label, key in [
+        (f"Raw CIC (dup={unit_dedup['raw_vs_cleaned_cic']['raw_stats']['dup_pct_11']:.2f}%)", "unsw_to_raw_cic_5core"),
+        (f"Cleaned CIC (dup={unit_dedup['raw_vs_cleaned_cic']['cleaned_stats']['dup_pct_11']:.2f}%)", "unsw_to_clean_cic_5core"),
+    ]:
+        for m in MODEL_ORDER:
+            d = unit_dedup["raw_vs_cleaned_cic"][key][m]
+            t6_rows.append({
+                "Experiment": "Raw vs Cleaned CIC",
+                "Condition": key_label,
+                "Model": MODEL_LABELS[m],
+                "F1": _fmt(d["f1"]["mean"], 4),
+                "MCC": _fmt(d["mcc"]["mean"], 4),
+                "ROC-AUC": _fmt(d["roc_auc"]["mean"], 4),
+                "FPR": _fmt(d["fpr"]["mean"], 4),
+            })
+    _write_table("table_06_unit_and_cleaning", pd.DataFrame(t6_rows), md, "Table 6: Unit-Mismatch Ablation & Raw vs Engelen-Cleaned CIC-IDS-2017")
 
-    # Table 22: Summary of findings
-    t22_rows = [
-        {"Finding": "Transfer is directional", "Key evidence": f"UNSW->CIC MLP F1 {main_res['unsw_to_cic']['11_features']['mlp']['f1']['mean']:.3f} (MCC {main_res['unsw_to_cic']['11_features']['mlp']['mcc']['mean']:.3f}); CIC->UNSW all F1 <= 0.0011", "Where": "Tables 7-8"},
-        {"Finding": "Unit mismatch breaks tree models", "Key evidence": f"RF {main_res['unsw_to_cic']['11_features']['random_forest']['f1']['mean']:.3f} -> {unit_bench['results']['unsw_to_cic']['random_forest']['f1']['mean']:.3f}; XGB {main_res['unsw_to_cic']['11_features']['xgboost']['f1']['mean']:.3f} -> {unit_bench['results']['unsw_to_cic']['xgboost']['f1']['mean']:.3f}", "Where": "Tables 10-11"},
-        {"Finding": "Reverse failure is calibration", "Key evidence": f"Target-optimal MCC up to {calib['results']['cic_to_unsw']['mlp']['target_optimal_mcc']['mcc']['mean']:.2f}", "Where": "Table 17"},
-        {"Finding": "Duplicates inflate scores", "Key evidence": f"{dup_audit['time_wise']['leakage_pct']:.1f}% leakage; {dup_audit['unsw_to_cic']['test_dup_pct']:.1f}% intra-test copies; MLP -> {dup_caps['unsw_to_cic']['cap_1']['models']['mlp']['f1']['mean']:.3f} on unique", "Where": "Tables 12-15"},
-        {"Finding": "Oracle recoveries are trivial", "Key evidence": f"SVM and IF Prev-Adj: PPR = {calib['results']['unsw_to_cic']['svm']['prevalence_adjusted']['ppr']['mean']:.3f}, MCC = {calib['results']['unsw_to_cic']['svm']['prevalence_adjusted']['mcc']['mean']:.3f}", "Where": "Table 16"},
-        {"Finding": "MLP forward relies on off-support", "Key evidence": f"MCC {unit_bench['results']['unsw_to_cic']['mlp']['mcc']['mean']:.3f} -> {comm['unsw_to_cic_5_core']['models']['mlp']['mcc']['mean']:.3f} on 5 core features", "Where": "Table 19"},
-        {"Finding": "Only XGBoost transfers to ToN-IoT", "Key evidence": f"NF-ToN-IoT-v2 XGB F1 {ton['results']['unsw_to_ton']['xgboost']['f1']['mean']:.3f}, MCC {ton['results']['unsw_to_ton']['xgboost']['mcc']['mean']:.3f}", "Where": "Table 18"},
-    ]
-    _write_table("table_22_findings_summary", pd.DataFrame(t22_rows), md, "Table 22: Summary of Main Findings")
+    # Table 7: Duplicate Capping & Controlled Prevalence
+    t7_rows = []
+    for cname, cobj in unit_dedup["duplicate_caps"].items():
+        for m in MODEL_ORDER:
+            d = cobj["models_5core"][m]
+            t7_rows.append({
+                "Cohort": f"Dup {cname}",
+                "N": cobj["test_n"],
+                "Prevalence": f"{cobj['prevalence']:.4f}",
+                "Model": MODEL_LABELS[m],
+                "F1": _fmt(d["f1"]["mean"], 4),
+                "MCC": _fmt(d["mcc"]["mean"], 4),
+                "ROC-AUC": _fmt(d["roc_auc"]["mean"], 4),
+                "FPR": _fmt(d["fpr"]["mean"], 4),
+            })
+    for cname in ["full_nat", "unique_at_full_prev", "unique_nat", "full_at_unique_prev"]:
+        cobj = unit_dedup["controlled_prevalence"][cname]
+        for m in MODEL_ORDER:
+            d = cobj["models"][m]
+            t7_rows.append({
+                "Cohort": f"Ctrl {cname}",
+                "N": cobj["n"],
+                "Prevalence": f"{cobj['prev']:.4f}",
+                "Model": MODEL_LABELS[m],
+                "F1": _fmt(d["f1"]["mean"], 4),
+                "MCC": _fmt(d["mcc"]["mean"], 4),
+                "ROC-AUC": _fmt(d["roc_auc"]["mean"], 4),
+                "FPR": _fmt(d["fpr"]["mean"], 4),
+            })
+    _write_table("table_07_duplicates_and_controlled", pd.DataFrame(t7_rows), md, "Table 7: Unit-Corrected Duplicate Capping & Controlled-Prevalence Ablation")
+
+    # Table 8: Unified Calibration
+    t8_rows = []
+    for direction in ["unsw_to_cic", "cic_to_unsw"]:
+        for sc in ["5_core", "11_si"]:
+            for m in MODEL_ORDER:
+                cm = cal_adapt["calibration"][direction][sc][m]
+                for meth_k, meth_lbl in [
+                    ("uncalibrated", "Uncalibrated (τ=0.5)"),
+                    ("platt_fixed05", "Platt (τ=0.5)"),
+                    ("isotonic_fixed05", "Isotonic (τ=0.5)"),
+                    ("source_optimal", "Source-Optimal F1"),
+                    ("prevalence_adjusted", "Prevalence-Adjusted (Oracle)"),
+                    ("target_optimal_mcc", "Target-Optimal MCC (Oracle)"),
+                ]:
+                    v = cm[meth_k]
+                    t8_rows.append({
+                        "Direction": direction,
+                        "Schema": sc,
+                        "Model": MODEL_LABELS[m],
+                        "Method": meth_lbl,
+                        "F1": _fmt(v["f1"]["mean"], 4),
+                        "MCC": _fmt(v["mcc"]["mean"], 4),
+                        "BA": _fmt(v["ba"]["mean"], 4),
+                        "FPR": _fmt(v["fpr"]["mean"], 4),
+                        "Threshold": _fmt(v["th"]["mean"], 4),
+                    })
+    _write_table("table_08_calibration", pd.DataFrame(t8_rows), md, "Table 8: Unified Source Calibration & Oracle Bounds")
+
+    # Table 9: Unsupervised Domain Adaptation (Quantile vs CORAL)
+    t9_rows = []
+    for direction in ["unsw_to_cic", "cic_to_unsw"]:
+        for sc in ["5_core", "11_si"]:
+            for m in MODEL_ORDER:
+                uncal = cal_adapt["calibration"][direction][sc][m]["uncalibrated"]
+                q = cal_adapt["unsupervised_adaptation"][direction][sc][m]["quantile"]
+                c = cal_adapt["unsupervised_adaptation"][direction][sc][m]["coral"]
+                t9_rows.append({
+                    "Direction": direction,
+                    "Schema": sc,
+                    "Model": MODEL_LABELS[m],
+                    "Uncal F1/MCC": f"{uncal['f1']['mean']:.4f} / {uncal['mcc']['mean']:+.4f}",
+                    "Quantile F1/MCC": f"{q['f1']['mean']:.4f} / {q['mcc']['mean']:+.4f}",
+                    "Quantile ROC": _fmt(q["roc_auc"]["mean"], 4),
+                    "CORAL F1/MCC": f"{c['f1']['mean']:.4f} / {c['mcc']['mean']:+.4f}",
+                    "CORAL ROC": _fmt(c["roc_auc"]["mean"], 4),
+                    "CORAL FPR": _fmt(c["fpr"]["mean"], 4),
+                })
+    _write_table("table_09_domain_adaptation", pd.DataFrame(t9_rows), md, "Table 9: Strictly Unsupervised Domain Adaptation (Quantile vs CORAL)")
+
+    # Table 10: Second Attack Class — DoS / DDoS
+    t10_rows = []
+    for s in ["dos_unsw_to_cic", "dos_cic_to_unsw", "dos_unsw_to_ton", "dos_cic_to_ton"]:
+        ref = dos["all_positive_reference"][s]
+        for sc in ["5_core", "11_si"]:
+            for m in MODEL_ORDER:
+                d = dos["results"][s][sc][m]
+                t10_rows.append({
+                    "Strategy": s,
+                    "Schema": sc,
+                    "All-Pos F1": _fmt(ref["f1"], 4),
+                    "Model": MODEL_LABELS[m],
+                    "F1": _fmt_ms(d["f1"], 4),
+                    "MCC": _fmt(d["mcc"]["mean"], 4),
+                    "BA": _fmt(d["balanced_accuracy"]["mean"], 4),
+                    "ROC-AUC": _fmt(d["roc_auc"]["mean"], 4),
+                    "FPR": _fmt(d["fpr"]["mean"], 4),
+                })
+    _write_table("table_10_dos_generalization", pd.DataFrame(t10_rows), md, "Table 10: Generalization to DoS / DDoS Cross-Dataset Transfer")
+
+    # Table 11: Bootstrap CIs & Distribution Shift Diagnostics
+    t11_rows = []
+    for s in ["unsw_to_cic", "cic_to_unsw", "time_wise", "host_wise"]:
+        for m in MODEL_ORDER:
+            ci5 = stats["bootstrap_cis_95"][s]["5_core"][m]
+            t11_rows.append({
+                "Strategy (5-Core)": s,
+                "Model": MODEL_LABELS[m],
+                "F1 95% Bootstrap CI": f"[{ci5['f1_ci95'][0]:.4f}, {ci5['f1_ci95'][1]:.4f}]",
+                "MCC 95% Bootstrap CI": f"[{ci5['mcc_ci95'][0]:+.4f}, {ci5['mcc_ci95'][1]:+.4f}]",
+                "BA 95% Bootstrap CI": f"[{ci5['ba_ci95'][0]:.4f}, {ci5['ba_ci95'][1]:.4f}]",
+            })
+    _write_table("table_11_bootstrap_cis", pd.DataFrame(t11_rows), md, "Table 11: Stratified 1,000-Resample Bootstrap 95% Confidence Intervals")
+
+    t12_rows = []
+    for direction in ["unsw_to_cic", "cic_to_unsw"]:
+        for feat_info in stats["feature_shift_wasserstein_ks"][direction]:
+            t12_rows.append({
+                "Direction": direction,
+                "Feature": feat_info["feature"],
+                "Src Mean ± SD": f"{feat_info['src_mean']:.3f} ± {feat_info['src_std']:.3f}",
+                "Tgt Mean ± SD": f"{feat_info['tgt_mean']:.3f} ± {feat_info['tgt_std']:.3f}",
+                "Std Wasserstein-1": _fmt(feat_info["wasserstein_standardized"], 4),
+                "KS Statistic": _fmt(feat_info["ks_statistic"], 4),
+            })
+    _write_table("table_12_shift_diagnostics", pd.DataFrame(t12_rows), md, "Table 12: Per-Feature Wasserstein-1 & KS Distribution Shift Diagnostics")
+
+    # Table 13: Feature Importance
+    t13_rows = []
+    for s in ["unsw_to_cic", "cic_to_unsw", "time_wise", "host_wise"]:
+        for sc in ["5_core", "11_si"]:
+            for m in ["xgboost", "lightgbm", "mlp"]:
+                for rank, row in enumerate(imp[s][sc][m][:5], start=1):
+                    tg = _fmt(row["tree_gain_norm"], 4) if row["tree_gain_norm"] is not None else "—"
+                    t13_rows.append({
+                        "Strategy": s,
+                        "Schema": sc,
+                        "Model": MODEL_LABELS[m],
+                        "Rank": rank,
+                        "Feature": row["feature"],
+                        "Perm ΔROC-AUC": f"{row['perm_roc_mean']:+.5f} ± {row['perm_roc_std']:.5f}",
+                        "Norm Tree Gain": tg,
+                    })
+    _write_table("table_13_importance", pd.DataFrame(t13_rows), md, "Table 13: Permutation ROC-AUC & Tree-Gain Feature Importance")
 
     with open(TABLES_DIR / "PAPER_TABLES.md", "w") as f:
         f.write("\n".join(md))
 
-    # Generate Paper Figures 2-5
-    _make_figures(main_res, main_refs, dup_caps, calib, ton)
-    print(f"Generated 20 CSV tables in {TABLES_DIR}, {TABLES_DIR / 'PAPER_TABLES.md'}, and Figures 2-5 in {FIGURES_DIR}.")
+    # Generate 5 clean, single-layer 300 DPI PNG figures
+    _make_figures(prim, oper, unit_dedup, cal_adapt, dos, stats)
+
+    return {
+        "tables": sorted(p.name for p in TABLES_DIR.glob("table_*.csv")),
+        "figures": sorted(p.name for p in FIGURES_DIR.glob("*.png")),
+    }
 
 
-def _make_figures(main_res, main_refs, dup_caps, calib, ton) -> None:
-    models = ["random_forest", "xgboost", "svm", "isolation_forest", "mlp"]
-    short = ["RF", "XGB", "SVM", "IF", "MLP"]
+def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos: dict, stats: dict) -> None:
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "font.size": 9,
+        "axes.titlesize": 10.5,
+        "axes.titleweight": "bold",
+        "axes.labelsize": 9,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+        "legend.fontsize": 8,
+    })
 
-    # Fig 2: Directional F1 & MCC
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
-    for ax, strat, title in [
-        (axes[0], "unsw_to_cic", "(a) UNSW-NB15 -> CIC-IDS-2017"),
-        (axes[1], "cic_to_unsw", "(b) CIC-IDS-2017 -> UNSW-NB15"),
-    ]:
-        f1s = [main_res[strat]["11_features"][m]["f1"]["mean"] for m in models]
-        mccs = [main_res[strat]["11_features"][m]["mcc"]["mean"] for m in models]
-        x = np.arange(len(models))
-        ax.bar(x - 0.18, f1s, 0.35, label="F1", color="#0b6e99")
-        ax.bar(x + 0.18, mccs, 0.35, label="MCC", color="#d9822b")
-        ax.axhline(main_refs[strat]["f1"], ls="--", c="black", lw=1, label=f"All-pos F1 = {main_refs[strat]['f1']:.3f}")
-        ax.axhline(0, c="black", lw=0.6)
-        ax.set_xticks(x)
-        ax.set_xticklabels(short)
-        ax.set_ylim(-0.35, 1.15)
-        ax.set_title(title, fontweight="bold")
-        ax.legend(fontsize=8)
-    plt.tight_layout()
-    plt.savefig(FIGURES_DIR / "fig2_directional_transfer.png", dpi=150)
-    plt.close()
+    # Fig 1: Clean PhantomTrace Q1 Evaluation Architecture
+    fig, ax = plt.subplots(figsize=(10.5, 4.2), dpi=300)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 42)
+    ax.axis("off")
 
-    # Fig 3: Duplicate-cap sensitivity
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    caps = ["cap_1", "cap_2", "cap_5", "cap_10", "uncapped"]
-    for ax, strat, title in [
-        (axes[0], "unsw_to_cic", "(a) UNSW-NB15 -> CIC-IDS-2017"),
-        (axes[1], "time_wise", "(b) Temporal holdout (time_wise)"),
-    ]:
-        for m, lbl in zip(models, short):
-            ys = [dup_caps[strat][c]["models"][m]["f1"]["mean"] for c in caps]
-            ax.plot(caps, ys, marker="o", label=lbl)
-        ax.set_title(title, fontweight="bold")
-        ax.set_ylabel("F1 Score")
-        ax.grid(alpha=0.3)
-        ax.legend(fontsize=8)
-    plt.tight_layout()
-    plt.savefig(FIGURES_DIR / "fig3_duplicate_caps.png", dpi=150)
-    plt.close()
+    def box(x, y, w, h, title, body, fc="#F0F4F8", ec="#1E3A5F"):
+        rect = patches.FancyBboxPatch(
+            (x, y), w, h, boxstyle="round,pad=0.6,rounding_size=1.2",
+            facecolor=fc, edgecolor=ec, linewidth=1.4
+        )
+        ax.add_patch(rect)
+        ax.text(x + w / 2, y + h - 2.1, title, ha="center", va="top", fontweight="bold", fontsize=8.3, color="#0F172A")
+        ax.text(x + w / 2, y + h / 2 - 1.3, body, ha="center", va="center", fontsize=7.6, color="#334155")
 
-    # Fig 4: Calibration UNSW -> CIC
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    meths = [("uncalibrated", "Uncalibrated"), ("source_optimal", "Source-optimal"), ("prevalence_adjusted", "Prev.-adjusted (oracle)"), ("target_optimal_f1", "Target-optimal (oracle)")]
-    x = np.arange(len(models))
-    for ax, metric, title in [(axes[0], "f1", "(a) F1"), (axes[1], "mcc", "(b) MCC")]:
-        w = 0.2
-        for idx, (mk, ml) in enumerate(meths):
-            ys = [calib["results"]["unsw_to_cic"][m][mk][metric]["mean"] for m in models]
-            ax.bar(x + (idx - 1.5) * w, ys, w, label=ml)
-        ax.axhline(0.970 if metric == "f1" else 0.0, ls="--", c="black", lw=1)
-        ax.set_xticks(x)
-        ax.set_xticklabels(short)
-        ax.set_title(title, fontweight="bold")
-        ax.legend(fontsize=7)
-    plt.tight_layout()
-    plt.savefig(FIGURES_DIR / "fig4_calibration_unsw_to_cic.png", dpi=150)
-    plt.close()
+    def arrow(x1, y1, x2, y2):
+        ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", color="#1E3A5F", lw=1.6))
 
-    # Fig 5: Third-dataset UNSW -> NF-ToN-IoT-v2
-    fig, ax = plt.subplots(figsize=(7, 4))
-    order = ["xgboost", "mlp", "svm", "isolation_forest", "random_forest"]
-    f1s = [ton["results"]["unsw_to_ton"][m]["f1"]["mean"] for m in order]
-    mccs = [ton["results"]["unsw_to_ton"][m]["mcc"]["mean"] for m in order]
-    x = np.arange(len(order))
-    ax.bar(x - 0.18, f1s, 0.35, label="F1", color="#0b6e99")
-    ax.bar(x + 0.18, mccs, 0.35, label="MCC", color="#d9822b")
-    ax.axhline(ton["all_positive_reference"]["f1"], ls="--", c="black", lw=1, label=f"All-pos F1 = {ton['all_positive_reference']['f1']:.3f}")
+    box(1.5, 23, 21, 15, "Public Corpora", "Engelen CIC-IDS-2017\nUNSW-NB15 (Recon & DoS)\nNF-ToN-IoT-v2 (3.38M flows)", fc="#EFF6FF")
+    box(1.5, 4, 21, 14, "Canonical SI & Schema", "Seconds & s^2 Normalization\n5-Core Common-Support\nvs. 11-SI Feature Schema", fc="#ECFEFF")
+    arrow(12.0, 22.4, 12.0, 18.7)
+
+    box(27, 8, 22, 30, "Q1 Leakage-Free Splits",
+        "• UNSW → CIC & CIC → UNSW\n• UNSW/CIC → NF-ToN-IoT-v2\n• Multi-Day Temporal (15.9h gap)\n• Zero-IP-Overlap Host-Wise\n• DoS / DDoS Generalization\n• 1% / 5% / 10% Operational Grid",
+        fc="#FEFCE8", ec="#854D0E")
+    arrow(23.2, 30, 26.3, 26)
+    arrow(23.2, 11, 26.3, 18)
+
+    box(53.5, 23, 23, 15, "7 Unified Models (5 Seeds)", "RF, XGBoost, LightGBM,\nCatBoost, Single-Fit SVM,\nIF (val-F1), MLP", fc="#F0FDF4", ec="#166534")
+    box(53.5, 4, 23, 14, "Calibration & Adaptation", "Platt, Isotonic, Prev-Adjust,\nUnsupervised Quantile Align\n& Unsupervised CORAL", fc="#FFF7ED", ec="#9A3412")
+    arrow(49.7, 27, 52.8, 30)
+    arrow(49.7, 16, 52.8, 11)
+
+    box(81, 8, 17, 30, "Q1 Audits & CIs",
+        "MCC, BA, FPR,\nAlerts/10k, P@1k\n1,000 Bootstrap CIs\nHolm-McNemar Tests\nW1 & KS Collapse\nAudit",
+        fc="#FAF5FF", ec="#6B21A8")
+    arrow(77.2, 30, 80.3, 26)
+    arrow(77.2, 11, 80.3, 18)
+
+    ax.set_title("PhantomTrace Q1 Reproducible Intrusion Detection Auditing Architecture", pad=8)
+    fig.savefig(FIGURES_DIR / "fig1_architecture.png", bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+    # Fig 2: Primary 5-Core MCC across Time-Wise, Host-Wise & Cross-Dataset Strategies
+    strats_plot = ["time_wise", "host_wise", "unsw_to_cic", "cic_to_unsw", "unsw_to_ton", "cic_to_ton"]
+    strat_names = ["Time-Wise\n(15.9h Gap)", "Host-Wise\n(0 IP Overlap)", "UNSW→CIC\n(5-Core)", "CIC→UNSW\n(5-Core)", "UNSW→ToN\n(5-Core)", "CIC→ToN\n(5-Core)"]
+    fig, ax = plt.subplots(figsize=(10.5, 4.4), dpi=300)
+    x = np.arange(len(strats_plot))
+    w = 0.115
+    colors = ["#1D4ED8", "#0F766E", "#059669", "#D97706", "#DC2626", "#7C3AED", "#374151"]
+    for idx, m in enumerate(MODEL_ORDER):
+        vals = [prim["results"][s]["5_core"][m]["mcc"]["mean"] for s in strats_plot]
+        ax.bar(x + (idx - 3) * w, vals, width=w, label=MODEL_SHORT[m], color=colors[idx], edgecolor="white", linewidth=0.4)
+    ax.axhline(0.0, color="black", lw=1.0, ls="--", label="Chance / All-Positive (MCC=0)")
     ax.set_xticks(x)
-    ax.set_xticklabels([MODEL_LABELS[m] for m in order])
-    ax.set_title("UNSW-NB15-trained models on NF-ToN-IoT-v2", fontweight="bold")
-    ax.legend(fontsize=8)
-    plt.tight_layout()
-    plt.savefig(FIGURES_DIR / "fig5_third_dataset_ton_iot.png", dpi=150)
-    plt.close()
+    ax.set_xticklabels(strat_names)
+    ax.set_ylabel("Matthews Correlation Coefficient (MCC)")
+    ax.set_ylim(-0.45, 1.08)
+    ax.set_title("Cross-Dataset vs Temporal & IP-Disjoint Reconnaissance Detection (5-Core Unit-Corrected Features)")
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend(ncol=4, loc="upper right", frameon=True)
+    fig.savefig(FIGURES_DIR / "fig2_primary_mcc_comparison.png", bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+    # Fig 3: Operational Low-Prevalence False-Alarm Audit (1%, 5%, 10%)
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.2), dpi=300)
+    prev_keys = ["prev_1pct", "prev_5pct", "prev_10pct"]
+    prev_lbls = ["1% Prev.", "5% Prev.", "10% Prev."]
+    models_show = ["catboost", "xgboost", "random_forest", "svm", "mlp"]
+    c_map = {"catboost": "#D97706", "xgboost": "#0F766E", "random_forest": "#1D4ED8", "svm": "#DC2626", "mlp": "#374151"}
+
+    for m in models_show:
+        axes[0].plot(prev_lbls, [oper["results"]["time_wise"][pk]["models"][m]["mcc"]["mean"] for pk in prev_keys], marker="o", lw=1.8, color=c_map[m], label=f"Time: {MODEL_SHORT[m]}")
+        axes[0].plot(prev_lbls, [oper["results"]["host_wise"][pk]["models"][m]["mcc"]["mean"] for pk in prev_keys], marker="s", lw=1.5, ls="--", color=c_map[m], alpha=0.8)
+    axes[0].set_title("(a) MCC under Low Operational Prevalence\n(Solid: Time-Wise | Dashed: Host-Wise)")
+    axes[0].set_ylabel("MCC")
+    axes[0].set_ylim(0, 1.05)
+    axes[0].grid(alpha=0.25)
+    axes[0].legend(fontsize=7.5, loc="lower right")
+
+    for m in models_show:
+        axes[1].plot(prev_lbls, [oper["results"]["time_wise"][pk]["models"][m]["alerts_per_10k"]["mean"] for pk in prev_keys], marker="o", lw=1.8, color=c_map[m], label=f"Time: {MODEL_SHORT[m]}")
+        axes[1].plot(prev_lbls, [oper["results"]["host_wise"][pk]["models"][m]["alerts_per_10k"]["mean"] for pk in prev_keys], marker="s", lw=1.5, ls="--", color=c_map[m], alpha=0.8)
+    axes[1].set_title("(b) Operational Alert Burden (Alerts / 10,000 Flows)\n(SVM/MLP Host-Wise >7,400 False Alerts)")
+    axes[1].set_ylabel("Alerts per 10,000 Flows")
+    axes[1].grid(alpha=0.25)
+    axes[1].legend(fontsize=7.5, loc="center right")
+
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "fig3_operational_prevalence_alerts.png", bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+    # Fig 4: Mechanistic Probability Collapse (W1/KS Shift) & Unsupervised CORAL Recovery
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.3), dpi=300)
+    w_rows = stats["feature_shift_wasserstein_ks"]["cic_to_unsw"][:8]
+    feats = [r["feature"].replace("flow_", "") for r in w_rows][::-1]
+    w1s = [r["wasserstein_standardized"] for r in w_rows][::-1]
+    kss = [r["ks_statistic"] for r in w_rows][::-1]
+    y_pos = np.arange(len(feats))
+    axes[0].barh(y_pos - 0.18, w1s, height=0.35, color="#B91C1C", label="Std Wasserstein-1 (W1)")
+    axes[0].barh(y_pos + 0.18, kss, height=0.35, color="#1D4ED8", label="KS Statistic")
+    axes[0].set_yticks(y_pos)
+    axes[0].set_yticklabels(feats)
+    axes[0].set_xlabel("Magnitude of Feature Shift")
+    axes[0].set_title("(a) CIC → UNSW Shift (40.9% MLP p < 10^-6)", fontsize=9.8)
+    axes[0].legend(loc="lower right")
+    axes[0].grid(axis="x", alpha=0.25)
+
+    m_ad = MODEL_ORDER
+    x_ad = np.arange(len(m_ad))
+    uncal_m = [cal_adapt["calibration"]["cic_to_unsw"]["5_core"][m]["uncalibrated"]["mcc"]["mean"] for m in m_ad]
+    quant_m = [cal_adapt["unsupervised_adaptation"]["cic_to_unsw"]["5_core"][m]["quantile"]["mcc"]["mean"] for m in m_ad]
+    coral_m = [cal_adapt["unsupervised_adaptation"]["cic_to_unsw"]["5_core"][m]["coral"]["mcc"]["mean"] for m in m_ad]
+    axes[1].bar(x_ad - 0.25, uncal_m, width=0.25, color="#64748B", label="Uncalibrated")
+    axes[1].bar(x_ad, quant_m, width=0.25, color="#0284C7", label="Unsupervised Quantile")
+    axes[1].bar(x_ad + 0.25, coral_m, width=0.25, color="#059669", label="Unsupervised CORAL")
+    axes[1].axhline(0, color="black", lw=0.8)
+    axes[1].set_xticks(x_ad)
+    axes[1].set_xticklabels([MODEL_SHORT[m] for m in m_ad])
+    axes[1].set_ylabel("MCC (Target Unlabeled Adaptation)")
+    axes[1].set_title("(b) CIC → UNSW Unsupervised Recovery (CORAL)", fontsize=9.8)
+    axes[1].legend(loc="upper left")
+    axes[1].grid(axis="y", alpha=0.25)
+
+    fig.tight_layout(w_pad=2.5)
+    fig.savefig(FIGURES_DIR / "fig4_shift_and_coral_adaptation.png", bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+    # Fig 5: DoS/DDoS Generalization & Raw vs Engelen Cleaned CIC Duplicate Rates
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.2), dpi=300)
+    dos_strats = ["dos_unsw_to_cic", "dos_cic_to_unsw", "dos_unsw_to_ton", "dos_cic_to_ton"]
+    dos_lbls = ["DoS UNSW→CIC", "DoS CIC→UNSW", "DoS UNSW→ToN", "DoS CIC→ToN"]
+    xd = np.arange(len(dos_strats))
+    for i, m in enumerate(["xgboost", "lightgbm", "catboost", "isolation_forest", "mlp"]):
+        vals = [dos["results"][ds]["5_core"][m]["mcc"]["mean"] for ds in dos_strats]
+        axes[0].bar(xd + (i - 2) * 0.15, vals, width=0.15, label=MODEL_SHORT[m])
+    axes[0].axhline(0, color="black", lw=0.8)
+    axes[0].set_xticks(xd)
+    axes[0].set_xticklabels(dos_lbls, rotation=12)
+    axes[0].set_ylabel("MCC (5-Core)")
+    axes[0].set_ylim(-0.62, 0.58)
+    axes[0].set_title("(a) DoS / DDoS Cross-Dataset Generalization")
+    axes[0].legend(fontsize=7.2, loc="upper left", ncol=3)
+    axes[0].grid(axis="y", alpha=0.25)
+
+    cats = ["Raw CIC\n(dup=63.4%)", "Cleaned CIC\n(dup=39.4%)", "Unique Only\n(k<=1, p=0.47%)"]
+    # Plot SVM ROC-AUC vs CatBoost MCC across cleaning / dedup regimes
+    svm_rocs = [
+        unit_dedup["raw_vs_cleaned_cic"]["unsw_to_raw_cic_5core"]["svm"]["roc_auc"]["mean"],
+        unit_dedup["raw_vs_cleaned_cic"]["unsw_to_clean_cic_5core"]["svm"]["roc_auc"]["mean"],
+        unit_dedup["duplicate_caps"]["cap_1"]["models_5core"]["svm"]["roc_auc"]["mean"],
+    ]
+    svm_mccs = [
+        unit_dedup["raw_vs_cleaned_cic"]["unsw_to_raw_cic_5core"]["svm"]["mcc"]["mean"],
+        unit_dedup["raw_vs_cleaned_cic"]["unsw_to_clean_cic_5core"]["svm"]["mcc"]["mean"],
+        unit_dedup["duplicate_caps"]["cap_1"]["models_5core"]["svm"]["mcc"]["mean"],
+    ]
+    xgb_rocs = [
+        unit_dedup["raw_vs_cleaned_cic"]["unsw_to_raw_cic_5core"]["xgboost"]["roc_auc"]["mean"],
+        unit_dedup["raw_vs_cleaned_cic"]["unsw_to_clean_cic_5core"]["xgboost"]["roc_auc"]["mean"],
+        unit_dedup["duplicate_caps"]["cap_1"]["models_5core"]["xgboost"]["roc_auc"]["mean"],
+    ]
+    xc = np.arange(len(cats))
+    axes[1].bar(xc - 0.25, svm_rocs, width=0.25, color="#1D4ED8", label="SVM ROC-AUC")
+    axes[1].bar(xc, svm_mccs, width=0.25, color="#DC2626", label="SVM MCC")
+    axes[1].bar(xc + 0.25, xgb_rocs, width=0.25, color="#059669", label="XGB ROC-AUC")
+    axes[1].set_xticks(xc)
+    axes[1].set_xticklabels(cats)
+    axes[1].set_ylabel("Score")
+    axes[1].set_ylim(0, 1.08)
+    axes[1].set_title("(b) Dataset Cleaning & Dedup Impact (UNSW → CIC)")
+    axes[1].legend(fontsize=7.5, loc="upper right")
+    axes[1].grid(axis="y", alpha=0.25)
+
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "fig5_dos_and_cleaning_audit.png", bbox_inches="tight", dpi=300)
+    plt.close(fig)
 
 
 if __name__ == "__main__":
-    make_all_tables()
+    summary = make_all_tables()
+    print(json.dumps(summary, indent=2))

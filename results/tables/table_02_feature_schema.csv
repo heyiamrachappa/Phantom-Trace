@@ -1,0 +1,12 @@
+Canonical SI Feature,5-Core,CIC-IDS-2017 Mapping,UNSW-NB15 Mapping,NF-ToN-IoT-v2 Mapping
+flow_duration,Yes,Flow Duration (μs → s),dur (s),FLOW_DURATION_MILLISECONDS (ms → s)
+flow_packet_count,Yes,Tot Fwd+Bwd Pkts,spkts + dpkts,IN_PKTS + OUT_PKTS
+flow_bytes,Yes,TotLen Fwd+Bwd Pkts,sbytes + dbytes,IN_BYTES + OUT_BYTES
+flow_size_mean,Yes,flow_bytes / flow_packet_count,flow_bytes / flow_packet_count,flow_bytes / flow_packet_count
+flow_interval_mean,Yes,Flow IAT Mean (μs → s),0.5*(sinpkt + dinpkt) (ms → s),Zero-imputed (absent)
+flow_size_var,No (11_si),(Packet Length Std)^2,Zero-imputed (absent),Zero-imputed (absent)
+flow_interval_var,No (11_si),(Flow IAT Std)^2 (μs^2 → s^2),Zero-imputed (absent),Zero-imputed (absent)
+flow_fin_ratio,No (11_si),FIN Flag Count / pkts,state == FIN,Zero-imputed (TCP_FLAGS mask)
+flow_syn_ratio,No (11_si),SYN Flag Count / pkts,state == SYN,Zero-imputed (TCP_FLAGS mask)
+flow_rst_ratio,No (11_si),RST Flag Count / pkts,state == RST,Zero-imputed (TCP_FLAGS mask)
+flow_ack_ratio,No (11_si),ACK Flag Count / pkts,Zero-imputed (absent),Zero-imputed (TCP_FLAGS mask)
