@@ -361,17 +361,16 @@ def build_paper() -> None:
 
     add_body(
         doc,
-        f"Machine learning detectors routinely exceed 0.99 F1 on single-corpus intrusion benchmarks, yet fail unpredictably under live network deployment. "
-        f"To diagnose the mechanisms behind this gap without contamination from synthetic traffic or unit mismatches, we introduce PhantomTrace, a reproducible auditing benchmark evaluated across seven unified model families (Random Forest, XGBoost, LightGBM, CatBoost, single-fit RBF SVM with validation Platt scaling, Isolation Forest, and MLP) over Engelen et al.'s Cleaned CIC-IDS-2017, UNSW-NB15, and NF-ToN-IoT-v2. "
-        f"Using strictly SI-normalized five-feature common-support (5_core) and eleven-feature (11_si) schemas across five random seeds (42, 7, 13, 99, 2024), our experiments enforce multi-day chronological isolation (15.93 h overnight gap, N = {splits['time_wise']['test']['total']:,}), zero-IP-overlap host disjointness (263 train / 66 val / 110 test source IPs), bidirectional cross-corpus transfer, and realistic operational prevalences (1%, 5%, 10%). "
-        f"Under multi-day temporal separation, CatBoost achieves F1 = {p5_tw_cb['f1']['mean']:.4f} (MCC = {p5_tw_cb['mcc']['mean']:.4f}, FPR = {p5_tw_cb['fpr']['mean']:.4f}), and at 1% operational prevalence sustains F1 = {oper['results']['time_wise']['prev_1pct']['models']['catboost']['f1']['mean']:.4f} (MCC = {oper['results']['time_wise']['prev_1pct']['models']['catboost']['mcc']['mean']:.4f}, {oper['results']['time_wise']['prev_1pct']['models']['catboost']['alerts_per_10k']['mean']:.1f} alerts/10k flows). "
-        f"Under IP-disjoint NF-ToN-IoT-v2 evaluation, gradient-boosted trees maintain strong discrimination (XGBoost F1 = {p5_hw_xg['f1']['mean']:.4f}, MCC = {p5_hw_xg['mcc']['mean']:.4f}, FPR = {p5_hw_xg['fpr']['mean']:.4f}), whereas SVM suffers false-alarm collapse (FPR = {p5_hw_svm['fpr']['mean']:.4f}, MCC = {p5_hw_svm['mcc']['mean']:.4f}). "
-        f"Across corpora, all tree ensembles collapse on UNSW→CIC (F1 = 0.0000, MCC ≤ -0.2889) even after replacing raw CIC-IDS-2017 ({raw_s['dup_pct_11']:.2f}% duplicates) with Cleaned CIC-IDS-2017 ({cln_s['dup_pct_11']:.2f}% duplicates), while SVM retains ranking separability (ROC-AUC = {p5_uc_svm['roc_auc']['mean']:.4f}, MCC = {p5_uc_svm['mcc']['mean']:.4f}). "
-        f"In the reverse direction (CIC→UNSW), standardized feature shifts in missing TCP flag ratios (flow_ack_ratio W1 = 1.2553, KS = 0.6742) drive 40.87% of MLP probabilities below 10^-6, collapsing uncalibrated F1 to {p5_cu_mlp['f1']['mean']:.4f}; strictly unsupervised CORAL covariance alignment restores SVM to F1 = {coral_cu_svm['f1']['mean']:.4f} (MCC = {coral_cu_svm['mcc']['mean']:.4f}). "
-        f"Extending the audit to DoS/DDoS transfer reproduces asymmetric cross-corpus degradation, establishing that canonical units, operational prevalence testing, and shift-aware validation are prerequisites for reliable intrusion detection claims."
+        f"Machine learning intrusion detectors routinely exceed 0.99 F1 on single-corpus benchmarks, yet fail unpredictably under live network deployment. "
+        f"We introduce PhantomTrace, a reproducible auditing framework evaluating seven unified models (Random Forest, XGBoost, LightGBM, CatBoost, single-fit RBF SVM with validation Platt scaling, Isolation Forest, and MLP) over Cleaned CIC-IDS-2017, UNSW-NB15, and NF-ToN-IoT-v2 across five random seeds (42, 7, 13, 99, 2024). "
+        f"Enforcing canonical SI normalization, five-feature common-support (5_core) vs. eleven-feature (11_si) schemas, multi-day chronological isolation (15.93 h overnight gap, N = {splits['time_wise']['test']['total']:,}), zero-IP-overlap host-disjoint splits (263 train / 110 test IPs), and realistic 1%–10% operational prevalences, we reveal sharp regime separation. "
+        f"Under multi-day temporal separation, CatBoost achieves F1 = {p5_tw_cb['f1']['mean']:.4f} (MCC = {p5_tw_cb['mcc']['mean']:.4f}) and sustains F1 = {oper['results']['time_wise']['prev_1pct']['models']['catboost']['f1']['mean']:.4f} ({oper['results']['time_wise']['prev_1pct']['models']['catboost']['alerts_per_10k']['mean']:.1f} alerts/10k flows) at 1% prevalence. "
+        f"Under IP-disjoint evaluation, XGBoost retains MCC = {p5_hw_xg['mcc']['mean']:.4f} (FPR = {p5_hw_xg['fpr']['mean']:.4f}), whereas SVM collapses into false alarms (FPR = {p5_hw_svm['fpr']['mean']:.4f}). "
+        f"Across corpora, all tree ensembles collapse on UNSW→CIC (F1 = 0.0000) even after dataset cleaning (63.43% → 39.38% duplicates), while missing TCP flags (flow_ack_ratio W1 = 1.2553) saturate 40.87% of reverse CIC→UNSW MLP probabilities below 10^-6. "
+        f"Strictly unsupervised CORAL alignment restores reverse SVM to F1 = {coral_cu_svm['f1']['mean']:.4f} (MCC = {coral_cu_svm['mcc']['mean']:.4f}), and DoS/DDoS auditing confirms that shift-aware validation is essential."
     )
 
-    add_body(doc, "Network Intrusion Detection; Cross-Dataset Generalization; Temporal Evaluation; Host-Disjoint Splitting; Dataset Shift; Unsupervised Domain Adaptation; Reproducibility", bold_prefix="Keywords: ")
+    add_body(doc, "Network Intrusion Detection; Cross-Dataset Generalization; Temporal Evaluation; Host-Disjoint Splitting; Dataset Shift; Unsupervised Domain Adaptation", bold_prefix="Keywords: ")
 
     # 1. Introduction
     add_heading(doc, "1. Introduction", level=1)
@@ -499,11 +498,11 @@ def build_paper() -> None:
         doc,
         "To eliminate cross-table configuration drift identified in preliminary audits, we lock one invariant hyperparameter and scaling specification per model family across all five seeds ∈ {42, 7, 13, 99, 2024} (src/models.py): "
         "(1) Random Forest: n_estimators ∈ {100, 200}, max_depth ∈ {None, 15}, tuned by validation F1; "
-        "(2) XGBoost: n_estimators = 200, max_depth = 6, learning_rate = 0.1, eval_metric = 'logloss'; "
+        "(2) XGBoost [21]: n_estimators = 200, max_depth = 6, learning_rate = 0.1, eval_metric = 'logloss'; "
         "(3) LightGBM [19]: n_estimators = 200, max_depth = 6, learning_rate = 0.1; "
         "(4) CatBoost [20]: iterations = 300, depth = 6, learning_rate = 0.1; "
         "(5) SVM: Standardized RBF-kernel SVC (C = 1.0, probability = False) fitted once per split and calibrated out-of-sample on validation decision_function outputs via LogisticRegression Platt scaling (eliminating internal 5-fold LIBSVM CV label-flip artifacts); "
-        "(6) Isolation Forest: contamination = 0.1 fitted exclusively on standardized source features, oriented by validation ROC-AUC sign, and thresholded at the validation-optimal F1 point without ever inspecting target labels; and "
+        "(6) Isolation Forest [22]: contamination = 0.1 fitted exclusively on standardized source features, oriented by validation ROC-AUC sign, and thresholded at the validation-optimal F1 point without ever inspecting target labels; and "
         "(7) MLP: Standardized two-layer architecture with hidden_layer_sizes = (100,) and early_stopping = True on source validation."
     )
 
@@ -843,6 +842,34 @@ def build_paper() -> None:
     add_body(
         doc,
         "PhantomTrace demonstrates that machine learning intrusion detectors cannot be validated credibly through shuffled within-day splits, uncalibrated F1 scores, or unverified cross-corpus schemas. Across multi-day chronological isolation (15.93 h overnight gap) and zero-IP-overlap host-disjoint cohorts, gradient-boosted ensembles (CatBoost, XGBoost, LightGBM) retain high discrimination and low operational false-alarm volume (≤ 405 alerts/10k at 1% prevalence), whereas SVM and MLP collapse under host shift (> 7,400 alerts/10k). Across corpora, unadapted detectors suffer severe margin inversion and logit saturation (40.87% of MLP outputs < 10^-6) driven by standardized feature shifts in missing TCP flag indicators and packet-count scaling—failures that persist even on Engelen-cleaned captures and extend identically to DoS/DDoS transfer. Strictly unlabeled CORAL feature alignment recovers substantial reverse-transfer utility (SVM MCC +0.5401), underscoring that unit-verified pipelines, realistic prevalence reporting, and explicit shift-mitigation baselines are essential standards for next-generation cybersecurity ML evaluation."
+    )
+
+    # End-Matter Declarations (Journal Submission Ready)
+    add_heading(doc, "Declarations", level=1)
+    add_body(
+        doc,
+        "Rachappa R Janakatti: Conceptualization, Methodology, Software, Data curation, Formal analysis, Visualization, Writing – original draft, Writing – review & editing.",
+        bold_prefix="CRediT Authorship Contribution Statement: ",
+    )
+    add_body(
+        doc,
+        "The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.",
+        bold_prefix="Declaration of Competing Interest: ",
+    )
+    add_body(
+        doc,
+        "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.",
+        bold_prefix="Funding: ",
+    )
+    add_body(
+        doc,
+        "Complete source code (src/, experiments/), materialized Parquet splits (splits/), derived canonical feature tables (data/mapped/), compressed predictions (results/), table/figure generators (scripts/make_tables.py), pinned container metadata (requirements.txt, Dockerfile, .zenodo.json), and the live Streamlit/Scapy auditing UI (tool/) are published on branch paper-benchmark-release at https://github.com/heyiamrachappa/Phantom-Trace. Raw third-party datasets remain hosted by their original providers [1, 2, 3, 8]. (For double-blind review venues, author identity, BMS College of Engineering affiliation, email, and identifying repository links are redacted prior to portal upload.)",
+        bold_prefix="Data and Code Availability: ",
+    )
+    add_body(
+        doc,
+        "During the preparation of this manuscript, the author utilized AI-assisted software engineering and editorial tools to audit experimental scripts, enforce cross-table consistency, and polish academic formatting. All experiments were executed deterministically on public datasets, and the author reviewed and takes full responsibility for all reported results and text.",
+        bold_prefix="Declaration of Generative AI and AI-Assisted Technologies: ",
     )
 
     # References
