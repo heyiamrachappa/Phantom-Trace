@@ -193,7 +193,7 @@ def add_equation(doc: Document, eq_text: str, eq_num: str) -> None:
     r1.font.color.rgb = SLATE
 
 
-def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[str]], col_widths: list[float], font_pt: float = 7.3, footnote: str | None = None) -> None:
+def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[str]], col_widths: list[float], font_pt: float = 7.3, footnote: str | None = None, alignments: list | None = None, row_pad: int = 36, keep_together: bool = False) -> None:
     cap_p = doc.add_paragraph()
     cap_p.paragraph_format.keep_with_next = True
     cap_p.paragraph_format.space_before = Pt(8)
@@ -211,6 +211,7 @@ def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[s
     for j, w in enumerate(col_widths):
         tbl.columns[j].width = Inches(w)
 
+    hdr_pad = max(36, row_pad + 15)
     hdr_row = tbl.rows[0]
     repeat_header_row(hdr_row)
     prevent_row_split(hdr_row)
@@ -218,12 +219,12 @@ def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[s
         cell = hdr_row.cells[j]
         cell.width = Inches(col_widths[j])
         set_cell_shading(cell, "1E3A5F")
-        set_cell_margins(cell, top=55, bottom=55, left=55, right=55)
+        set_cell_margins(cell, top=hdr_pad, bottom=hdr_pad, left=48, right=48)
         cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         p = cell.paragraphs[0]
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
-        p.alignment = WD_ALIGN_PARAGRAPH.LEFT if j <= 1 else WD_ALIGN_PARAGRAPH.RIGHT
+        p.alignment = alignments[j] if alignments is not None else (WD_ALIGN_PARAGRAPH.LEFT if j <= 1 else WD_ALIGN_PARAGRAPH.RIGHT)
         r = p.add_run(h)
         r.font.name = "Georgia"
         r.font.size = Pt(font_pt)
@@ -242,12 +243,14 @@ def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[s
             cell = row.cells[j]
             cell.width = Inches(col_widths[j])
             set_cell_shading(cell, bg)
-            set_cell_margins(cell, top=36, bottom=36, left=55, right=55)
+            set_cell_margins(cell, top=row_pad, bottom=row_pad, left=48, right=48)
             cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
             p = cell.paragraphs[0]
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
-            p.alignment = WD_ALIGN_PARAGRAPH.LEFT if j <= 1 else WD_ALIGN_PARAGRAPH.RIGHT
+            if keep_together and i < len(rows) - 1:
+                p.paragraph_format.keep_with_next = True
+            p.alignment = alignments[j] if alignments is not None else (WD_ALIGN_PARAGRAPH.LEFT if j <= 1 else WD_ALIGN_PARAGRAPH.RIGHT)
             r = p.add_run(val_str)
             r.font.name = "Georgia"
             r.font.size = Pt(font_pt)
@@ -492,14 +495,17 @@ def build_final_manuscript() -> None:
             d = prim["results"][s]["5_core"][m]
             t3_rows.append([s, MODEL_LABELS[m], f"{d['f1']['mean']:.4f} ± {d['f1']['std']:.4f}", f"{d['mcc']['mean']:.4f}", f"{d['balanced_accuracy']['mean']:.4f}", f"{d['roc_auc']['mean']:.4f}", f"{d['fpr']['mean']:.4f}", f"{d['alerts_per_10k']['mean']:.1f}", f"{d['precision_at_1000']['mean']:.4f}"])
         t3_rows.append([s, "All-Positive Ref", f"{ref['f1']:.4f}", "0.0000", "0.5000", "0.5000", "1.0000", "10000.0", f"{ref['precision']:.4f}"])
+    doc.add_page_break()
     add_table(
         doc,
         "Table 3. Primary unit-corrected 5-core common-support benchmark across seven models and six evaluation strategies (mean ± SD over 5 seeds).",
         ["Strategy", "Model", "F1 (mean ± SD)", "MCC", "BA", "ROC-AUC", "FPR", "Alerts/10k", "P@1000"],
         t3_rows,
         col_widths=[0.88, 1.12, 1.28, 0.56, 0.54, 0.60, 0.54, 0.68, 0.63],
-        font_pt=7.1,
+        font_pt=6.7,
+        row_pad=20,
     )
+    doc.add_page_break()
     add_figure(doc, FIGS / "fig2_primary_mcc_comparison.png",
                "Figure 2. Primary 5-core MCC across all six evaluation cohorts, illustrating strong short-horizon next-day and aggregate host-disjoint tree performance contrasted with cross-corpus degradation around or below MCC = 0.",
                width_in=6.65)
@@ -549,8 +555,17 @@ def build_final_manuscript() -> None:
         "Table 5. Reconciliation of Table 3 point estimates with 1,000-resample 5-seed pooled CIs (time_wise/cross-corpus), 110-IP cluster CIs (host_wise), and deduplicated unique-flow CIs (all 7 models, 5_core).",
         ["Strategy", "Model", "Table 3 MCC", "Pooled/Cluster F1 CI", "Pooled/Cluster MCC CI", "Unique-Flow MCC CI"],
         t5_ci_rows,
-        col_widths=[0.84, 1.08, 0.72, 1.38, 1.41, 1.40],
+        col_widths=[0.80, 1.04, 0.69, 1.43, 1.44, 1.43],
         font_pt=7.0,
+        alignments=[
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.RIGHT,
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.LEFT,
+        ],
+        row_pad=26,
     )
 
     t6_stat_rows = []
@@ -568,8 +583,18 @@ def build_final_manuscript() -> None:
         "Table 6. Deduplicated unique-vector Holm-McNemar contingency tests and 110-IP paired Wilcoxon tests (host_wise).",
         ["Strategy", "Model Pair", "Unique Flows", "Dedup χ²", "p_Holm", "Sig (0.05)", "110-IP Wilcoxon"],
         t6_stat_rows,
-        col_widths=[0.85, 1.65, 0.80, 0.70, 0.72, 0.66, 1.45],
+        col_widths=[0.80, 1.56, 0.72, 0.64, 0.70, 0.66, 1.75],
         font_pt=7.0,
+        alignments=[
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.RIGHT,
+            WD_ALIGN_PARAGRAPH.RIGHT,
+            WD_ALIGN_PARAGRAPH.RIGHT,
+            WD_ALIGN_PARAGRAPH.CENTER,
+            WD_ALIGN_PARAGRAPH.LEFT,
+        ],
+        row_pad=30,
     )
 
     # 6. Operational Prevalence
@@ -725,6 +750,7 @@ def build_final_manuscript() -> None:
         doc,
         "Table 13 reports top-3 permutation ROC-AUC importances alongside normalized split-gain importances across representative splits. Within CIC-IDS-2017 next-day transfer (time_wise 11_si), XGBoost relies heavily on flow_syn_ratio (ΔROC = +0.1122), whereas host_wise 5_core shifts cleanly onto flow_size_mean (+0.2665) and flow_bytes (+0.1852). Conversely, UNSW-trained models transfer UNSW-specific byte thresholds that invert target CIC ROC-AUC, demonstrating that source split-gain importance does not ensure cross-domain stability."
     )
+    doc.paragraphs[-1].paragraph_format.keep_with_next = True
     t13_imp_rows = []
     for s, sc, m in [("time_wise", "11_si", "xgboost"), ("time_wise", "5_core", "mlp"), ("host_wise", "5_core", "xgboost"), ("unsw_to_cic", "5_core", "mlp"), ("cic_to_unsw", "5_core", "lightgbm")]:
         for rk, r in enumerate(imp[s][sc][m][:3], start=1):
@@ -735,8 +761,19 @@ def build_final_manuscript() -> None:
         "Table 13. Top-3 permutation ROC-AUC importances (5-repeat test permutation) and normalized tree split-gain weights.",
         ["Strategy", "Schema", "Model", "Rank", "Feature", "Perm ΔROC-AUC", "Tree Gain"],
         t13_imp_rows,
-        col_widths=[0.92, 0.62, 1.08, 0.45, 1.32, 1.42, 1.02],
-        font_pt=7.1,
+        col_widths=[0.84, 0.56, 0.96, 0.42, 1.35, 1.45, 1.25],
+        font_pt=6.8,
+        alignments=[
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.CENTER,
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.LEFT,
+            WD_ALIGN_PARAGRAPH.CENTER,
+        ],
+        row_pad=20,
+        keep_together=True,
     )
 
     add_heading(doc, "8.3 Threats to Validity and Availability", level=2)
@@ -806,10 +843,10 @@ def build_final_manuscript() -> None:
         p.paragraph_format.left_indent = Inches(0.25)
         p.paragraph_format.first_line_indent = Inches(-0.25)
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(2.5)
+        p.paragraph_format.space_after = Pt(1.8)
         r = p.add_run(rf)
         r.font.name = "Georgia"
-        r.font.size = Pt(8.6)
+        r.font.size = Pt(8.5)
         r.font.color.rgb = DARK
 
     OUT_MAIN.parent.mkdir(parents=True, exist_ok=True)
