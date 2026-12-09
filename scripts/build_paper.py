@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the revised PhantomTrace main manuscript (Tables 1-8, Figures 1-5) and Supplementary Material (Tables S1-S5) directly from verified JSON artifacts."""
+"""Build the single self-contained final PhantomTrace manuscript (Tables 1-8, Figures 1-5, Appendix A Tables A1-A5) directly from verified JSON artifacts."""
 
 from __future__ import annotations
 
@@ -15,8 +15,7 @@ from docx.oxml.ns import nsdecls, qn
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 FIGS = RESULTS / "figures"
-OUT_MAIN = Path("/home/spidey/Downloads/PhantomTrace_Revised_Manuscript.docx")
-OUT_SUPP = Path("/home/spidey/Downloads/PhantomTrace_Supplementary_Material.docx")
+OUT_MAIN = Path("/home/spidey/Downloads/PhantomTrace_Final_Manuscript.docx")
 
 NAVY = RGBColor(0x1E, 0x3A, 0x5F)
 SLATE = RGBColor(0x33, 0x41, 0x55)
@@ -385,7 +384,7 @@ def build_all() -> None:
     add_bullet(doc, "(4) Schema-Resolved Saturation Diagnosis & Asymmetric CORAL Findings: ",
                "Separates 5_core reverse probability saturation (34.21% < 10^-6 from packet-count/size shifts) from 11_si forward saturation (46.04% < 10^-6 from constant-source variance scaling) and demonstrates asymmetric unlabeled CORAL recovery (+0.5401 SVM MCC on CIC→UNSW vs. failure on UNSW→CIC).")
     add_bullet(doc, "(5) Cross-Attack Extension & Reproducible Artifact Release: ",
-               "Extends cross-corpus evaluation to DoS/DDoS flows across all three datasets (Supplementary Table S3) and provides full split definitions, scripts, containers, and a live Streamlit/Scapy auditing tool (src/, experiments/, splits/, results/, tool/).")
+               "Extends cross-corpus evaluation to DoS/DDoS flows across all three datasets (Appendix Table A3) and provides full split definitions, scripts, containers, and a live Streamlit/Scapy auditing tool (src/, experiments/, splits/, results/, tool/).")
 
     # 2. Related Work
     add_heading(doc, "2. Related Work", level=1)
@@ -409,7 +408,7 @@ def build_all() -> None:
     add_heading(doc, "3.2 Evaluation Cohorts and Isolation Guarantees", level=2)
     add_body(
         doc,
-        "Across our study, ten evaluation cohorts cover all three experimental axes (Table 1): four primary PortScan/Reconnaissance cohorts (next-day CIC time_wise, IP-disjoint NF-ToN-IoT host_wise, unsw_to_cic, and cic_to_unsw), two third-dataset Reconnaissance transfer tests onto NF-ToN-IoT-v2 (unsw_to_ton, cic_to_ton), and four DoS/DDoS generalization cohorts (dos_unsw_to_cic, dos_cic_to_unsw, dos_unsw_to_ton, dos_cic_to_ton; full results in Supplementary Table S3). Importantly, time_wise trains and validates on Thursday captures separated by a 5.6-minute buffer and evaluates on Friday after a 15.93 h overnight gap within the same CIC testbed subnet; thus it represents a next-day single-network chronological holdout rather than multi-month enterprise drift."
+        "Across our study, ten evaluation cohorts cover all three experimental axes (Table 1): four primary PortScan/Reconnaissance cohorts (next-day CIC time_wise, IP-disjoint NF-ToN-IoT host_wise, unsw_to_cic, and cic_to_unsw), two third-dataset Reconnaissance transfer tests onto NF-ToN-IoT-v2 (unsw_to_ton, cic_to_ton), and four DoS/DDoS generalization cohorts (dos_unsw_to_cic, dos_cic_to_unsw, dos_unsw_to_ton, dos_cic_to_ton; full results in Appendix Table A3). Importantly, time_wise trains and validates on Thursday captures separated by a 5.6-minute buffer and evaluates on Friday after a 15.93 h overnight gap within the same CIC testbed subnet; thus it represents a next-day single-network chronological holdout rather than multi-month enterprise drift."
     )
     t1_rows = []
     for s in ["time_wise", "host_wise", "unsw_to_cic", "cic_to_unsw"]:
@@ -485,7 +484,7 @@ def build_all() -> None:
     add_heading(doc, "5.1 Primary 5-Core Benchmark Across Six Strategies", level=2)
     add_body(
         doc,
-        "Table 3 presents the primary 5_core benchmark across all six Reconnaissance evaluation strategies (detailed 5_core vs. 11_si schema sensitivity is provided in Supplementary Table S1). Within Cleaned CIC-IDS-2017 next-day transfer (time_wise), CatBoost leads with F1 = 0.9902 ± 0.0016 (MCC = 0.9849, FPR = 0.0038), followed by SVM (MCC = 0.9781), LightGBM (0.9761), and XGBoost (0.9737). On IP-disjoint host_wise NF-ToN-IoT-v2 testing, tree ensembles retain strong aggregate point estimates (XGBoost F1 = 0.9168, MCC = 0.7626, FPR = 0.0299), whereas SVM (FPR = 0.8428), Isolation Forest (0.8270), and MLP (0.7399) suffer severe false-alarm overload (8,916–9,477 alerts/10k). Across corpora without synthetic leakage, tree ensembles collapse on UNSW→CIC (F1 = 0.0000, MCC ≤ -0.2889), while SVM retains strong ranking separability (ROC-AUC = 0.9968, MCC = +0.4733, FPR = 0.5507). On cic_to_unsw and third-dataset cic_to_ton / unsw_to_ton, default-threshold GBDT and neural models fail around or below trivial chance (Figure 2)."
+        "Table 3 presents the primary 5_core benchmark across all six Reconnaissance evaluation strategies (detailed 5_core vs. 11_si schema sensitivity is provided in Appendix Table A1). Within Cleaned CIC-IDS-2017 next-day transfer (time_wise), CatBoost leads with F1 = 0.9902 ± 0.0016 (MCC = 0.9849, FPR = 0.0038), followed by SVM (MCC = 0.9781), LightGBM (0.9761), and XGBoost (0.9737). On IP-disjoint host_wise NF-ToN-IoT-v2 testing, tree ensembles retain strong aggregate point estimates (XGBoost F1 = 0.9168, MCC = 0.7626, FPR = 0.0299), whereas SVM (FPR = 0.8428), Isolation Forest (0.8270), and MLP (0.7399) suffer severe false-alarm overload (8,916–9,477 alerts/10k). Across corpora without synthetic leakage, tree ensembles collapse on UNSW→CIC (F1 = 0.0000, MCC ≤ -0.2889), while SVM retains strong ranking separability (ROC-AUC = 0.9968, MCC = +0.4733, FPR = 0.5507). On cic_to_unsw and third-dataset cic_to_ton / unsw_to_ton, default-threshold GBDT and neural models fail around or below trivial chance (Figure 2)."
     )
     t3_rows = []
     for s in ["time_wise", "host_wise", "unsw_to_cic", "cic_to_unsw", "unsw_to_ton", "cic_to_ton"]:
@@ -518,7 +517,7 @@ def build_all() -> None:
         f"Every 5-seed pooled bootstrap CI strictly brackets its Table 3 mean (e.g., RF time_wise MCC = 0.9532 ∈ [+0.9511, +0.9555]; MLP unsw_to_cic MCC = -0.0779 ∈ [-0.0809, -0.0746]; CatBoost vs. IF time_wise deduplicated McNemar across N_uniq = {tw_mc_cb_if['n_unique']:,} unique flows yields χ² = {tw_mc_cb_if['chi2']:.2f}, p_Holm = {tw_mc_cb_if['p_holm']:.2e}). "
         f"Crucially, on host_wise—where 98.2% of 65,755 flows are exact duplicates originating from just 110 disjoint test source IPs—IP-level cluster bootstrapping yields wide uncertainty intervals (XGBoost MCC = +0.7626, IP-cluster 95% CI [-0.0058, +0.7725]) because scanner volume concentrates heavily on top scanning IPs. "
         f"Deduplicating to N_uniq = {hw_mc_xg_if['n_unique']:,} unique flow vectors reduces host_wise XGBoost MCC to [+0.3060, +0.4199] and shrinks pairwise McNemar χ² to {hw_mc_xg_if['chi2']:.2f} (XGB vs. IF, p_Holm = {hw_mc_xg_if['p_holm']:.2e}). "
-        f"Across all 110 independent IPs, paired Wilcoxon tests show CatBoost significantly outperforms MLP (p_Holm = {hw_wx_cb_mlp['p_holm']:.2e}) and Isolation Forest (p_Holm = {hw_wx_cb_if['p_holm']:.4f}), whereas CatBoost vs. SVM is not significant at the host level (p_Holm = {hw_wx_cb_svm['p_holm']:.4f}; Supplementary Table S5)."
+        f"Across all 110 independent IPs, paired Wilcoxon tests show CatBoost significantly outperforms MLP (p_Holm = {hw_wx_cb_mlp['p_holm']:.2e}) and Isolation Forest (p_Holm = {hw_wx_cb_if['p_holm']:.4f}), whereas CatBoost vs. SVM is not significant at the host level (p_Holm = {hw_wx_cb_svm['p_holm']:.4f}; Appendix Table A5)."
     )
     t4_rows = []
     for s in ["time_wise", "host_wise", "unsw_to_cic", "cic_to_unsw"]:
@@ -572,7 +571,7 @@ def build_all() -> None:
     add_heading(doc, "7.1 Dataset Cleaning and 2×2 Prevalence-Duplicate Decomposition", level=2)
     add_body(
         doc,
-        "Replacing Original Raw CIC-IDS-2017 (63.43% duplicates) with Engelen Cleaned CIC-IDS-2017 (39.38% duplicates) improves UNSW→CIC SVM ROC-AUC from 0.9257 to 0.9968, yet leaves all four tree ensembles collapsed at F1 = 0.0000 (Supplementary Table S2). In our 2×2 counterfactual control on UNSW→CIC (Table 6), removing duplicates at matched full prevalence (π = 0.3553) keeps SVM F1 at 0.6518 (MCC = 0.4213, ROC-AUC = 0.9108), whereas subsampling full traffic down to unique prevalence (π = 0.0047) collapses SVM F1 to 0.0168 (nearly identical to 0.0173 on unique-only flows). Depending on decomposition path—comparing full→full_at_unique_prev ((0.6666 − 0.0168) / (0.6666 − 0.0173) = 100.1%) versus unique_at_full_prev→unique ((0.6518 − 0.0173) / (0.6666 − 0.0173) = 97.7%)—prevalence dilution accounts for 97.7%–100% of raw F1 decay, while flow duplication contributes +0.0866 ROC-AUC inflation on SVM (Figure 5b)."
+        "Replacing Original Raw CIC-IDS-2017 (63.43% duplicates) with Engelen Cleaned CIC-IDS-2017 (39.38% duplicates) improves UNSW→CIC SVM ROC-AUC from 0.9257 to 0.9968, yet leaves all four tree ensembles collapsed at F1 = 0.0000 (Appendix Table A2). In our 2×2 counterfactual control on UNSW→CIC (Table 6), removing duplicates at matched full prevalence (π = 0.3553) keeps SVM F1 at 0.6518 (MCC = 0.4213, ROC-AUC = 0.9108), whereas subsampling full traffic down to unique prevalence (π = 0.0047) collapses SVM F1 to 0.0168 (nearly identical to 0.0173 on unique-only flows). Depending on decomposition path—comparing full→full_at_unique_prev ((0.6666 − 0.0168) / (0.6666 − 0.0173) = 100.1%) versus unique_at_full_prev→unique ((0.6518 − 0.0173) / (0.6666 − 0.0173) = 97.7%)—prevalence dilution accounts for 97.7%–100% of raw F1 decay, while flow duplication contributes +0.0866 ROC-AUC inflation on SVM (Figure 5b)."
     )
     t6_rows = []
     for cname, lbl in [
@@ -650,7 +649,7 @@ def build_all() -> None:
     add_heading(doc, "8. DoS/DDoS Generalization Summary and Threats to Validity", level=1)
     add_body(
         doc,
-        "Across four cross-dataset DoS/DDoS pairs (Figure 5a; full results in Supplementary Tables S1–S4), directional asymmetry persists identically: dos_unsw_to_ton reaches XGBoost MCC = 0.4729 (F1 = 0.6214) and dos_cic_to_ton reaches MLP MCC = 0.4464 (F1 = 0.5777), whereas reverse dos_cic_to_unsw GBDTs fail completely (F1 = 0.0002–0.0029). "
+        "Across four cross-dataset DoS/DDoS pairs (Figure 5a; full results in Appendix Tables A1–A4), directional asymmetry persists identically: dos_unsw_to_ton reaches XGBoost MCC = 0.4729 (F1 = 0.6214) and dos_cic_to_ton reaches MLP MCC = 0.4464 (F1 = 0.5777), whereas reverse dos_cic_to_unsw GBDTs fail completely (F1 = 0.0002–0.0029). "
         "Limitations & Availability: Distinct exporter timeout semantics (e.g., UNSW state vs. CIC flag ratios; ToN duration/pkts interval derivation), single-network next-day temporal scope (15.93 h gap rather than longitudinal enterprise drift), and fixed UNSW training sample budgets (10,000 rows; scaling to full 41.9k rows shifts boundary stability) remain active boundaries. Complete source code (src/, experiments/, scripts/), materialized Parquet splits (splits/), derived feature tables (data/mapped/), compressed predictions (results/), Dockerfile, .zenodo.json, and live tool (tool/) are maintained on branch paper-benchmark-release of https://github.com/heyiamrachappa/Phantom-Trace."
     )
     add_figure(doc, FIGS / "fig5_dos_and_cleaning_audit.png",
@@ -724,58 +723,49 @@ def build_all() -> None:
         r.font.size = Pt(8.6)
         r.font.color.rgb = DARK
 
-    doc.save(OUT_MAIN)
-    print(f"Saved main manuscript -> {OUT_MAIN} ({OUT_MAIN.stat().st_size / 1024:.1f} KB)")
+    # ================= APPENDIX A (UNIFIED STANDALONE TABLES A1–A5) =================
+    add_heading(doc, "Appendix A. Detailed Extended Empirical Tables", level=1)
+    add_body(doc, "This appendix integrates full secondary ablations into a single standalone manuscript: Schema Sensitivity (Table A1), Unit-Mismatch & Raw-vs-Cleaned CIC Ablation (Table A2), DoS/DDoS Generalization (Table A3), Permutation & Tree-Gain Feature Importance (Table A4), and Deduplicated McNemar & 110-IP Wilcoxon Tests (Table A5).")
 
-    # ================= SUPPLEMENTARY MATERIAL =================
-    sdoc = setup_doc("PhantomTrace — Supplementary Material")
-    st = sdoc.add_paragraph()
-    rt = st.add_run("Supplementary Material — PhantomTrace Empirical Audit")
-    rt.font.name = "Georgia"
-    rt.font.size = Pt(15)
-    rt.font.bold = True
-    rt.font.color.rgb = NAVY
-    add_body(sdoc, "Contains detailed secondary tables referenced in the main manuscript: Schema Sensitivity (Table S1), Unit-Mismatch & Raw-vs-Cleaned CIC Ablation (Table S2), DoS/DDoS Generalization (Table S3), Permutation & Tree-Gain Feature Importance (Table S4), and Deduplicated McNemar & 110-IP Wilcoxon Tests (Table S5).")
-
-    # Table S1: 5_core vs 11_si
-    s1_rows = []
+    # Table A1: 5_core vs 11_si
+    a1_rows = []
     for s in ["time_wise", "host_wise", "unsw_to_cic", "cic_to_unsw"]:
         for m in MODEL_ORDER:
             d5, d11 = prim["results"][s]["5_core"][m], prim["results"][s]["11_si"][m]
-            s1_rows.append([s, MODEL_LABELS[m], f"{d5['f1']['mean']:.4f}", f"{d11['f1']['mean']:.4f}", f"{d5['mcc']['mean']:.4f}", f"{d11['mcc']['mean']:.4f}", f"{d11['mcc']['mean']-d5['mcc']['mean']:+.4f}", f"{d5['roc_auc']['mean']:.4f}", f"{d11['roc_auc']['mean']:.4f}"])
-    add_table(sdoc, "Table S1. Schema sensitivity comparing strictly shared 5-core features against zero-imputed 11-SI features.", ["Strategy", "Model", "5-Core F1", "11-SI F1", "5-Core MCC", "11-SI MCC", "ΔMCC", "5-Core ROC", "11-SI ROC"], s1_rows, [0.92, 1.15, 0.70, 0.68, 0.72, 0.70, 0.62, 0.67, 0.67], 7.2)
+            a1_rows.append([s, MODEL_LABELS[m], f"{d5['f1']['mean']:.4f}", f"{d11['f1']['mean']:.4f}", f"{d5['mcc']['mean']:.4f}", f"{d11['mcc']['mean']:.4f}", f"{d11['mcc']['mean']-d5['mcc']['mean']:+.4f}", f"{d5['roc_auc']['mean']:.4f}", f"{d11['roc_auc']['mean']:.4f}"])
+    add_table(doc, "Table A1. Schema sensitivity comparing strictly shared 5-core features against zero-imputed 11-SI features.", ["Strategy", "Model", "5-Core F1", "11-SI F1", "5-Core MCC", "11-SI MCC", "ΔMCC", "5-Core ROC", "11-SI ROC"], a1_rows, [0.92, 1.15, 0.70, 0.68, 0.72, 0.70, 0.62, 0.67, 0.67], 7.2)
 
-    # Table S2: Unit & Cleaning Ablation
-    s2_rows = []
+    # Table A2: Unit & Cleaning Ablation
+    a2_rows = []
     for ck, clbl in [("unsw_to_clean_cic_5core", "Cleaned CIC (dup=39.38%)"), ("unsw_to_raw_cic_5core", "Raw CIC (dup=63.43%)")]:
         for m in MODEL_ORDER:
             d = ua["raw_vs_cleaned_cic"][ck][m]
-            s2_rows.append(["Cleaning", clbl, MODEL_LABELS[m], f"{d['f1']['mean']:.4f}", f"{d['mcc']['mean']:.4f}", f"{d['roc_auc']['mean']:.4f}", f"{d['fpr']['mean']:.4f}"])
+            a2_rows.append(["Cleaning", clbl, MODEL_LABELS[m], f"{d['f1']['mean']:.4f}", f"{d['mcc']['mean']:.4f}", f"{d['roc_auc']['mean']:.4f}", f"{d['fpr']['mean']:.4f}"])
     for ck, clbl in [("unsw_to_cic_si_11", "UNSW→CIC (SI 11)"), ("unsw_to_cic_uncorrected_11", "UNSW→CIC (Uncorr. μs)"), ("cic_to_unsw_si_11", "CIC→UNSW (SI 11)"), ("cic_to_unsw_uncorrected_11", "CIC→UNSW (Uncorr. μs)")]:
         for m in ["random_forest", "xgboost", "svm", "isolation_forest", "mlp"]:
             d = ua["unit_ablation"][ck][m]
-            s2_rows.append(["Unit Abl.", clbl, MODEL_LABELS[m], f"{d['f1']['mean']:.4f}", f"{d['mcc']['mean']:.4f}", f"{d['roc_auc']['mean']:.4f}", f"{d['fpr']['mean']:.4f}"])
-    add_table(sdoc, "Table S2. Engelen-Cleaned vs. Raw CIC-IDS-2017 comparison (5-core) and SI vs. uncorrected-μs diagnostic unit ablation (11 features).", ["Audit", "Condition", "Model", "F1", "MCC", "ROC-AUC", "FPR"], s2_rows, [0.85, 1.65, 1.35, 0.72, 0.76, 0.75, 0.75], 7.2)
+            a2_rows.append(["Unit Abl.", clbl, MODEL_LABELS[m], f"{d['f1']['mean']:.4f}", f"{d['mcc']['mean']:.4f}", f"{d['roc_auc']['mean']:.4f}", f"{d['fpr']['mean']:.4f}"])
+    add_table(doc, "Table A2. Engelen-Cleaned vs. Raw CIC-IDS-2017 comparison (5-core) and SI vs. uncorrected-μs diagnostic unit ablation (11 features).", ["Audit", "Condition", "Model", "F1", "MCC", "ROC-AUC", "FPR"], a2_rows, [0.85, 1.65, 1.35, 0.72, 0.76, 0.75, 0.75], 7.2)
 
-    # Table S3: DoS/DDoS Generalization
-    s3_rows = []
+    # Table A3: DoS/DDoS Generalization
+    a3_rows = []
     for s in ["dos_unsw_to_cic", "dos_cic_to_unsw", "dos_unsw_to_ton", "dos_cic_to_ton"]:
         ref = dos["all_positive_reference"][s]
         for m in MODEL_ORDER:
             d = dos["results"][s]["5_core"][m]
-            s3_rows.append([s, MODEL_LABELS[m], f"{ref['f1']:.4f}", f"{d['f1']['mean']:.4f}", f"{d['mcc']['mean']:.4f}", f"{d['balanced_accuracy']['mean']:.4f}", f"{d['roc_auc']['mean']:.4f}", f"{d['fpr']['mean']:.4f}"])
-    add_table(sdoc, "Table S3. Cross-dataset DoS / DDoS generalization across all seven models (5-core SI features).", ["Strategy", "Model", "All-Pos F1", "F1", "MCC", "BA", "ROC-AUC", "FPR"], s3_rows, [1.05, 1.25, 0.75, 0.72, 0.76, 0.72, 0.78, 0.80], 7.2)
+            a3_rows.append([s, MODEL_LABELS[m], f"{ref['f1']:.4f}", f"{d['f1']['mean']:.4f}", f"{d['mcc']['mean']:.4f}", f"{d['balanced_accuracy']['mean']:.4f}", f"{d['roc_auc']['mean']:.4f}", f"{d['fpr']['mean']:.4f}"])
+    add_table(doc, "Table A3. Cross-dataset DoS / DDoS generalization across all seven models (5-core SI features).", ["Strategy", "Model", "All-Pos F1", "F1", "MCC", "BA", "ROC-AUC", "FPR"], a3_rows, [1.05, 1.25, 0.75, 0.72, 0.76, 0.72, 0.78, 0.80], 7.2)
 
-    # Table S4: Feature Importance
-    s4_rows = []
+    # Table A4: Feature Importance
+    a4_rows = []
     for s, sc, m in [("time_wise", "11_si", "xgboost"), ("time_wise", "5_core", "mlp"), ("host_wise", "5_core", "xgboost"), ("unsw_to_cic", "5_core", "mlp"), ("cic_to_unsw", "5_core", "lightgbm")]:
         for rk, r in enumerate(imp[s][sc][m][:3], start=1):
             tg = f"{r['tree_gain_norm']:.4f}" if r["tree_gain_norm"] is not None else "—"
-            s4_rows.append([s, sc, MODEL_LABELS[m], str(rk), r["feature"], f"{r['perm_roc_mean']:+.5f} ± {r['perm_roc_std']:.5f}", tg])
-    add_table(sdoc, "Table S4. Top-3 permutation ROC-AUC importances and normalized split-gain weights.", ["Strategy", "Schema", "Model", "Rank", "Feature", "Perm ΔROC-AUC", "Tree Gain"], s4_rows, [0.95, 0.65, 1.15, 0.45, 1.38, 1.45, 0.80], 7.2)
+            a4_rows.append([s, sc, MODEL_LABELS[m], str(rk), r["feature"], f"{r['perm_roc_mean']:+.5f} ± {r['perm_roc_std']:.5f}", tg])
+    add_table(doc, "Table A4. Top-3 permutation ROC-AUC importances and normalized split-gain weights.", ["Strategy", "Schema", "Model", "Rank", "Feature", "Perm ΔROC-AUC", "Tree Gain"], a4_rows, [0.95, 0.65, 1.15, 0.45, 1.38, 1.45, 0.80], 7.2)
 
-    # Table S5: Deduplicated McNemar & 110-IP Wilcoxon
-    s5_rows = []
+    # Table A5: Deduplicated McNemar & 110-IP Wilcoxon
+    a5_rows = []
     for s in ["time_wise", "host_wise", "unsw_to_cic", "cic_to_unsw"]:
         for pk in ["random_forest_vs_xgboost", "xgboost_vs_catboost", "catboost_vs_svm", "xgboost_vs_isolation_forest", "catboost_vs_mlp"]:
             if pk in stats["dedup_mcnemar_pairwise"][s]["5_core"]:
@@ -784,11 +774,11 @@ def build_all() -> None:
                 if s == "host_wise" and pk in stats["host_wise_ip_wilcoxon"]["5_core"]:
                     w = stats["host_wise_ip_wilcoxon"]["5_core"][pk]
                     ip_w = f"W={w['wilcoxon_stat']:.1f} (p={w['p_holm']:.2e})"
-                s5_rows.append([s, pk, f"{r['n_unique']:,}", f"{r['chi2']:.2f}", f"{r['p_holm']:.2e}", str(r['significant_005']), ip_w])
-    add_table(sdoc, "Table S5. Deduplicated unique-vector Holm-McNemar contingency tests and 110-IP paired Wilcoxon tests (host_wise).", ["Strategy", "Model Pair", "Unique Flows", "Dedup χ²", "p_Holm", "Sig (0.05)", "110-IP Wilcoxon"], s5_rows, [0.85, 1.72, 0.82, 0.72, 0.72, 0.65, 1.35], 7.0)
+                a5_rows.append([s, pk, f"{r['n_unique']:,}", f"{r['chi2']:.2f}", f"{r['p_holm']:.2e}", str(r['significant_005']), ip_w])
+    add_table(doc, "Table A5. Deduplicated unique-vector Holm-McNemar contingency tests and 110-IP paired Wilcoxon tests (host_wise).", ["Strategy", "Model Pair", "Unique Flows", "Dedup χ²", "p_Holm", "Sig (0.05)", "110-IP Wilcoxon"], a5_rows, [0.85, 1.72, 0.82, 0.72, 0.72, 0.65, 1.35], 7.0)
 
-    sdoc.save(OUT_SUPP)
-    print(f"Saved Supplementary Material -> {OUT_SUPP} ({OUT_SUPP.stat().st_size / 1024:.1f} KB)")
+    doc.save(OUT_MAIN)
+    print(f"Saved unified standalone manuscript -> {OUT_MAIN} ({OUT_MAIN.stat().st_size / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":
