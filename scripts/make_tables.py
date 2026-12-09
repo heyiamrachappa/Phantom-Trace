@@ -98,9 +98,9 @@ def make_all_tables() -> dict:
     stats = _load("metrics/q1_statistics_and_shift.json")
     imp = _load("shap/q1_importance.json")
 
-    md = ["# PhantomTrace Q1 Regenerated Tables (Solely from `results/`)\n"]
+    md = ["# PhantomTrace Regenerated Paper Tables (Solely from `results/`)\n"]
 
-    # Table 1: Q1 Dataset Splits
+    # Table 1: Leakage-Free Dataset Splits
     t1_rows = []
     for s in ["time_wise", "host_wise", "unsw_to_cic", "cic_to_unsw", "dos_unsw_to_cic", "dos_cic_to_unsw"]:
         r = splits[s]
@@ -121,7 +121,7 @@ def make_all_tables() -> dict:
             "All-Pos F1": _fmt(all_pos, 4),
             "Isolation Guarantee": extra,
         })
-    _write_table("table_01_splits", pd.DataFrame(t1_rows), md, "Table 1: Q1 Split Construction & Isolation")
+    _write_table("table_01_splits", pd.DataFrame(t1_rows), md, "Table 1: Split Construction & Structural Isolation")
 
     # Table 2: Canonical SI Feature Schema & Support
     schema_specs = [
@@ -349,32 +349,34 @@ def make_all_tables() -> dict:
                 })
     _write_table("table_10_dos_generalization", pd.DataFrame(t10_rows), md, "Table 10: Generalization to DoS / DDoS Cross-Dataset Transfer")
 
-    # Table 11: Bootstrap CIs & Distribution Shift Diagnostics
+    # Table 11: 5-Seed Pooled / IP-Cluster Bootstrap CIs & Unique-Vector Dedup CIs
     t11_rows = []
     for s in ["unsw_to_cic", "cic_to_unsw", "time_wise", "host_wise"]:
         for m in MODEL_ORDER:
             ci5 = stats["bootstrap_cis_95"][s]["5_core"][m]
+            dci = stats["dedup_bootstrap_cis_95"][s]["5_core"][m]
             t11_rows.append({
                 "Strategy (5-Core)": s,
                 "Model": MODEL_LABELS[m],
-                "F1 95% Bootstrap CI": f"[{ci5['f1_ci95'][0]:.4f}, {ci5['f1_ci95'][1]:.4f}]",
-                "MCC 95% Bootstrap CI": f"[{ci5['mcc_ci95'][0]:+.4f}, {ci5['mcc_ci95'][1]:+.4f}]",
-                "BA 95% Bootstrap CI": f"[{ci5['ba_ci95'][0]:.4f}, {ci5['ba_ci95'][1]:.4f}]",
+                "F1 95% Pooled/Cluster CI": f"[{ci5['f1_ci95'][0]:.4f}, {ci5['f1_ci95'][1]:.4f}]",
+                "MCC 95% Pooled/Cluster CI": f"[{ci5['mcc_ci95'][0]:+.4f}, {ci5['mcc_ci95'][1]:+.4f}]",
+                "Unique-Flow MCC 95% CI": f"[{dci['mcc_ci95'][0]:+.4f}, {dci['mcc_ci95'][1]:+.4f}]",
             })
-    _write_table("table_11_bootstrap_cis", pd.DataFrame(t11_rows), md, "Table 11: Stratified 1,000-Resample Bootstrap 95% Confidence Intervals")
+    _write_table("table_11_bootstrap_cis", pd.DataFrame(t11_rows), md, "Table 11: 1,000-Resample 5-Seed Pooled / IP-Cluster Bootstrap 95% CIs")
 
     t12_rows = []
     for direction in ["unsw_to_cic", "cic_to_unsw"]:
         for feat_info in stats["feature_shift_wasserstein_ks"][direction]:
+            w1_str = _fmt(feat_info["wasserstein_standardized"], 4) if feat_info.get("wasserstein_standardized") is not None else "Undef (const)"
             t12_rows.append({
                 "Direction": direction,
                 "Feature": feat_info["feature"],
                 "Src Mean ± SD": f"{feat_info['src_mean']:.3f} ± {feat_info['src_std']:.3f}",
                 "Tgt Mean ± SD": f"{feat_info['tgt_mean']:.3f} ± {feat_info['tgt_std']:.3f}",
-                "Std Wasserstein-1": _fmt(feat_info["wasserstein_standardized"], 4),
+                "Std Wasserstein-1": w1_str,
                 "KS Statistic": _fmt(feat_info["ks_statistic"], 4),
             })
-    _write_table("table_12_shift_diagnostics", pd.DataFrame(t12_rows), md, "Table 12: Per-Feature Wasserstein-1 & KS Distribution Shift Diagnostics")
+    _write_table("table_12_shift_diagnostics", pd.DataFrame(t12_rows), md, "Table 12: Per-Feature Standardized Wasserstein-1 & KS Distribution Shift Diagnostics")
 
     # Table 13: Feature Importance
     t13_rows = []
@@ -440,24 +442,24 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
     box(1.5, 4, 21, 14, "Canonical SI & Schema", "Seconds & s^2 Normalization\n5-Core Common-Support\nvs. 11-SI Feature Schema", fc="#ECFEFF")
     arrow(12.0, 22.4, 12.0, 18.7)
 
-    box(27, 8, 22, 30, "Q1 Leakage-Free Splits",
-        "• UNSW → CIC & CIC → UNSW\n• UNSW/CIC → NF-ToN-IoT-v2\n• Multi-Day Temporal (15.9h gap)\n• Zero-IP-Overlap Host-Wise\n• DoS / DDoS Generalization\n• 1% / 5% / 10% Operational Grid",
+    box(27, 8, 22, 30, "Leakage-Free Splits",
+        "• UNSW → CIC & CIC → UNSW\n• UNSW/CIC → NF-ToN-IoT-v2\n• Next-Day Temporal (15.9h gap)\n• Zero-IP-Overlap Host-Wise\n• DoS / DDoS Generalization\n• 1% / 5% / 10% Operational Grid",
         fc="#FEFCE8", ec="#854D0E")
     arrow(23.2, 30, 26.3, 26)
     arrow(23.2, 11, 26.3, 18)
 
-    box(53.5, 23, 23, 15, "7 Unified Models (5 Seeds)", "RF, XGBoost, LightGBM,\nCatBoost, Single-Fit SVM,\nIF (val-F1), MLP", fc="#F0FDF4", ec="#166534")
-    box(53.5, 4, 23, 14, "Calibration & Adaptation", "Platt, Isotonic, Prev-Adjust,\nUnsupervised Quantile Align\n& Unsupervised CORAL", fc="#FFF7ED", ec="#9A3412")
-    arrow(49.7, 27, 52.8, 30)
-    arrow(49.7, 16, 52.8, 11)
+    box(53.0, 23, 22.5, 15, "7 Unified Models (5 Seeds)", "RF, XGBoost, LightGBM,\nCatBoost, Single-Fit SVM,\nIF (val-F1), MLP", fc="#F0FDF4", ec="#166534")
+    box(53.0, 4, 22.5, 14, "Calibration & Adaptation", "Platt, Isotonic, Prev-Adjust,\nUnsupervised Quantile Align\n& Unsupervised CORAL", fc="#FFF7ED", ec="#9A3412")
+    arrow(49.7, 27, 52.3, 30)
+    arrow(49.7, 16, 52.3, 11)
 
-    box(81, 8, 17, 30, "Q1 Audits & CIs",
-        "MCC, BA, FPR,\nAlerts/10k, P@1k\n1,000 Bootstrap CIs\nHolm-McNemar Tests\nW1 & KS Collapse\nAudit",
+    box(79.5, 8, 19.0, 30, "Audits & CI Stats",
+        "MCC, BA, FPR,\nAlerts/10k, P@1k\nPooled & Cluster CIs\nDedup McNemar Tests\nW1 & KS Collapse\nAudit",
         fc="#FAF5FF", ec="#6B21A8")
-    arrow(77.2, 30, 80.3, 26)
-    arrow(77.2, 11, 80.3, 18)
+    arrow(76.2, 30, 78.8, 26)
+    arrow(76.2, 11, 78.8, 18)
 
-    ax.set_title("PhantomTrace Q1 Reproducible Intrusion Detection Auditing Architecture", pad=8)
+    ax.set_title("PhantomTrace Reproducible Intrusion Detection Auditing Architecture", pad=8)
     fig.savefig(FIGURES_DIR / "fig1_architecture.png", bbox_inches="tight", dpi=300)
     plt.close(fig)
 
@@ -512,7 +514,7 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
 
     # Fig 4: Mechanistic Probability Collapse (W1/KS Shift) & Unsupervised CORAL Recovery
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.3), dpi=300)
-    w_rows = stats["feature_shift_wasserstein_ks"]["cic_to_unsw"][:8]
+    w_rows = [r for r in stats["feature_shift_wasserstein_ks"]["cic_to_unsw"] if r.get("non_constant_both")]
     feats = [r["feature"].replace("flow_", "") for r in w_rows][::-1]
     w1s = [r["wasserstein_standardized"] for r in w_rows][::-1]
     kss = [r["ks_statistic"] for r in w_rows][::-1]
@@ -521,8 +523,8 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
     axes[0].barh(y_pos + 0.18, kss, height=0.35, color="#1D4ED8", label="KS Statistic")
     axes[0].set_yticks(y_pos)
     axes[0].set_yticklabels(feats)
-    axes[0].set_xlabel("Magnitude of Feature Shift")
-    axes[0].set_title("(a) CIC → UNSW Shift (40.9% MLP p < 10^-6)", fontsize=9.8)
+    axes[0].set_xlabel("Magnitude of Non-Constant Feature Shift")
+    axes[0].set_title("(a) CIC → UNSW Shift (34.2% 5-Core MLP p < 10^-6)", fontsize=9.6)
     axes[0].legend(loc="lower right")
     axes[0].grid(axis="x", alpha=0.25)
 

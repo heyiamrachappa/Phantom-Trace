@@ -205,6 +205,75 @@ def bootstrap_metric_cis(
     return {"f1_ci95": _ci(f1s), "mcc_ci95": _ci(mccs), "ba_ci95": _ci(bas)}
 
 
+def pooled_multiseed_bootstrap_cis(
+    y_true: np.ndarray,
+    preds_by_seed: list[np.ndarray],
+    n_boot: int = 1000,
+    cluster_ids: np.ndarray | None = None,
+    seed: int = 42,
+) -> dict:
+    """Compute 1,000-resample 5-seed pooled 95% CIs (IP-cluster bootstrap when cluster_ids provided)."""
+    rng = np.random.RandomState(seed)
+    P = np.stack(preds_by_seed, axis=0)  # (S, N)
+    S = P.shape[0]
+    f1s, mccs, bas = [], [], []
+
+    if cluster_ids is not None:
+        uniq_clusters, inv = np.unique(cluster_ids, return_inverse=True)
+        n_c = len(uniq_clusters)
+        c_pos = np.bincount(inv[y_true == 1], minlength=n_c).astype(np.float64)
+        c_neg = np.bincount(inv[y_true == 0], minlength=n_c).astype(np.float64)
+        c_tp = np.stack([np.bincount(inv[y_true == 1], weights=P[s, y_true == 1], minlength=n_c) for s in range(S)], axis=0)
+        c_fp = np.stack([np.bincount(inv[y_true == 0], weights=P[s, y_true == 0], minlength=n_c) for s in range(S)], axis=0)
+        c_fn = c_pos[None, :] - c_tp
+        c_tn = c_neg[None, :] - c_fp
+
+        for _ in range(n_boot):
+            idx = rng.randint(0, n_c, size=n_c)
+            counts = np.bincount(idx, minlength=n_c).astype(np.float64)
+            tp = c_tp @ counts
+            fn = c_fn @ counts
+            fp = c_fp @ counts
+            tn = c_tn @ counts
+            f1_s = np.divide(2 * tp, 2 * tp + fp + fn, out=np.zeros(S), where=(2 * tp + fp + fn) > 0)
+            mcc_den = np.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
+            mcc_s = np.divide(tp * tn - fp * fn, mcc_den, out=np.zeros(S), where=mcc_den > 0)
+            tpr = np.divide(tp, tp + fn, out=np.zeros(S), where=(tp + fn) > 0)
+            tnr = np.divide(tn, tn + fp, out=np.zeros(S), where=(tn + fp) > 0)
+            ba_s = 0.5 * (tpr + tnr)
+            f1s.append(float(np.mean(f1_s)))
+            mccs.append(float(np.mean(mcc_s)))
+            bas.append(float(np.mean(ba_s)))
+    else:
+        pos_idx = np.where(y_true == 1)[0]
+        neg_idx = np.where(y_true == 0)[0]
+        n_pos_draw = min(len(pos_idx), 25000)
+        n_neg_draw = min(len(neg_idx), 25000)
+        pos_scale = len(pos_idx) / max(1, n_pos_draw)
+        neg_scale = len(neg_idx) / max(1, n_neg_draw)
+        for _ in range(n_boot):
+            pi = rng.choice(pos_idx, size=n_pos_draw, replace=True)
+            ni = rng.choice(neg_idx, size=n_neg_draw, replace=True)
+            tp = np.sum(P[:, pi] == 1, axis=1).astype(np.float64) * pos_scale
+            fn = np.sum(P[:, pi] == 0, axis=1).astype(np.float64) * pos_scale
+            fp = np.sum(P[:, ni] == 1, axis=1).astype(np.float64) * neg_scale
+            tn = np.sum(P[:, ni] == 0, axis=1).astype(np.float64) * neg_scale
+            f1_s = np.divide(2 * tp, 2 * tp + fp + fn, out=np.zeros(S), where=(2 * tp + fp + fn) > 0)
+            mcc_den = np.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
+            mcc_s = np.divide(tp * tn - fp * fn, mcc_den, out=np.zeros(S), where=mcc_den > 0)
+            tpr = np.divide(tp, tp + fn, out=np.zeros(S), where=(tp + fn) > 0)
+            tnr = np.divide(tn, tn + fp, out=np.zeros(S), where=(tn + fp) > 0)
+            ba_s = 0.5 * (tpr + tnr)
+            f1s.append(float(np.mean(f1_s)))
+            mccs.append(float(np.mean(mcc_s)))
+            bas.append(float(np.mean(ba_s)))
+
+    def _ci(arr):
+        return [round(float(np.percentile(arr, 2.5)), 4), round(float(np.percentile(arr, 97.5)), 4)]
+
+    return {"f1_ci95": _ci(f1s), "mcc_ci95": _ci(mccs), "ba_ci95": _ci(bas)}
+
+
 def mcnemar_test(y_true: np.ndarray, pred_a: np.ndarray, pred_b: np.ndarray) -> dict:
     """Edwards continuity-corrected paired McNemar test on dichotomous predictions."""
     ca = pred_a == y_true
@@ -220,24 +289,28 @@ def mcnemar_test(y_true: np.ndarray, pred_a: np.ndarray, pred_b: np.ndarray) -> 
 
 
 def feature_shift_diagnostics(X_src: np.ndarray, X_tgt: np.ndarray, feature_names: list[str]) -> list[dict]:
-    """Compute per-feature standardized Wasserstein-1 distance and two-sample KS statistic."""
+    """Compute per-feature standardized Wasserstein-1 distance and two-sample KS statistic (skipping constant source cols)."""
     out = []
     for i, feat in enumerate(feature_names):
         s_col = X_src[:, i]
         t_col = X_tgt[:, i]
         mu_s, sd_s = float(np.mean(s_col)), float(np.std(s_col))
         mu_t, sd_t = float(np.mean(t_col)), float(np.std(t_col))
-        denom = sd_s if sd_s > 1e-9 else 1.0
-        w1_norm = float(stats.wasserstein_distance((s_col - mu_s) / denom, (t_col - mu_s) / denom))
         ks_stat, ks_p = stats.ks_2samp(s_col, t_col)
+        valid_std = (sd_s > 1e-9) and (sd_t > 1e-9)
+        if valid_std:
+            w1_norm = round(float(stats.wasserstein_distance((s_col - mu_s) / sd_s, (t_col - mu_s) / sd_s)), 4)
+        else:
+            w1_norm = None
         out.append({
             "feature": feat,
             "src_mean": mu_s,
             "src_std": sd_s,
             "tgt_mean": mu_t,
             "tgt_std": sd_t,
-            "wasserstein_standardized": round(w1_norm, 4),
+            "non_constant_both": bool(valid_std),
+            "wasserstein_standardized": w1_norm,
             "ks_statistic": round(float(ks_stat), 4),
             "ks_p_value": float(ks_p),
         })
-    return sorted(out, key=lambda d: d["wasserstein_standardized"], reverse=True)
+    return sorted(out, key=lambda d: (d["wasserstein_standardized"] is not None, d["wasserstein_standardized"] or d["ks_statistic"]), reverse=True)

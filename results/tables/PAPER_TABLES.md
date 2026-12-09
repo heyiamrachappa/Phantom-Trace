@@ -1,6 +1,6 @@
-# PhantomTrace Q1 Regenerated Tables (Solely from `results/`)
+# PhantomTrace Regenerated Paper Tables (Solely from `results/`)
 
-### Table 1: Q1 Split Construction & Isolation
+### Table 1: Split Construction & Structural Isolation
 
 | Strategy | Train N (Prev) | Val N (Prev) | Test N (Prev) | Train/Test Dup % | All-Pos F1 | Isolation Guarantee |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -577,65 +577,65 @@
 | dos_cic_to_ton | 11_si | 0.5714 | Isolation Forest | 0.3048 ± 0.0042 | -0.5314 | 0.2562 | 0.3360 | 0.9139 |
 | dos_cic_to_ton | 11_si | 0.5714 | MLP | 0.5249 ± 0.0804 | 0.4087 | 0.6656 | 0.6487 | 0.0614 |
 
-### Table 11: Stratified 1,000-Resample Bootstrap 95% Confidence Intervals
+### Table 11: 1,000-Resample 5-Seed Pooled / IP-Cluster Bootstrap 95% CIs
 
-| Strategy (5-Core) | Model | F1 95% Bootstrap CI | MCC 95% Bootstrap CI | BA 95% Bootstrap CI |
+| Strategy (5-Core) | Model | F1 95% Pooled/Cluster CI | MCC 95% Pooled/Cluster CI | Unique-Flow MCC 95% CI |
 | --- | --- | --- | --- | --- |
-| unsw_to_cic | Random Forest | [0.0000, 0.0001] | [-0.3080, -0.2997] | [0.3861, 0.3914] |
-| unsw_to_cic | XGBoost | [0.0000, 0.0000] | [-0.2932, -0.2849] | [0.3954, 0.4004] |
-| unsw_to_cic | LightGBM | [0.0000, 0.0000] | [-0.3304, -0.3219] | [0.3718, 0.3773] |
-| unsw_to_cic | CatBoost | [0.0000, 0.0000] | [-0.3582, -0.3494] | [0.3535, 0.3594] |
-| unsw_to_cic | SVM (RBF+Platt) | [0.6639, 0.6691] | [+0.4682, +0.4778] | [0.7209, 0.7274] |
-| unsw_to_cic | Isolation Forest | [0.0000, 0.0000] | [-0.3978, -0.3893] | [0.3270, 0.3328] |
-| unsw_to_cic | MLP | [0.6592, 0.6643] | [+0.4595, +0.4690] | [0.7150, 0.7214] |
-| cic_to_unsw | Random Forest | [0.0000, 0.0000] | [+0.0000, +0.0000] | [0.5000, 0.5000] |
-| cic_to_unsw | XGBoost | [0.0000, 0.0004] | [-0.0059, +0.0120] | [0.4999, 0.5001] |
-| cic_to_unsw | LightGBM | [0.0000, 0.0000] | [+0.0000, +0.0000] | [0.5000, 0.5000] |
-| cic_to_unsw | CatBoost | [0.0000, 0.0000] | [+0.0000, +0.0000] | [0.5000, 0.5000] |
-| cic_to_unsw | SVM (RBF+Platt) | [0.0000, 0.0000] | [+0.0000, +0.0000] | [0.5000, 0.5000] |
-| cic_to_unsw | Isolation Forest | [0.0000, 0.0000] | [+0.0000, +0.0000] | [0.5000, 0.5000] |
-| cic_to_unsw | MLP | [0.0000, 0.0004] | [-0.0059, +0.0120] | [0.4999, 0.5001] |
-| time_wise | Random Forest | [0.9881, 0.9901] | [+0.9816, +0.9847] | [0.9897, 0.9913] |
-| time_wise | XGBoost | [0.9817, 0.9841] | [+0.9718, +0.9756] | [0.9837, 0.9858] |
-| time_wise | LightGBM | [0.9833, 0.9857] | [+0.9743, +0.9780] | [0.9853, 0.9873] |
-| time_wise | CatBoost | [0.9886, 0.9906] | [+0.9823, +0.9854] | [0.9903, 0.9919] |
-| time_wise | SVM (RBF+Platt) | [0.9843, 0.9872] | [+0.9758, +0.9802] | [0.9910, 0.9927] |
-| time_wise | Isolation Forest | [0.9336, 0.9388] | [+0.8976, +0.9055] | [0.9594, 0.9628] |
-| time_wise | MLP | [0.9842, 0.9871] | [+0.9755, +0.9800] | [0.9909, 0.9926] |
-| host_wise | Random Forest | [0.9137, 0.9187] | [+0.7552, +0.7666] | [0.9098, 0.9146] |
-| host_wise | XGBoost | [0.9143, 0.9193] | [+0.7573, +0.7682] | [0.9106, 0.9155] |
-| host_wise | LightGBM | [0.9142, 0.9192] | [+0.7560, +0.7672] | [0.9097, 0.9146] |
-| host_wise | CatBoost | [0.9144, 0.9193] | [+0.7582, +0.7691] | [0.9113, 0.9161] |
-| host_wise | SVM (RBF+Platt) | [0.8557, 0.8577] | [+0.2805, +0.2973] | [0.5694, 0.5751] |
-| host_wise | Isolation Forest | [0.8265, 0.8300] | [+0.1390, +0.1578] | [0.5469, 0.5532] |
-| host_wise | MLP | [0.8413, 0.8463] | [+0.3364, +0.3559] | [0.6490, 0.6576] |
+| unsw_to_cic | Random Forest | [0.0000, 0.0001] | [-0.3073, -0.2993] | [-0.0399, -0.0387] |
+| unsw_to_cic | XGBoost | [0.0000, 0.0000] | [-0.2932, -0.2849] | [-0.0382, -0.0370] |
+| unsw_to_cic | LightGBM | [0.0000, 0.0000] | [-0.3304, -0.3219] | [-0.0432, -0.0420] |
+| unsw_to_cic | CatBoost | [0.0000, 0.0000] | [-0.3447, -0.3363] | [-0.0461, -0.0450] |
+| unsw_to_cic | SVM (RBF+Platt) | [0.6639, 0.6691] | [+0.4682, +0.4778] | [+0.0564, +0.0606] |
+| unsw_to_cic | Isolation Forest | [0.0000, 0.0000] | [-0.3868, -0.3790] | [-0.0496, -0.0485] |
+| unsw_to_cic | MLP | [0.2570, 0.2588] | [-0.0809, -0.0746] | [-0.0144, -0.0123] |
+| cic_to_unsw | Random Forest | [0.0000, 0.0000] | [+0.0000, +0.0000] | [+0.0000, +0.0000] |
+| cic_to_unsw | XGBoost | [0.0000, 0.0004] | [-0.0059, +0.0120] | [-0.0053, +0.0178] |
+| cic_to_unsw | LightGBM | [0.0000, 0.0000] | [+0.0000, +0.0000] | [+0.0000, +0.0000] |
+| cic_to_unsw | CatBoost | [0.0000, 0.0000] | [+0.0000, +0.0000] | [+0.0000, +0.0000] |
+| cic_to_unsw | SVM (RBF+Platt) | [0.0000, 0.0000] | [+0.0000, +0.0000] | [+0.0000, +0.0000] |
+| cic_to_unsw | Isolation Forest | [0.0000, 0.0000] | [+0.0000, +0.0000] | [+0.0000, +0.0000] |
+| cic_to_unsw | MLP | [0.0000, 0.0004] | [-0.0059, +0.0120] | [-0.0053, +0.0178] |
+| time_wise | Random Forest | [0.9674, 0.9704] | [+0.9511, +0.9555] | [+0.7462, +0.8136] |
+| time_wise | XGBoost | [0.9817, 0.9841] | [+0.9718, +0.9756] | [+0.4523, +0.5326] |
+| time_wise | LightGBM | [0.9833, 0.9857] | [+0.9743, +0.9780] | [+0.6955, +0.7637] |
+| time_wise | CatBoost | [0.9893, 0.9911] | [+0.9834, +0.9863] | [+0.6293, +0.6988] |
+| time_wise | SVM (RBF+Platt) | [0.9843, 0.9872] | [+0.9758, +0.9802] | [+0.4566, +0.4958] |
+| time_wise | Isolation Forest | [0.8997, 0.9029] | [+0.8610, +0.8654] | [+0.1059, +0.1471] |
+| time_wise | MLP | [0.9812, 0.9839] | [+0.9709, +0.9751] | [+0.4431, +0.4783] |
+| host_wise | Random Forest | [0.0000, 0.9179] | [-0.0063, +0.7708] | [+0.3121, +0.4204] |
+| host_wise | XGBoost | [0.0000, 0.9184] | [-0.0058, +0.7725] | [+0.3060, +0.4199] |
+| host_wise | LightGBM | [0.0000, 0.9185] | [-0.0058, +0.7718] | [+0.3143, +0.4251] |
+| host_wise | CatBoost | [0.0000, 0.9183] | [-0.0059, +0.7721] | [+0.3127, +0.4197] |
+| host_wise | SVM (RBF+Platt) | [0.0000, 0.8576] | [-0.0057, +0.6461] | [+0.2548, +0.3655] |
+| host_wise | Isolation Forest | [0.0000, 0.8288] | [-0.0060, +0.6958] | [-0.0306, +0.0777] |
+| host_wise | MLP | [0.0000, 0.8524] | [-0.0041, +0.3892] | [+0.2900, +0.3953] |
 
-### Table 12: Per-Feature Wasserstein-1 & KS Distribution Shift Diagnostics
+### Table 12: Per-Feature Standardized Wasserstein-1 & KS Distribution Shift Diagnostics
 
 | Direction | Feature | Src Mean ± SD | Tgt Mean ± SD | Std Wasserstein-1 | KS Statistic |
 | --- | --- | --- | --- | --- | --- |
-| unsw_to_cic | flow_size_var | 0.000 ± 0.000 | 68653.461 ± 300073.271 | 68653.4610 | 0.5992 |
-| unsw_to_cic | flow_interval_var | 0.000 ± 0.000 | 30.413 ± 254.420 | 30.4129 | 0.5310 |
 | unsw_to_cic | flow_rst_ratio | 0.000 ± 0.017 | 0.183 ± 0.237 | 10.5461 | 0.4080 |
 | unsw_to_cic | flow_duration | 0.982 ± 4.591 | 9.871 ± 28.751 | 1.9949 | 0.2879 |
 | unsw_to_cic | flow_size_mean | 168.676 ± 186.360 | 87.196 ± 151.217 | 0.4410 | 0.4294 |
-| unsw_to_cic | flow_ack_ratio | 0.000 ± 0.000 | 0.385 ± 0.369 | 0.3854 | 0.5769 |
 | unsw_to_cic | flow_packet_count | 44.624 ± 126.541 | 19.343 ± 1684.369 | 0.3194 | 0.4669 |
 | unsw_to_cic | flow_bytes | 20714.606 ± 108924.238 | 15196.097 ± 2166497.769 | 0.2355 | 0.5180 |
-| unsw_to_cic | flow_syn_ratio | 0.000 ± 0.000 | 0.201 ± 0.232 | 0.2014 | 0.5532 |
 | unsw_to_cic | flow_interval_mean | 0.837 ± 4.714 | 0.642 ± 3.185 | 0.1301 | 0.2705 |
-| unsw_to_cic | flow_fin_ratio | 0.000 ± 0.000 | 0.024 ± 0.068 | 0.0241 | 0.1863 |
-| cic_to_unsw | flow_ack_ratio | 0.414 ± 0.330 | 0.000 ± 0.000 | 1.2553 | 0.6742 |
-| cic_to_unsw | flow_syn_ratio | 0.268 ± 0.239 | 0.000 ± 0.000 | 1.1204 | 0.6554 |
+| unsw_to_cic | flow_size_var | 0.000 ± 0.000 | 68653.461 ± 300073.271 | Undef (const) | 0.5992 |
+| unsw_to_cic | flow_ack_ratio | 0.000 ± 0.000 | 0.385 ± 0.369 | Undef (const) | 0.5769 |
+| unsw_to_cic | flow_syn_ratio | 0.000 ± 0.000 | 0.201 ± 0.232 | Undef (const) | 0.5532 |
+| unsw_to_cic | flow_interval_var | 0.000 ± 0.000 | 30.413 ± 254.420 | Undef (const) | 0.5310 |
+| unsw_to_cic | flow_fin_ratio | 0.000 ± 0.000 | 0.024 ± 0.068 | Undef (const) | 0.1863 |
 | cic_to_unsw | flow_rst_ratio | 0.253 ± 0.247 | 0.001 ± 0.022 | 1.0252 | 0.5433 |
 | cic_to_unsw | flow_packet_count | 9.539 ± 42.633 | 44.670 ± 132.861 | 0.8252 | 0.5052 |
 | cic_to_unsw | flow_size_mean | 68.884 ± 140.247 | 168.016 ± 186.067 | 0.7082 | 0.5536 |
 | cic_to_unsw | flow_bytes | 3953.947 ± 44260.174 | 21101.860 ± 122373.324 | 0.3885 | 0.5453 |
-| cic_to_unsw | flow_fin_ratio | 0.019 ± 0.063 | 0.000 ± 0.000 | 0.3032 | 0.1488 |
 | cic_to_unsw | flow_duration | 7.690 ± 25.621 | 1.007 ± 4.668 | 0.2750 | 0.3886 |
-| cic_to_unsw | flow_size_var | 54802.507 ± 249794.821 | 0.000 ± 0.000 | 0.2194 | 0.4665 |
 | cic_to_unsw | flow_interval_mean | 0.537 ± 3.177 | 0.830 ± 4.686 | 0.1833 | 0.3253 |
-| cic_to_unsw | flow_interval_var | 25.974 ± 248.158 | 0.000 ± 0.000 | 0.1047 | 0.4147 |
+| cic_to_unsw | flow_ack_ratio | 0.414 ± 0.330 | 0.000 ± 0.000 | Undef (const) | 0.6742 |
+| cic_to_unsw | flow_syn_ratio | 0.268 ± 0.239 | 0.000 ± 0.000 | Undef (const) | 0.6554 |
+| cic_to_unsw | flow_size_var | 54802.507 ± 249794.821 | 0.000 ± 0.000 | Undef (const) | 0.4665 |
+| cic_to_unsw | flow_interval_var | 25.974 ± 248.158 | 0.000 ± 0.000 | Undef (const) | 0.4147 |
+| cic_to_unsw | flow_fin_ratio | 0.019 ± 0.063 | 0.000 ± 0.000 | Undef (const) | 0.1488 |
 
 ### Table 13: Permutation ROC-AUC & Tree-Gain Feature Importance
 
