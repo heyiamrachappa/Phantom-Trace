@@ -7,5 +7,6 @@ data/raw/
 dataset/public/
 .DS_Store
 logs/
+catboost_info/
 *.docx
 *.pdf

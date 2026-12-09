@@ -1,1 +1,1 @@
-"""Reproducible PhantomTrace benchmark experiment suite."""
+"""PhantomTrace Q1 reproducible experiment suite."""

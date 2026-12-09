@@ -1,0 +1,22 @@
+{
+  "title": "PhantomTrace: A Reproducible Cross-Dataset, Temporal, and Host-Disjoint Evaluation Benchmark for ML-Based Network Intrusion Detection",
+  "description": "Official Q1 benchmark codebase, materialized split definitions, unit-corrected feature pipelines, operational low-prevalence evaluations, unsupervised domain-adaptation baselines, bootstrap confidence intervals, McNemar statistical tests, and table/figure regeneration scripts for the PhantomTrace study.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Janakatti, Rachappa R",
+      "affiliation": "BMS College of Engineering, Bengaluru, Karnataka, India"
+    }
+  ],
+  "keywords": [
+    "network intrusion detection",
+    "network reconnaissance",
+    "cross-dataset evaluation",
+    "dataset shift",
+    "domain adaptation",
+    "threshold calibration",
+    "reproducibility"
+  ],
+  "access_right": "open"
+}

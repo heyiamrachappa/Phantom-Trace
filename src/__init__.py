@@ -1,3 +1,3 @@
-"""PhantomTrace reproducible evaluation framework package."""
+"""PhantomTrace Q1 reproducible evaluation framework."""
 
-__version__ = "2.0.0"
+__version__ = "3.0.0"

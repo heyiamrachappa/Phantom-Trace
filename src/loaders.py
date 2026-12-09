@@ -1,9 +1,7 @@
-"""Dataset loaders for mapped corpora, raw source ingestion, and split partitions."""
+"""Dataset loaders for raw public archives, derived mapped Parquets, and Q1 split partitions."""
 
 from pathlib import Path
 import pandas as pd
-
-from .features import FEATURES_20, map_cic_friday, map_unsw_nb15, map_ton_iot
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
@@ -12,101 +10,50 @@ MAPPED_DIR = DATA_DIR / "mapped"
 SYNTHETIC_DIR = DATA_DIR / "synthetic"
 SPLITS_DIR = ROOT / "splits"
 
-UNSW_RAW_COLS = [
-    "srcip", "sport", "dstip", "dsport", "proto", "state", "dur", "sbytes", "dbytes",
-    "sttl", "dttl", "sloss", "dloss", "service", "sload", "dload", "spkts", "dpkts",
-    "swin", "dwin", "stcpb", "dtcpb", "smeansz", "dmeansz", "trans_depth", "res_bdy_len",
-    "sjit", "djit", "stime", "ltime", "sintpkt", "dintpkt", "tcprtt", "synack", "ackdat",
-    "is_sm_ips_ports", "ct_state_ttl", "ct_flw_http_mthd", "is_ftp_login", "ct_ftp_cmd",
-    "ct_srv_src", "ct_srv_dst", "ct_dst_ltm", "ct_src_ltm", "ct_src_dport_ltm",
-    "ct_dst_sport_ltm", "ct_dst_src_ltm", "attack_cat", "label",
-]
 
-
-def load_synthetic_corpus() -> pd.DataFrame:
-    """Load the 102-flow synthetic corpus table (`data/synthetic/raw_features.csv`)."""
-    csv_path = SYNTHETIC_DIR / "raw_features.csv"
-    df = pd.read_csv(csv_path)
-    for col in FEATURES_20:
-        if col not in df.columns:
-            df[col] = 0.0
-    if "dataset_source" not in df.columns:
-        df["dataset_source"] = "synthetic"
-    if "attack_type" not in df.columns:
-        if "pcap_filename" in df.columns:
-            df["attack_type"] = df["pcap_filename"].astype(str).str.replace(".pcap", "", regex=False)
-        else:
-            df["attack_type"] = "synthetic"
-    return df
-
-
-def load_mapped_cic() -> pd.DataFrame:
-    """Load canonical mapped CIC-IDS-2017 Friday PortScan dataset, building from raw if needed."""
-    mapped_path = MAPPED_DIR / "cic_mapped.parquet"
-    if mapped_path.exists():
-        df = pd.read_parquet(mapped_path)
-    else:
-        raw_pq = RAW_DIR / "cic-ids-2017" / "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet"
-        raw_csv = RAW_DIR / "cic-ids-2017" / "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
-        if raw_pq.exists():
-            df = map_cic_friday(pd.read_parquet(raw_pq))
-        elif raw_csv.exists():
-            df = map_cic_friday(pd.read_csv(raw_csv, low_memory=False))
-        else:
-            raise FileNotFoundError(
-                f"Neither mapped file ({mapped_path}) nor raw CIC-IDS-2017 file "
-                f"({raw_pq} or {raw_csv}) was found. See README.md for download instructions."
-            )
-    if "dataset_source" not in df.columns:
-        df["dataset_source"] = "cic_ids_2017_friday_portscan"
-    return df
-
-
-def load_mapped_unsw(random_state: int = 42) -> pd.DataFrame:
-    """Load canonical mapped UNSW-NB15 Reconnaissance+Benign subset, building from raw if needed."""
-    mapped_path = MAPPED_DIR / "unsw_mapped.parquet"
-    if mapped_path.exists():
-        df = pd.read_parquet(mapped_path)
-    else:
-        raw_csv = RAW_DIR / "unsw-nb15" / "UNSW-NB15_1.csv"
-        if not raw_csv.exists():
-            raise FileNotFoundError(
-                f"Neither mapped file ({mapped_path}) nor raw {raw_csv} was found. "
-                "See README.md for download instructions."
-            )
-        raw_df = pd.read_csv(raw_csv, header=None, names=UNSW_RAW_COLS, low_memory=False)
-        df = map_unsw_nb15(raw_df, random_state=random_state)
-    if "dataset_source" not in df.columns:
-        df["dataset_source"] = "unsw_nb15"
-    return df
-
-
-def load_mapped_ton_iot() -> pd.DataFrame:
-    """Load canonical mapped NF-ToN-IoT-v2 dataset, or stream via HuggingFace if absent."""
-    mapped_path = MAPPED_DIR / "ton_iot_mapped.parquet"
-    if mapped_path.exists():
-        return pd.read_parquet(mapped_path)
-
-    raw_csv = RAW_DIR / "nf-ton-iot-v2" / "NF-ToN-IoT-v2.csv"
-    if raw_csv.exists():
-        raw_df = pd.read_csv(raw_csv, nrows=200000, low_memory=False)
-        return map_ton_iot(raw_df)
-
-    try:
-        from datasets import load_dataset
-    except ImportError as exc:
+def load_cic_improved_day(day: str, usecols: list[str] | None = None) -> pd.DataFrame:
+    """Load an Engelen et al. / Liu et al. cleaned CICIDS2017_improved CSV day."""
+    path = RAW_DIR / "cicids2017_improved" / f"{day}.csv"
+    if not path.exists():
         raise FileNotFoundError(
-            f"{mapped_path} not found and `datasets` package unavailable for HuggingFace fetch. "
-            "See README.md for NF-ToN-IoT-v2 download details."
-        ) from exc
-
-    ds = load_dataset("Nora9029/NF-ToN-IoT-v2", split="train[:200000]")
-    return map_ton_iot(ds.to_pandas())
+            f"Missing {path}. Download CICIDS2017_improved.zip into data/raw/cicids2017_improved/."
+        )
+    return pd.read_csv(path, usecols=usecols, low_memory=False)
 
 
-def load_split(strategy: str, split_name: str, splits_dir: Path = SPLITS_DIR) -> pd.DataFrame:
-    """Load train, val, or test parquet partition for a given evaluation strategy."""
-    path = splits_dir / strategy / f"{split_name}.parquet"
+def load_unsw_full() -> pd.DataFrame:
+    """Load combined UNSW_NB15_training-set.csv + UNSW_NB15_testing-set.csv."""
+    base = RAW_DIR / "unsw-nb15" / "UNSW-NB15"
+    tr_p = base / "UNSW_NB15_training-set.csv"
+    te_p = base / "UNSW_NB15_testing-set.csv"
+    if not tr_p.exists() or not te_p.exists():
+        raise FileNotFoundError(
+            f"Missing UNSW CSVs in {base}. See README.md for download instructions."
+        )
+    return pd.concat([pd.read_csv(tr_p), pd.read_csv(te_p)], ignore_index=True)
+
+
+def load_ton_iot_raw(usecols: list[str] | None = None) -> pd.DataFrame:
+    """Load NF-ToN-IoT-v2-test.csv from data/raw/nf-ton-iot-v2/."""
+    path = RAW_DIR / "nf-ton-iot-v2" / "NF-ToN-IoT-v2-test.csv"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Missing {path}. Download from HuggingFace Nora9029/NF-ToN-IoT-v2."
+        )
+    return pd.read_csv(path, usecols=usecols, low_memory=False)
+
+
+def load_mapped(name: str) -> pd.DataFrame:
+    """Load a canonical mapped Parquet table from data/mapped/."""
+    path = MAPPED_DIR / f"{name}.parquet"
+    if not path.exists():
+        raise FileNotFoundError(f"Missing mapped Parquet: {path}. Run experiments/00_build_q1_splits.py first.")
+    return pd.read_parquet(path)
+
+
+def load_split(strategy: str, part: str, splits_dir: Path = SPLITS_DIR) -> pd.DataFrame:
+    """Load train, val, or test Parquet partition for a given evaluation strategy."""
+    path = splits_dir / strategy / f"{part}.parquet"
     if not path.exists():
         raise FileNotFoundError(f"Split file missing: {path}")
     return pd.read_parquet(path)
