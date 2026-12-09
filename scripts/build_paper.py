@@ -98,12 +98,32 @@ def setup_doc() -> Document:
 
     ftr = sec.footer.paragraphs[0]
     ftr.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    rf = ftr.add_run("PhantomTrace Manuscript   |   Page ")
-    rf.font.name = "Georgia"
-    rf.font.size = Pt(8.5)
-    rf.font.color.rgb = MUTED
-    fld = parse_xml(r'<w:fldSimple %s w:instr="PAGE"/>' % nsdecls("w"))
-    ftr._p.append(fld)
+
+    def _add_ftr_text(txt: str) -> None:
+        rx = ftr.add_run(txt)
+        rx.font.name = "Georgia"
+        rx.font.size = Pt(8.5)
+        rx.font.color.rgb = MUTED
+
+    def _add_ftr_field(instr: str) -> None:
+        for tag in [
+            f'<w:fldChar {nsdecls("w")} w:fldCharType="begin"/>',
+            f'<w:instrText {nsdecls("w")} xml:space="preserve"> {instr} </w:instrText>',
+            f'<w:fldChar {nsdecls("w")} w:fldCharType="separate"/>',
+            None,
+            f'<w:fldChar {nsdecls("w")} w:fldCharType="end"/>',
+        ]:
+            rx = ftr.add_run("1" if tag is None else "")
+            rx.font.name = "Georgia"
+            rx.font.size = Pt(8.5)
+            rx.font.color.rgb = MUTED
+            if tag is not None:
+                rx._r.append(parse_xml(tag))
+
+    _add_ftr_text("PhantomTrace Manuscript   |   Page ")
+    _add_ftr_field("PAGE")
+    _add_ftr_text(" of ")
+    _add_ftr_field("NUMPAGES")
     return doc
 
 
@@ -177,16 +197,16 @@ def add_equation(doc: Document, eq_text: str, eq_num: str) -> None:
     prevent_row_split(tbl.rows[0])
     p0 = c0.paragraphs[0]
     p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p0.paragraph_format.space_before = Pt(4)
-    p0.paragraph_format.space_after = Pt(4)
+    p0.paragraph_format.space_before = Pt(2)
+    p0.paragraph_format.space_after = Pt(2)
     r0 = p0.add_run(eq_text)
     r0.font.name = "Cambria Math"
     r0.font.size = Pt(9.5)
     r0.font.italic = True
     p1 = c1.paragraphs[0]
     p1.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    p1.paragraph_format.space_before = Pt(4)
-    p1.paragraph_format.space_after = Pt(4)
+    p1.paragraph_format.space_before = Pt(2)
+    p1.paragraph_format.space_after = Pt(2)
     r1 = p1.add_run(f"({eq_num})")
     r1.font.name = "Georgia"
     r1.font.size = Pt(9.5)
@@ -338,7 +358,7 @@ def build_final_manuscript() -> None:
     add_bullet(doc, "Operational False-Alarm & Duplicate Inference Audit: ",
                "On 110 disjoint test hosts (98.2% duplicate flows), cluster bootstrapping exposes broad uncertainty (XGBoost MCC = 0.7626, IP-cluster CI [-0.0058, +0.7725]), while SVM and MLP issue 7,421–8,572 alerts per 10k flows at 1%–10% prevalence.")
     add_bullet(doc, "Schema-Specific Probability Saturation Account: ",
-               "Demonstrates that packet-count and byte-size shifts (W1 = 0.8252 and 0.7082) drive 34.21% of CIC→UNSW 5-core MLP probabilities below 10^-6, whereas unstandardized zero-variance inputs saturate 46.04% of forward 11-feature UNSW→CIC MLP outputs.")
+               "Demonstrates that packet-count and byte-size shifts (W1 = 0.8252 and 0.7082) drive 34.21% of CIC→UNSW 5-core MLP probabilities below 10⁻⁶, whereas unstandardized zero-variance inputs saturate 46.04% of forward 11-feature UNSW→CIC MLP outputs.")
     add_bullet(doc, "Asymmetric CORAL Recovery & DoS Generalization: ",
                "Strictly label-free CORAL covariance alignment recovers reverse CIC→UNSW SVM transfer from MCC = 0.0000 to +0.5401 (but fails in forward UNSW→CIC, reducing LightGBM/CatBoost ROC-AUC to 0.2693/0.1047), while DoS/DDoS auditing confirms cross-corpus asymmetry.")
 
@@ -359,7 +379,7 @@ def build_final_manuscript() -> None:
         f"Within CIC-IDS-2017 next-day evaluation, CatBoost achieves F1 = {p5_tw_cb['f1']['mean']:.4f} (MCC = {p5_tw_cb['mcc']['mean']:.4f}) and sustains F1 = {oper['results']['time_wise']['prev_1pct']['models']['catboost']['f1']['mean']:.4f} (136.3 alerts/10k flows) at 1% prevalence. "
         f"Under host-disjoint NF-ToN-IoT-v2 testing, XGBoost achieves MCC = {p5_hw_xg['mcc']['mean']:.4f} (FPR = {p5_hw_xg['fpr']['mean']:.4f}), though IP-cluster bootstrapping across 110 hosts reveals high variance ([-0.0058, +0.7725]), while SVM collapses into false alarms (FPR = {p5_hw_svm['fpr']['mean']:.4f}). "
         f"Across corpora, all tree ensembles collapse on UNSW→CIC (F1 = 0.0000) even after dataset cleaning ({raw_s['dup_pct_11']:.2f}% → {cln_s['dup_pct_11']:.2f}% duplicates). "
-        f"Under CIC→UNSW (5_core), packet scaling shifts saturate 34.21% of MLP outputs below 10^-6, whereas label-free CORAL recovers reverse SVM transfer (MCC = +{coral_cu_svm['mcc']['mean']:.4f}) while leaving forward UNSW→CIC unrecovered."
+        f"Under CIC→UNSW (5_core), packet scaling shifts saturate 34.21% of MLP outputs below 10⁻⁶, whereas label-free CORAL recovers reverse SVM transfer (MCC = +{coral_cu_svm['mcc']['mean']:.4f}) while leaving forward UNSW→CIC unrecovered."
     )
     add_body(doc, "Network Intrusion Detection; Cross-Dataset Generalization; Temporal Evaluation; Host-Disjoint Splitting; Dataset Shift; Unsupervised Domain Adaptation", bold_prefix="Keywords: ")
 
@@ -381,11 +401,11 @@ def build_final_manuscript() -> None:
     add_bullet(doc, "(1) Leakage-Free Multi-Corpus Benchmarking: ",
                "Replaces synthetic or within-session splits with a next-day chronological holdout on Cleaned CIC-IDS-2017 (Thursday → Friday, 15.93 h overnight gap, N_test = 447,610) and a zero-IP-overlap host-wise cohort over NF-ToN-IoT-v2 (263 train, 66 validation, 110 test source IPs).")
     add_bullet(doc, "(2) Operational Low-Prevalence & Cluster-Aware Inference Audit: ",
-               "Evaluates 1%, 5%, and 10% realistic attack prevalences (reporting FPR, Alerts/10k, and Precision@1000 across all 7 models) alongside 5-seed pooled bootstrap CIs, 110-IP cluster bootstrap CIs, unique-flow deduplicated McNemar tests, and 110-IP paired Wilcoxon tests.")
+               "Evaluates 1%, 5%, and 10% realistic attack prevalences (reporting FPR, Alerts/10k, and precision at 1,000, P@1000, across all 7 models) alongside 5-seed pooled bootstrap CIs, 110-IP cluster bootstrap CIs, unique-flow deduplicated McNemar tests, and 110-IP paired Wilcoxon tests.")
     add_bullet(doc, "(3) Causal Disentanglement of Units, Cleaning, Duplicates, and Prevalence: ",
                "Separates SI unit mismatch, dataset cleaning (Raw CIC 63.43% vs. Cleaned CIC 39.38% duplicates), and a 2×2 prevalence-control decomposition showing that prevalence dilution accounts for 97.7%–100% of SVM F1 decay depending on decomposition ordering, while duplicates inflate SVM ROC-AUC by +0.0866.")
     add_bullet(doc, "(4) Schema-Resolved Saturation Diagnosis & Asymmetric CORAL Findings: ",
-               "Separates 5_core reverse probability saturation (34.21% < 10^-6 from packet-count/size shifts) from 11_si forward saturation (46.04% < 10^-6 from constant-source variance scaling) and demonstrates asymmetric unlabeled CORAL recovery (+0.5401 SVM MCC on CIC→UNSW vs. failure on UNSW→CIC).")
+               "Separates 5_core reverse probability saturation (34.21% < 10⁻⁶ from packet-count/size shifts) from 11_si forward saturation (46.04% < 10⁻⁶ from constant-source variance scaling) and demonstrates asymmetric unlabeled CORAL recovery (+0.5401 SVM MCC on CIC→UNSW vs. failure on UNSW→CIC).")
     add_bullet(doc, "(5) Cross-Attack Extension, Attribution & Reproducible Release: ",
                "Extends cross-corpus evaluation to DoS/DDoS flows across all three datasets, quantifies permutation and split-gain feature attributions, and provides full split definitions, scripts, containers, and a live Streamlit/Scapy auditing tool (src/, experiments/, splits/, results/, tool/).")
 
@@ -432,9 +452,10 @@ def build_final_manuscript() -> None:
         "Table 1. Complete summary of all ten evaluation cohorts across Reconnaissance and DoS/DDoS experiments.",
         ["Evaluation Cohort", "Train N (π)", "Val N (π)", "Test N (π)", "Dup % (Tr / Te)", "All-Pos F1", "Isolation Structure"],
         t1_rows,
-        col_widths=[1.25, 1.0, 0.95, 0.95, 0.92, 0.62, 1.14],
-        font_pt=7.3,
-        row_pad=26,
+        col_widths=[1.24, 1.04, 0.95, 0.90, 0.90, 0.54, 1.26],
+        font_pt=6.8,
+        row_pad=14,
+        keep_together=True,
     )
 
     add_heading(doc, "3.3 Exact Feature Mappings, Support Gaps, and Schema Differences", level=2)
@@ -443,13 +464,13 @@ def build_final_manuscript() -> None:
         "Table 2 reports the exact extraction implemented in src/features.py rather than assuming semantic equivalence across flow exporters. Direct inspection of the mapped Parquet tables reveals two critical nuances: (i) in UNSW-NB15, Argus categorical state never emits literal 'SYN'/'S0'/'S1' strings in the raw CSVs and FIN is unmapped, so flow_syn_ratio (0.00% non-zero), flow_fin_ratio (0.00%), and flow_ack_ratio (0.00%) are strictly constant zero; only flow_rst_ratio (1[state ∈ {RST, RSTO, RSTR, RSTRH}], 0.05% non-zero in Benign flows) varies marginally, yielding 6 actually non-constant UNSW features (the 5 physical flow totals/means/durations plus sparse RST state) rather than full TCP flag proportions. Moreover, an Argus flow-termination state indicator is semantically distinct from CICFlowMeter per-packet TCP flag counts divided by packet count. (ii) In NF-ToN-IoT-v2, four core features are directly observed while flow_interval_mean is derived deterministically as flow_duration / flow_packet_count (6.91% non-zero whenever duration > 0). Because cross-exporter flag and variance definitions are incompatible, strictly shared 5_core provides the only physically commensurate common representation."
     )
     schema_rows = [
-        ["flow_duration", "Yes", "Flow Duration × 10^-6 (μs→s)", "dur (s) [97.5% > 0]", "FLOW_DURATION_MILLISECONDS × 10^-3 [6.9%]"],
+        ["flow_duration", "Yes", "Flow Duration × 10⁻⁶ (μs→s)", "dur (s) [97.5% > 0]", "FLOW_DURATION_MILLISECONDS × 10⁻³ [6.9%]"],
         ["flow_packet_count", "Yes", "Tot Fwd + Tot Bwd Pkts", "spkts + dpkts [100%]", "IN_PKTS + OUT_PKTS [100%]"],
         ["flow_bytes", "Yes", "TotLen Fwd + Bwd Pkts", "sbytes + dbytes [100%]", "IN_BYTES + OUT_BYTES [100%]"],
         ["flow_size_mean", "Yes", "Packet Length Mean [62.2%]", "flow_bytes / pkts [100%]", "flow_bytes / pkts [100%]"],
-        ["flow_interval_mean", "Yes", "Flow IAT Mean × 10^-6 (μs→s)", "0.5·(sintpkt+dintpkt) × 10^-3 [99.7%]", "Derived: flow_duration / pkts [6.9%]"],
+        ["flow_interval_mean", "Yes", "Flow IAT Mean × 10⁻⁶ (μs→s)", "0.5·(sintpkt+dintpkt) × 10⁻³ [99.7%]", "Derived: flow_duration / pkts [6.9%]"],
         ["flow_size_var", "No", "Packet Length Variance [59.9%]", "0.0 (absent, constant)", "0.0 (absent, constant)"],
-        ["flow_interval_var", "No", "(Flow IAT Std × 10^-6)^2 (s^2)", "0.0 (absent, constant)", "0.0 (absent, constant)"],
+        ["flow_interval_var", "No", "(Flow IAT Std × 10⁻⁶)² (s²)", "0.0 (absent, constant)", "0.0 (absent, constant)"],
         ["flow_fin_ratio", "No", "FIN Flag Count / pkts [18.6%]", "0.0 (not extracted, constant)", "0.0 (aggregate TCP_FLAGS mask)"],
         ["flow_syn_ratio", "No", "SYN Flag Count / pkts [55.3%]", "1[state ∈ {SYN,S0,S1}] = 0.0% in CSV", "0.0 (aggregate TCP_FLAGS mask)"],
         ["flow_rst_ratio", "No", "RST Flag Count / pkts [40.8%]", "1[state ∈ {RST,RSTO,RSTR,RSTRH}] [0.05%]", "0.0 (aggregate TCP_FLAGS mask)"],
@@ -460,8 +481,9 @@ def build_final_manuscript() -> None:
         "Table 2. Canonical 11-feature SI schema mapping and exact empirical non-zero observation rates in each dataset (src/features.py).",
         ["Canonical Feature", "5-Core", "CIC-IDS-2017 (Cleaned)", "UNSW-NB15 (Recon/Normal)", "NF-ToN-IoT-v2"],
         schema_rows,
-        col_widths=[1.12, 0.56, 1.62, 1.98, 1.55],
-        font_pt=7.2,
+        col_widths=[1.05, 0.48, 1.54, 1.66, 2.10],
+        font_pt=6.8,
+        row_pad=22,
         footnote="Observed non-constant features: CIC-IDS-2017 = 11; UNSW-NB15 = 6 (5 physical flow metrics + 0.05% sparse RST state); NF-ToN-IoT-v2 = 5 (4 direct + derived duration/pkts)."
     )
 
@@ -472,15 +494,15 @@ def build_final_manuscript() -> None:
         "Every experiment fixes one unified specification across five random seeds ∈ {42, 7, 13, 99, 2024} (src/models.py): "
         "Random Forest (n_estimators ∈ {100, 200}, max_depth ∈ {None, 15}, tuned on source validation F1), XGBoost [21] (200 trees, depth 6, lr = 0.1), LightGBM [19] (200 trees, depth 6, lr = 0.1), CatBoost [20] (300 trees, depth 6, lr = 0.1), single-fit RBF SVM (C = 1.0, probability = False, with validation Platt logistic calibration fitted strictly out-of-sample), Isolation Forest [22] (contamination = 0.1, validation-ROC sign orientation and validation-F1 cutoff), and early-stopped standardized MLP (hidden_layer_sizes = (100,)). Figure 1 illustrates the complete architecture."
     )
-    add_equation(doc, "F1_trivial = 2π / (1 + π),     MCC = (TP·TN − FP·FN) / √[(TP + FP)(TP + FN)(TN + FP)(TN + FN)]", "1")
-    add_equation(doc, "p' / (1 − p') = ρ · [p / (1 − p)],     ρ = [π_t / (1 − π_t)] · [(1 − π_s) / π_s]", "2")
+    add_equation(doc, "F1_trivial = 2π / (1 + π)\nMCC = (TP·TN − FP·FN) / √[(TP + FP)(TP + FN)(TN + FP)(TN + FN)]", "1")
+    add_equation(doc, "p′ / (1 − p′) = ρ · [p / (1 − p)],     ρ = [π_t / (1 − π_t)] · [(1 − π_s) / π_s]", "2")
     add_body(
         doc,
-        "Beyond Saerens et al. [17] prior-shift scaling (Eq. 2), Platt [15], and Isotonic calibration [16], we evaluate two strictly unsupervised aligners operating without target labels: marginal Quantile Alignment and second-order CORAL [18] (C_s^(-1/2) C_t^(1/2)). To avoid duplicate-inflated inference and seed-count limits [12], Section 5.2 computes (a) 1,000-resample 5-seed pooled bootstrap 95% CIs on time_wise, unsw_to_cic, and cic_to_unsw [13], (b) 110-IP cluster bootstrap 95% CIs and paired Wilcoxon signed-rank tests on host_wise, and (c) Holm-Bonferroni corrected McNemar tests [14] strictly on unique deduplicated flow patterns."
+        "Beyond Saerens et al. [17] prior-shift scaling (Eq. 2), Platt [15], and Isotonic calibration [16], we evaluate two strictly unsupervised aligners operating without target labels: marginal Quantile Alignment and second-order CORAL [18] (C_s⁻¹/² C_t¹/²). To avoid duplicate-inflated inference and seed-count limits [12], Section 5.2 computes (a) 1,000-resample 5-seed pooled bootstrap 95% CIs on time_wise, unsw_to_cic, and cic_to_unsw [13], (b) 110-IP cluster bootstrap 95% CIs and paired Wilcoxon signed-rank tests on host_wise, and (c) Holm-Bonferroni corrected McNemar tests [14] strictly on unique deduplicated flow patterns."
     )
     add_figure(doc, FIGS / "fig1_architecture.png",
                "Figure 1. PhantomTrace auditing pipeline connecting public corpora, verified SI normalization, leakage-free temporal/host-disjoint/cross-corpus splits, seven unified models, unsupervised adaptation baselines, and deduplicated cluster/bootstrap statistics.",
-               width_in=5.40)
+               width_in=4.35)
 
     # 5. Primary Benchmark & Inference
     add_heading(doc, "5. Primary Empirical Results, Schema Sensitivity, and Statistical Inference", level=1)
@@ -630,7 +652,7 @@ def build_final_manuscript() -> None:
     add_heading(doc, "7.1 Dataset Cleaning, Unit Ablation, and 2×2 Prevalence-Duplicate Decomposition", level=2)
     add_body(
         doc,
-        "Table 8 compares Engelen-Cleaned vs. Raw CIC-IDS-2017 alongside our SI vs. uncorrected-μs diagnostic ablation. Replacing Original Raw CIC-IDS-2017 (63.43% duplicates) with Engelen Cleaned CIC-IDS-2017 (39.38% duplicates) improves UNSW→CIC SVM ROC-AUC from 0.9257 to 0.9968, yet leaves all four tree ensembles collapsed at F1 = 0.0000, showing that dataset cleaning alone does not fix unadapted cross-corpus transfer. In our 2×2 counterfactual control on UNSW→CIC (Table 9), removing duplicates at matched full prevalence (π = 0.3553) keeps SVM F1 at 0.6518 (MCC = 0.4213, ROC-AUC = 0.9108), whereas subsampling full traffic down to unique prevalence (π = 0.0047) collapses SVM F1 to 0.0168 (nearly identical to 0.0173 on unique-only flows). Depending on decomposition path—comparing full→full_at_unique_prev ((0.6666 − 0.0168) / (0.6666 − 0.0173) = 100.1%) versus unique_at_full_prev→unique ((0.6518 − 0.0173) / (0.6666 − 0.0173) = 97.7%)—prevalence dilution accounts for 97.7%–100% of raw F1 decay, while flow duplication contributes +0.0866 ROC-AUC inflation on SVM (Figure 5b)."
+        "Table 8 compares Engelen-Cleaned vs. Raw CIC-IDS-2017 alongside our SI vs. uncorrected-μs diagnostic ablation. Replacing Original Raw CIC-IDS-2017 (63.43% duplicates) with Engelen Cleaned CIC-IDS-2017 (39.38% duplicates) improves UNSW→CIC SVM ROC-AUC from 0.9257 to 0.9968, yet leaves all four tree ensembles collapsed at F1 = 0.0000, showing that dataset cleaning alone does not fix unadapted cross-corpus transfer. In our 2×2 counterfactual control on UNSW→CIC (Table 9), removing duplicates at matched full prevalence (Unique Flows, π = 0.3553, N = 3,180 vs. Full Corpus π = 0.3554, N = 447,610) keeps SVM F1 at 0.6518 (MCC = 0.4213, ROC-AUC = 0.9108), whereas subsampling full traffic down to unique prevalence (π = 0.0047) collapses SVM F1 to 0.0168 (nearly identical to 0.0173 on unique-only flows). Depending on decomposition path—comparing full→full_at_unique_prev ((0.6666 − 0.0168) / (0.6666 − 0.0173) = 100.1%) versus unique_at_full_prev→unique ((0.6518 − 0.0173) / (0.6666 − 0.0173) = 97.7%)—prevalence dilution accounts for 97.7%–100% of raw F1 decay, while flow duplication contributes +0.0866 ROC-AUC inflation on SVM (Figure 5b)."
     )
     t8_clean_rows = []
     for ck, clbl in [("unsw_to_clean_cic_5core", "Cleaned CIC (dup=39.38%)"), ("unsw_to_raw_cic_5core", "Raw CIC (dup=63.43%)")]:
@@ -667,13 +689,15 @@ def build_final_manuscript() -> None:
         ["Cohort / Prevalence Condition", "Model", "F1", "MCC", "ROC-AUC", "FPR"],
         t9_ctrl_rows,
         col_widths=[2.45, 1.35, 0.72, 0.78, 0.78, 0.75],
-        font_pt=7.3,
+        font_pt=7.0,
+        row_pad=22,
+        keep_together=True,
     )
 
     add_heading(doc, "7.2 Schema-Specific Probability Saturation and Distribution Shift", level=2)
     add_body(
         doc,
-        "Table 10 removes all undefined constant-variance artifacts (Undef (const) where source or target SD = 0) and quantifies distribution shifts strictly on non-constant observed pairs alongside 5-seed MLP probability quantiles across both schemas. This reveals two distinct saturation mechanisms: (1) under reverse CIC→UNSW on 5_core (containing zero TCP flags), extreme packet-count (W1 = 0.8252) and packet-size (W1 = 0.7082, flow_bytes max |z| = 160.8) shifts saturate 34.21% of 5-seed MLP probabilities below 10^-6 (23.62% < 10^-12; p25 = 1.22×10^-11, median 1.02×10^-4), whereas on 11_si absent UNSW flags produce negative bias centered at 0.1726 (0.35% < 10^-6); conversely, (2) under forward UNSW→CIC on 11_si, unstandardized unit-scale StandardScaler weights (SD = 1.0) on UNSW's constant zero-imputed variances/flags amplify CIC target variances (~68,653 B^2) to saturate 46.04% of forward 11_si MLP outputs below 10^-6 (vs. only 1.31% on 5_core) (Figure 4a)."
+        "Table 10 removes all undefined constant-variance artifacts (Undef (const) where source or target SD = 0) and quantifies distribution shifts strictly on non-constant observed pairs alongside 5-seed MLP probability quantiles across both schemas. This reveals two distinct saturation mechanisms: (1) under reverse CIC→UNSW on 5_core (containing zero TCP flags), extreme packet-count (W1 = 0.8252) and packet-size (W1 = 0.7082, flow_bytes max |z| = 160.8) shifts saturate 34.21% of 5-seed MLP probabilities below 10⁻⁶ (23.62% < 10⁻¹²; p25 = 1.22×10⁻¹¹, median 1.02×10⁻⁴), whereas on 11_si absent UNSW flags produce negative bias centered at 0.1726 (0.35% < 10⁻⁶); conversely, (2) under forward UNSW→CIC on 11_si, unstandardized unit-scale StandardScaler weights (SD = 1.0) on UNSW's constant zero-imputed variances/flags amplify CIC target variances (~68,653 B²) to saturate 46.04% of forward 11_si MLP outputs below 10⁻⁶ (vs. only 1.31% on 5_core) (Figure 4a)."
     )
     t10_shift_rows = []
     for d in ["cic_to_unsw", "unsw_to_cic"]:
@@ -719,7 +743,7 @@ def build_final_manuscript() -> None:
         footnote="*Prev-Adj and Oracle rely on target prevalence or labels as diagnostic upper bounds. Quantile and CORAL use unlabeled target features only."
     )
     add_figure(doc, FIGS / "fig4_shift_and_coral_adaptation.png",
-               "Figure 4. Mechanistic diagnosis and asymmetric recovery: (a) non-constant CIC→UNSW shifts explaining 34.21% 5-core MLP saturation below 10^-6; (b) unlabeled CORAL recovery on CIC→UNSW (SVM +0.5401).",
+               "Figure 4. Mechanistic diagnosis and asymmetric recovery: (a) non-constant CIC→UNSW shifts explaining 34.21% 5-core MLP saturation below 10⁻⁶; (b) unlabeled CORAL recovery on CIC→UNSW (SVM +0.5401).",
                width_in=6.65)
 
     # 8. DoS Generalization & Feature Importance
@@ -845,10 +869,10 @@ def build_final_manuscript() -> None:
         p.paragraph_format.left_indent = Inches(0.25)
         p.paragraph_format.first_line_indent = Inches(-0.25)
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(1.8)
+        p.paragraph_format.space_after = Pt(1.2)
         r = p.add_run(rf)
         r.font.name = "Georgia"
-        r.font.size = Pt(8.5)
+        r.font.size = Pt(8.35)
         r.font.color.rgb = DARK
 
     OUT_MAIN.parent.mkdir(parents=True, exist_ok=True)

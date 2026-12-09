@@ -524,7 +524,7 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
     axes[0].set_yticks(y_pos)
     axes[0].set_yticklabels(feats)
     axes[0].set_xlabel("Magnitude of Non-Constant Feature Shift")
-    axes[0].set_title("(a) CIC → UNSW Shift (34.2% 5-Core MLP p < 10^-6)", fontsize=9.6)
+    axes[0].set_title("(a) CIC → UNSW Shift (34.2% 5-Core MLP p < $10^{-6}$)", fontsize=9.6)
     axes[0].legend(loc="lower right")
     axes[0].grid(axis="x", alpha=0.25)
 
