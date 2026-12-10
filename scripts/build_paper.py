@@ -169,11 +169,18 @@ def add_body(doc: Document, text: str, bold_prefix: str | None = None, space_aft
 
 
 def add_bullet(doc: Document, lead: str, text: str) -> None:
-    p = doc.add_paragraph(style="List Bullet")
+    p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p.paragraph_format.left_indent = Inches(0.24)
+    p.paragraph_format.first_line_indent = Inches(-0.14)
     p.paragraph_format.space_before = Pt(1)
     p.paragraph_format.space_after = Pt(3)
     p.paragraph_format.line_spacing = 1.12
+    rm = p.add_run("•  ")
+    rm.font.name = "DejaVu Serif"
+    rm.font.size = Pt(9.8)
+    rm.font.bold = True
+    rm.font.color.rgb = NAVY
     rb = p.add_run(lead)
     rb.font.name = "Georgia"
     rb.font.size = Pt(9.8)
@@ -200,9 +207,9 @@ def add_equation(doc: Document, eq_text: str, eq_num: str) -> None:
     p0.paragraph_format.space_before = Pt(2)
     p0.paragraph_format.space_after = Pt(2)
     r0 = p0.add_run(eq_text)
-    r0.font.name = "Cambria Math"
+    r0.font.name = "DejaVu Serif"
     r0.font.size = Pt(9.5)
-    r0.font.italic = True
+    r0.font.italic = False
     p1 = c1.paragraphs[0]
     p1.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p1.paragraph_format.space_before = Pt(2)
@@ -484,7 +491,8 @@ def build_final_manuscript() -> None:
         col_widths=[1.05, 0.48, 1.54, 1.66, 2.10],
         font_pt=6.8,
         row_pad=22,
-        footnote="Observed non-constant features: CIC-IDS-2017 = 11; UNSW-NB15 = 6 (5 physical flow metrics + 0.05% sparse RST state); NF-ToN-IoT-v2 = 5 (4 direct + derived duration/pkts)."
+        footnote="Observed non-constant features: CIC-IDS-2017 = 11; UNSW-NB15 = 6 (5 physical flow metrics + 0.05% sparse RST state); NF-ToN-IoT-v2 = 5 (4 direct + derived duration/pkts).",
+        keep_together=True,
     )
 
     # 4. Methodology

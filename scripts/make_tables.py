@@ -461,6 +461,7 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
 
     ax.text(50, 42.5, "PhantomTrace Reproducible Intrusion Detection Auditing Architecture", ha="center", va="center", fontweight="bold", fontsize=11.0, color="#0F172A")
     fig.savefig(FIGURES_DIR / "fig1_architecture.png", bbox_inches="tight", pad_inches=0.25, dpi=300)
+    fig.savefig(FIGURES_DIR / "fig1_architecture.pdf", bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
 
     # Fig 2: Primary 5-Core MCC across Time-Wise, Host-Wise & Cross-Dataset Strategies
@@ -482,6 +483,7 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
     ax.grid(axis="y", alpha=0.25)
     ax.legend(ncol=4, loc="upper right", frameon=True)
     fig.savefig(FIGURES_DIR / "fig2_primary_mcc_comparison.png", bbox_inches="tight", dpi=300)
+    fig.savefig(FIGURES_DIR / "fig2_primary_mcc_comparison.pdf", bbox_inches="tight")
     plt.close(fig)
 
     # Fig 3: Operational Low-Prevalence False-Alarm Audit (1%, 5%, 10%)
@@ -510,6 +512,7 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
 
     fig.tight_layout()
     fig.savefig(FIGURES_DIR / "fig3_operational_prevalence_alerts.png", bbox_inches="tight", dpi=300)
+    fig.savefig(FIGURES_DIR / "fig3_operational_prevalence_alerts.pdf", bbox_inches="tight")
     plt.close(fig)
 
     # Fig 4: Mechanistic Probability Collapse (W1/KS Shift) & Unsupervised CORAL Recovery
@@ -546,6 +549,7 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
 
     fig.tight_layout(w_pad=2.5)
     fig.savefig(FIGURES_DIR / "fig4_shift_and_coral_adaptation.png", bbox_inches="tight", dpi=300)
+    fig.savefig(FIGURES_DIR / "fig4_shift_and_coral_adaptation.pdf", bbox_inches="tight")
     plt.close(fig)
 
     # Fig 5: DoS/DDoS Generalization & Raw vs Engelen Cleaned CIC Duplicate Rates
@@ -596,6 +600,7 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
 
     fig.tight_layout()
     fig.savefig(FIGURES_DIR / "fig5_dos_and_cleaning_audit.png", bbox_inches="tight", dpi=300)
+    fig.savefig(FIGURES_DIR / "fig5_dos_and_cleaning_audit.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
