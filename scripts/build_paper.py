@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
@@ -16,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 FIGS = RESULTS / "figures"
 OUT_MAIN = Path("/home/spidey/Downloads/PhantomTrace_Final_Paper.docx")
+FONT_NAME = "DejaVu Serif"
 
 NAVY = RGBColor(0x1E, 0x3A, 0x5F)
 SLATE = RGBColor(0x33, 0x41, 0x55)
@@ -32,6 +34,19 @@ MODEL_LABELS = {
     "isolation_forest": "Isolation Forest",
     "mlp": "MLP",
 }
+
+
+def keep_inline_ranges(txt: str) -> str:
+    """Prevent awkward mid-bracket CI, citation list, or page-range line breaks."""
+    def _nb_ci(m: re.Match) -> str:
+        lo = m.group(1).replace("-", "-\u2060")
+        hi = m.group(2).replace("-", "-\u2060")
+        return f"[{lo},\u00A0{hi}]"
+
+    txt = re.sub(r"\[([+-]?\d+\.\d+),\s+([+-]?\d+\.\d+)\]", _nb_ci, txt)
+    txt = re.sub(r"\[(\d+(?:,\s*\d+)+)\]", lambda m: m.group(0).replace(", ", ",\u00A0"), txt)
+    txt = re.sub(r"1\[state[^\]]+\]", lambda m: m.group(0).replace(", ", ",\u00A0").replace(" ", "\u00A0"), txt)
+    return re.sub(r"(pp\.\s*\d+)–(\d+)", lambda m: f"{m.group(1)}\u2060–\u2060{m.group(2)}", txt)
 
 
 def load_json(rel: str) -> dict:
@@ -91,8 +106,8 @@ def setup_doc() -> Document:
     hdr = sec.header.paragraphs[0]
     hdr.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     rh = hdr.add_run("PhantomTrace: Cross-Dataset, Temporal, and Host-Disjoint Intrusion Auditing")
-    rh.font.name = "Georgia"
-    rh.font.size = Pt(8.5)
+    rh.font.name = FONT_NAME
+    rh.font.size = Pt(8.2)
     rh.font.italic = True
     rh.font.color.rgb = MUTED
 
@@ -101,8 +116,8 @@ def setup_doc() -> Document:
 
     def _add_ftr_text(txt: str) -> None:
         rx = ftr.add_run(txt)
-        rx.font.name = "Georgia"
-        rx.font.size = Pt(8.5)
+        rx.font.name = FONT_NAME
+        rx.font.size = Pt(8.2)
         rx.font.color.rgb = MUTED
 
     def _add_ftr_field(instr: str) -> None:
@@ -114,8 +129,8 @@ def setup_doc() -> Document:
             f'<w:fldChar {nsdecls("w")} w:fldCharType="end"/>',
         ]:
             rx = ftr.add_run("1" if tag is None else "")
-            rx.font.name = "Georgia"
-            rx.font.size = Pt(8.5)
+            rx.font.name = FONT_NAME
+            rx.font.size = Pt(8.2)
             rx.font.color.rgb = MUTED
             if tag is not None:
                 rx._r.append(parse_xml(tag))
@@ -131,40 +146,40 @@ def add_heading(doc: Document, text: str, level: int = 1) -> None:
     p = doc.add_paragraph()
     p.paragraph_format.keep_with_next = True
     if level == 1:
-        p.paragraph_format.space_before = Pt(13)
-        p.paragraph_format.space_after = Pt(5)
+        p.paragraph_format.space_before = Pt(11)
+        p.paragraph_format.space_after = Pt(4)
         r = p.add_run(text)
-        r.font.name = "Georgia"
-        r.font.size = Pt(13)
+        r.font.name = FONT_NAME
+        r.font.size = Pt(12.2)
         r.font.bold = True
         r.font.color.rgb = NAVY
         pBdr = parse_xml(f'<w:pBdr {nsdecls("w")}><w:bottom w:val="single" w:sz="6" w:space="3" w:color="CBD5E1"/></w:pBdr>')
         p._p.get_or_add_pPr().append(pBdr)
     else:
-        p.paragraph_format.space_before = Pt(9)
+        p.paragraph_format.space_before = Pt(8)
         p.paragraph_format.space_after = Pt(3)
         r = p.add_run(text)
-        r.font.name = "Georgia"
-        r.font.size = Pt(11)
+        r.font.name = FONT_NAME
+        r.font.size = Pt(10.3)
         r.font.bold = True
         r.font.color.rgb = SLATE
 
 
-def add_body(doc: Document, text: str, bold_prefix: str | None = None, space_after: float = 5.2) -> None:
+def add_body(doc: Document, text: str, bold_prefix: str | None = None, space_after: float = 4.6) -> None:
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(space_after)
-    p.paragraph_format.line_spacing = 1.15
+    p.paragraph_format.line_spacing = 1.12
     if bold_prefix:
         rb = p.add_run(bold_prefix)
-        rb.font.name = "Georgia"
-        rb.font.size = Pt(10)
+        rb.font.name = FONT_NAME
+        rb.font.size = Pt(9.2)
         rb.font.bold = True
         rb.font.color.rgb = DARK
-    r = p.add_run(text)
-    r.font.name = "Georgia"
-    r.font.size = Pt(10)
+    r = p.add_run(keep_inline_ranges(text))
+    r.font.name = FONT_NAME
+    r.font.size = Pt(9.2)
     r.font.color.rgb = DARK
 
 
@@ -174,21 +189,21 @@ def add_bullet(doc: Document, lead: str, text: str) -> None:
     p.paragraph_format.left_indent = Inches(0.24)
     p.paragraph_format.first_line_indent = Inches(-0.14)
     p.paragraph_format.space_before = Pt(1)
-    p.paragraph_format.space_after = Pt(3)
-    p.paragraph_format.line_spacing = 1.12
+    p.paragraph_format.space_after = Pt(2.6)
+    p.paragraph_format.line_spacing = 1.10
     rm = p.add_run("•  ")
-    rm.font.name = "DejaVu Serif"
-    rm.font.size = Pt(9.8)
+    rm.font.name = FONT_NAME
+    rm.font.size = Pt(9.0)
     rm.font.bold = True
     rm.font.color.rgb = NAVY
     rb = p.add_run(lead)
-    rb.font.name = "Georgia"
-    rb.font.size = Pt(9.8)
+    rb.font.name = FONT_NAME
+    rb.font.size = Pt(9.0)
     rb.font.bold = True
     rb.font.color.rgb = DARK
-    r = p.add_run(text)
-    r.font.name = "Georgia"
-    r.font.size = Pt(9.8)
+    r = p.add_run(keep_inline_ranges(text))
+    r.font.name = FONT_NAME
+    r.font.size = Pt(9.0)
     r.font.color.rgb = DARK
 
 
@@ -207,27 +222,28 @@ def add_equation(doc: Document, eq_text: str, eq_num: str) -> None:
     p0.paragraph_format.space_before = Pt(2)
     p0.paragraph_format.space_after = Pt(2)
     r0 = p0.add_run(eq_text)
-    r0.font.name = "DejaVu Serif"
-    r0.font.size = Pt(9.5)
+    r0.font.name = FONT_NAME
+    r0.font.size = Pt(8.8)
     r0.font.italic = False
     p1 = c1.paragraphs[0]
     p1.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p1.paragraph_format.space_before = Pt(2)
     p1.paragraph_format.space_after = Pt(2)
     r1 = p1.add_run(f"({eq_num})")
-    r1.font.name = "Georgia"
-    r1.font.size = Pt(9.5)
+    r1.font.name = FONT_NAME
+    r1.font.size = Pt(8.8)
     r1.font.color.rgb = SLATE
 
 
 def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[str]], col_widths: list[float], font_pt: float = 7.3, footnote: str | None = None, alignments: list | None = None, row_pad: int = 36, keep_together: bool = False) -> None:
+    eff_pt = max(6.2, font_pt - 0.35)
     cap_p = doc.add_paragraph()
     cap_p.paragraph_format.keep_with_next = True
-    cap_p.paragraph_format.space_before = Pt(8)
-    cap_p.paragraph_format.space_after = Pt(3)
+    cap_p.paragraph_format.space_before = Pt(7)
+    cap_p.paragraph_format.space_after = Pt(2.5)
     rc = cap_p.add_run(caption)
-    rc.font.name = "Georgia"
-    rc.font.size = Pt(9.2)
+    rc.font.name = FONT_NAME
+    rc.font.size = Pt(8.6)
     rc.font.bold = True
     rc.font.color.rgb = NAVY
 
@@ -238,7 +254,7 @@ def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[s
     for j, w in enumerate(col_widths):
         tbl.columns[j].width = Inches(w)
 
-    hdr_pad = max(36, row_pad + 15)
+    hdr_pad = max(32, row_pad + 12)
     hdr_row = tbl.rows[0]
     repeat_header_row(hdr_row)
     prevent_row_split(hdr_row)
@@ -246,15 +262,15 @@ def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[s
         cell = hdr_row.cells[j]
         cell.width = Inches(col_widths[j])
         set_cell_shading(cell, "1E3A5F")
-        set_cell_margins(cell, top=hdr_pad, bottom=hdr_pad, left=48, right=48)
+        set_cell_margins(cell, top=hdr_pad, bottom=hdr_pad, left=45, right=45)
         cell.vertical_alignment = WD_ALIGN_VERTICAL.TOP
         p = cell.paragraphs[0]
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
         p.alignment = alignments[j] if alignments is not None else (WD_ALIGN_PARAGRAPH.LEFT if j <= 1 else WD_ALIGN_PARAGRAPH.RIGHT)
         r = p.add_run(h)
-        r.font.name = "Georgia"
-        r.font.size = Pt(font_pt)
+        r.font.name = FONT_NAME
+        r.font.size = Pt(eff_pt)
         r.font.bold = True
         r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
 
@@ -270,7 +286,7 @@ def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[s
             cell = row.cells[j]
             cell.width = Inches(col_widths[j])
             set_cell_shading(cell, bg)
-            set_cell_margins(cell, top=row_pad, bottom=row_pad, left=48, right=48)
+            set_cell_margins(cell, top=row_pad, bottom=row_pad, left=45, right=45)
             cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
             p = cell.paragraphs[0]
             p.paragraph_format.space_before = Pt(0)
@@ -279,8 +295,8 @@ def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[s
                 p.paragraph_format.keep_with_next = True
             p.alignment = alignments[j] if alignments is not None else (WD_ALIGN_PARAGRAPH.LEFT if j <= 1 else WD_ALIGN_PARAGRAPH.RIGHT)
             r = p.add_run(val_str)
-            r.font.name = "Georgia"
-            r.font.size = Pt(font_pt)
+            r.font.name = FONT_NAME
+            r.font.size = Pt(eff_pt)
             if is_ref:
                 r.font.bold = True
             r.font.color.rgb = DARK
@@ -288,10 +304,10 @@ def add_table(doc: Document, caption: str, headers: list[str], rows: list[list[s
     if footnote:
         fp = doc.add_paragraph()
         fp.paragraph_format.space_before = Pt(2)
-        fp.paragraph_format.space_after = Pt(6)
+        fp.paragraph_format.space_after = Pt(5)
         rf = fp.add_run(footnote)
-        rf.font.name = "Georgia"
-        rf.font.size = Pt(8.1)
+        rf.font.name = FONT_NAME
+        rf.font.size = Pt(7.6)
         rf.font.italic = True
         rf.font.color.rgb = SLATE
 
@@ -300,17 +316,17 @@ def add_figure(doc: Document, img_path: Path, caption: str, width_in: float = 6.
     p_img = doc.add_paragraph()
     p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_img.paragraph_format.keep_with_next = True
-    p_img.paragraph_format.space_before = Pt(7)
+    p_img.paragraph_format.space_before = Pt(6)
     p_img.paragraph_format.space_after = Pt(3)
     p_img.add_run().add_picture(str(img_path), width=Inches(width_in))
 
     p_cap = doc.add_paragraph()
     p_cap.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     p_cap.paragraph_format.space_before = Pt(0)
-    p_cap.paragraph_format.space_after = Pt(6)
+    p_cap.paragraph_format.space_after = Pt(5)
     r = p_cap.add_run(caption)
-    r.font.name = "Georgia"
-    r.font.size = Pt(8.8)
+    r.font.name = FONT_NAME
+    r.font.size = Pt(8.2)
     r.font.italic = True
     r.font.color.rgb = SLATE
 
@@ -335,27 +351,27 @@ def build_final_manuscript() -> None:
         "PhantomTrace: A Reproducible Cross-Dataset, Temporal, and Host-Disjoint "
         "Evaluation Framework for Machine Learning-Based Network Intrusion Detection"
     )
-    rt.font.name = "Georgia"
-    rt.font.size = Pt(16.0)
+    rt.font.name = FONT_NAME
+    rt.font.size = Pt(14.6)
     rt.font.bold = True
     rt.font.color.rgb = NAVY
 
     ap = doc.add_paragraph()
     ap.paragraph_format.space_after = Pt(2)
     ra = ap.add_run("Rachappa R Janakatti")
-    ra.font.name = "Georgia"
-    ra.font.size = Pt(11)
+    ra.font.name = FONT_NAME
+    ra.font.size = Pt(10.4)
     ra.font.bold = True
     ra.font.color.rgb = DARK
 
     af = doc.add_paragraph()
-    af.paragraph_format.space_after = Pt(8)
+    af.paragraph_format.space_after = Pt(7)
     raf = af.add_run(
         "Department of Computer Science and Engineering, BMS College of Engineering, "
         "Bengaluru, Karnataka, India   •   Corresponding email: rr.rachappajanakatti@gmail.com"
     )
-    raf.font.name = "Georgia"
-    raf.font.size = Pt(9.2)
+    raf.font.name = FONT_NAME
+    raf.font.size = Pt(8.6)
     raf.font.color.rgb = SLATE
 
     # Highlights
@@ -388,7 +404,7 @@ def build_final_manuscript() -> None:
         f"Across corpora, all tree ensembles collapse on UNSW→CIC (F1 = 0.0000) even after dataset cleaning ({raw_s['dup_pct_11']:.2f}% → {cln_s['dup_pct_11']:.2f}% duplicates). "
         f"Under CIC→UNSW (5_core), packet scaling shifts saturate 34.21% of MLP outputs below 10⁻⁶, whereas label-free CORAL recovers reverse SVM transfer (MCC = +{coral_cu_svm['mcc']['mean']:.4f}) while leaving forward UNSW→CIC unrecovered."
     )
-    add_body(doc, "Network Intrusion Detection; Cross-Dataset Generalization; Temporal Evaluation; Host-Disjoint Splitting; Dataset Shift; Unsupervised Domain Adaptation", bold_prefix="Keywords: ")
+    add_body(doc, "Network Intrusion Detection; Cross-Dataset Generalization; Temporal Evaluation; Host-Disjoint Splitting; Dataset Shift; Unsupervised Domain Adaptation.", bold_prefix="Keywords: ")
 
     # 1. Introduction
     add_heading(doc, "1. Introduction", level=1)
@@ -752,7 +768,7 @@ def build_final_manuscript() -> None:
     )
     add_figure(doc, FIGS / "fig4_shift_and_coral_adaptation.png",
                "Figure 4. Mechanistic diagnosis and asymmetric recovery: (a) non-constant CIC→UNSW shifts explaining 34.21% 5-core MLP saturation below 10⁻⁶; (b) unlabeled CORAL recovery on CIC→UNSW (SVM +0.5401).",
-               width_in=6.65)
+               width_in=5.75)
 
     # 8. DoS Generalization & Feature Importance
     add_heading(doc, "8. DoS/DDoS Generalization, Feature Attribution, and Threats to Validity", level=1)
@@ -773,7 +789,9 @@ def build_final_manuscript() -> None:
         ["Strategy", "Model", "All-Pos F1", "F1", "MCC", "BA", "ROC-AUC", "FPR"],
         t12_dos_rows,
         col_widths=[1.05, 1.25, 0.75, 0.72, 0.76, 0.72, 0.78, 0.80],
-        font_pt=7.1,
+        font_pt=6.8,
+        row_pad=20,
+        keep_together=True,
     )
     add_figure(doc, FIGS / "fig5_dos_and_cleaning_audit.png",
                "Figure 5. (a) DoS/DDoS cross-dataset generalization across CIC, UNSW, and NF-ToN-IoT-v2; (b) persistent UNSW→CIC tree failure across Raw (63.4% dup), Cleaned (39.4% dup), and Unique-Only (0.47% prev) cohorts.",
@@ -813,7 +831,7 @@ def build_final_manuscript() -> None:
     add_heading(doc, "8.3 Threats to Validity and Availability", level=2)
     add_body(
         doc,
-        "Construct & Internal Validity: Distinct exporter timeout semantics (e.g., UNSW state vs. CIC flag ratios; ToN duration/pkts interval derivation), single-network next-day temporal scope (15.93 h gap rather than longitudinal multi-month enterprise drift), and fixed UNSW training sample budgets (10,000 rows; scaling to full 41.9k rows shifts boundary stability) remain active methodological boundaries. Availability: Complete source code (src/, experiments/, scripts/), materialized Parquet splits (splits/), derived feature tables (data/mapped/), compressed predictions (results/), Dockerfile, .zenodo.json, and live tool (tool/) are maintained on branch paper-benchmark-release of https://github.com/heyiamrachappa/Phantom-Trace."
+        "Construct & Internal Validity: Distinct exporter timeout semantics (e.g., UNSW state vs. CIC flag ratios; ToN duration/pkts interval derivation), single-network next-day temporal scope (15.93 h gap rather than longitudinal multi-month enterprise drift), and fixed UNSW training sample budgets (10,000 rows; scaling to full 41.9k rows shifts boundary stability) remain active methodological boundaries. Availability: Complete source code (src/, experiments/, scripts/), materialized Parquet splits (splits/), derived feature tables (data/mapped/), compressed predictions (results/), Dockerfile, Zenodo metadata (.zenodo.json), and live tool (tool/) are maintained on branch paper-benchmark-release of https://github.com/heyiamrachappa/Phantom-Trace."
     )
 
     # 9. Conclusion
@@ -877,10 +895,10 @@ def build_final_manuscript() -> None:
         p.paragraph_format.left_indent = Inches(0.25)
         p.paragraph_format.first_line_indent = Inches(-0.25)
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(1.2)
-        r = p.add_run(rf)
-        r.font.name = "Georgia"
-        r.font.size = Pt(8.35)
+        p.paragraph_format.space_after = Pt(1.1)
+        r = p.add_run(keep_inline_ranges(rf))
+        r.font.name = FONT_NAME
+        r.font.size = Pt(7.9)
         r.font.color.rgb = DARK
 
     OUT_MAIN.parent.mkdir(parents=True, exist_ok=True)

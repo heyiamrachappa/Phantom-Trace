@@ -439,7 +439,7 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
         ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", color="#1E3A5F", lw=1.6))
 
     box(1.5, 23, 21, 15, "Public Corpora", "Engelen CIC-IDS-2017\nUNSW-NB15 (Recon & DoS)\nNF-ToN-IoT-v2 (3.38M flows)", fc="#EFF6FF")
-    box(1.5, 3, 21, 14.5, "Canonical SI & Schema", "Seconds & s^2 Normalization\n5-Core Common-Support\nvs. 11-SI Feature Schema", fc="#ECFEFF")
+    box(1.5, 3, 21, 14.5, "Canonical SI & Schema", "Seconds & $s^2$ Normalization\n5-Core Common-Support\nvs. 11-SI Feature Schema", fc="#ECFEFF")
     arrow(12.0, 22.3, 12.0, 18.3)
 
     box(27, 7, 22, 31, "Leakage-Free Splits",
@@ -454,7 +454,7 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
     arrow(49.7, 15.5, 52.3, 10.5)
 
     box(79.5, 7, 19.0, 31, "Audits & CI Stats",
-        "MCC, BA, FPR,\nAlerts/10k, P@1k\nPooled & Cluster CIs\nDedup McNemar Tests\nW1 & KS Collapse\nAudit",
+        "MCC, BA, FPR,\nAlerts/10k, P@1000\nPooled & Cluster CIs\nDedup McNemar Tests\nW1 & KS Collapse\nAudit",
         fc="#FAF5FF", ec="#6B21A8")
     arrow(76.2, 30, 78.8, 26)
     arrow(76.2, 10.5, 78.8, 17.5)
@@ -569,7 +569,7 @@ def _make_figures(prim: dict, oper: dict, unit_dedup: dict, cal_adapt: dict, dos
     axes[0].legend(fontsize=7.2, loc="upper left", ncol=3)
     axes[0].grid(axis="y", alpha=0.25)
 
-    cats = ["Raw CIC\n(dup=63.4%)", "Cleaned CIC\n(dup=39.4%)", "Unique Only\n(k<=1, p=0.47%)"]
+    cats = ["Raw CIC\n(dup=63.4%)", "Cleaned CIC\n(dup=39.4%)", "Unique Only\n(k ≤ 1, π = 0.47%)"]
     # Plot SVM ROC-AUC vs CatBoost MCC across cleaning / dedup regimes
     svm_rocs = [
         unit_dedup["raw_vs_cleaned_cic"]["unsw_to_raw_cic_5core"]["svm"]["roc_auc"]["mean"],
