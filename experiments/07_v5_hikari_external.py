@@ -114,11 +114,9 @@ def build_hikari_splits() -> dict:
     h21_raw = load_hikari_year(2021)
     h22_raw = load_hikari_year(2022)
 
-    # Disjoint IP set check between 2021 and 2022
     ips_21 = set(h21_raw["originh"].astype(str))
     h22_disjoint = h22_raw[~h22_raw["originh"].astype(str).isin(ips_21)].copy()
 
-    # Map HIKARI-2021 Probing vs Benign+Background (sample 2x Benign+Background proportionally = 46,776)
     h21_prob_full = map_hikari_df(
         h21_raw, attack_labels=["Probing"], benign_labels=["Benign", "Background"],
         cat_col="traffic_category", dataset_source="hikari_2021_probing", keep_meta_cols=["originh"],
@@ -131,10 +129,8 @@ def build_hikari_splits() -> dict:
     h21_prob_te = pd.concat([att_p, ben_p], ignore_index=True).sample(frac=1.0, random_state=RANDOM_STATE).reset_index(drop=True)
     h21_prob_te.to_parquet(MAPPED_DIR / "hikari21_probing_si.parquet", index=False)
 
-    # Train/Val sample from HIKARI-2021 Probing for reverse HIKARI->CIC17 & LODO inclusion
     h21_tr, h21_va = _strat_sample_tv(h21_prob_te, train_n=10000, val_n=2000, seed=RANDOM_STATE)
 
-    # Longitudinal 2021 -> 2022 Common Encrypted Attacks (Bruteforce, Bruteforce-XML, XMRIGCC CryptoMiner)
     common_att = ["Bruteforce", "Bruteforce-XML", "XMRIGCC CryptoMiner"]
     h21_comm = map_hikari_df(
         h21_raw, attack_labels=common_att, benign_labels=["Benign", "Background"],
@@ -143,13 +139,11 @@ def build_hikari_splits() -> dict:
     h21_comm["source_corpus"] = "hikari_2021_common"
     h21_comm["source_row_id"] = np.arange(len(h21_comm))
 
-    # Balanced Train=10k, Val=2k (pi=0.333) from HIKARI-2021
-    att_21c = h21_comm[h21_comm["label"] == 1]  # 14,308 total
+    att_21c = h21_comm[h21_comm["label"] == 1]
     ben_21c = h21_comm[h21_comm["label"] == 0].sample(n=2 * len(att_21c), random_state=RANDOM_STATE)
     h21_comm_pool = pd.concat([att_21c, ben_21c], ignore_index=True).sample(frac=1.0, random_state=RANDOM_STATE)
     h21_long_tr, h21_long_va = _strat_sample_tv(h21_comm_pool, train_n=10000, val_n=2000, seed=RANDOM_STATE)
 
-    # Full IP-disjoint 2022 natural test set (226,328 flows, pi=0.0590!)
     h22_comm_te = map_hikari_df(
         h22_disjoint, attack_labels=common_att, benign_labels=["Benign"],
         cat_col="attack_category", dataset_source="hikari_2022_common", keep_meta_cols=["originh"],
@@ -158,13 +152,12 @@ def build_hikari_splits() -> dict:
     h22_comm_te["source_row_id"] = np.arange(len(h22_comm_te))
     h22_comm_te.to_parquet(MAPPED_DIR / "hikari22_longitudinal_si.parquet", index=False)
 
-    # Reuse exact existing V4 train/val splits for clean source comparisons!
     unsw_tr, unsw_va = load_split("unsw_to_cic", "train"), load_split("unsw_to_cic", "val")
     c17_tr, c17_va = load_split("cic_to_unsw", "train"), load_split("cic_to_unsw", "val")
     c17_te = load_split("unsw_to_cic", "test")
     c18_full = load_mapped("cic2018_recon_si")
     c18_tr, c18_va = _bal_sample_tv(c18_full, 5000, 5000, 1000, 1000, RANDOM_STATE)
-    ton_tr, ton_va = load_split("lodo_to_cic17", "train")[:1], None  # rebuild LODO-4 cleanly from mapped pools
+    ton_tr, ton_va = load_split("lodo_to_cic17", "train")[:1], None
     ton_full = load_mapped("ton_iot_recon_si")
     ton_tr, ton_va = _bal_sample_tv(ton_full, 5000, 5000, 1000, 1000, RANDOM_STATE)
 
@@ -192,7 +185,6 @@ def build_hikari_splits() -> dict:
     v5_splits["hikari21_to_cic17"] = _save_partition("hikari21_to_cic17", h21_tr, h21_va, c17_te)
     v5_splits["lodo_to_hikari21"] = _save_partition("lodo_to_hikari21", lodo4_tr, lodo4_va, h21_prob_te)
 
-    # Merge seamlessly into v4_splits_report.json
     rep_path = RESULTS_DIR / "v4_splits_report.json"
     rep = json.loads(rep_path.read_text())
     rep.update(v5_splits)

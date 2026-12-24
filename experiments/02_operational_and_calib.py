@@ -71,11 +71,9 @@ def main() -> None:
         val_df = pd.read_parquet(pdir / "_val_truth.parquet")
         y_va = val_df["y_true"].to_numpy(dtype=int)
 
-        # Load test truth from first seed file
         first_p = pd.read_parquet(pdir / f"random_forest_seed{SEEDS[0]}.parquet")
         y_te = first_p["y_true"].to_numpy(dtype=int)
 
-        # Generate 20 deterministic stratified indices per prevalence
         draws_by_prev = {}
         out["all_positive_reference"][cohort] = {}
         for prev in PREVALENCES:
@@ -94,7 +92,6 @@ def main() -> None:
 
             for model_name in MODELS:
                 seed_list = [SEEDS[0]] if model_name in DETERMINISTIC_MODELS else SEEDS
-                # Average metrics across (seed x MC draw) AND record fixed-FPR diagnostic on first MC draw/all draws
                 f1s, mccs, fprs, a10ks, p1ks, briers, eces, fpr1_rec, fpr1_real = [], [], [], [], [], [], [], [], []
                 val_p = pd.read_parquet(pdir / f"{model_name}_val_seed{SEEDS[0]}.parquet")["y_prob"].to_numpy()
                 for s in seed_list:

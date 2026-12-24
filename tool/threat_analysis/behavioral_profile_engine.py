@@ -28,7 +28,6 @@ class HostBehavioralProfile:
         self.threat_score_samples: int = 0
         self.snapshots = []
         
-        # Overall (unbounded) stats
         self.packet_count: int = 0
         self.bytes_transferred: int = 0
         self.protocol_usage = collections.Counter()
@@ -37,12 +36,10 @@ class HostBehavioralProfile:
         self.sessions = set()
         self.session_count: int = 0
 
-        # Rolling window state
         self.events: Deque[PacketEvent] = collections.deque()
-        self.max_window = 3600  # 1 hour in seconds
+        self.max_window = 3600
         
-        # Baseline state
-        self.baseline_interval = 60.0  # Calculate baseline stats every 60 seconds
+        self.baseline_interval = 60.0
         self.last_baseline_time: Optional[float] = None
         self.baseline_samples: int = 0
         self.baselines = {
@@ -62,7 +59,6 @@ class HostBehavioralProfile:
         if timestamp is None:
             timestamp = time.time()
 
-        # Update unbounded overall stats
         self.packet_count += 1
         self.bytes_transferred += bytes_len
         
@@ -75,23 +71,18 @@ class HostBehavioralProfile:
         if dst_port is not None:
             self.destination_ports.add(dst_port)
             
-        # Session tracking logic
         if not session_id:
-            # Fallback for session if no explicit session_id is provided
             session_id = (self.src_ip, dst_ip, dst_port, protocol)
             
         if session_id not in self.sessions:
             self.sessions.add(session_id)
             self.session_count += 1
 
-        # Add to rolling window events
         event = PacketEvent(timestamp, bytes_len, protocol, dst_ip, dst_port, session_id, session_duration)
         self.events.append(event)
         
-        # Prune old events
         self._prune(timestamp)
         
-        # Update baselines periodically
         self._update_baseline(timestamp)
 
     def _update_baseline(self, current_time: float):
@@ -104,7 +95,6 @@ class HostBehavioralProfile:
             
         elapsed = current_time - self.last_baseline_time
         if elapsed >= self.baseline_interval:
-            # Calculate metrics over the elapsed interval
             stats = self.get_window_stats(current_time, int(elapsed))
             
             packet_rate = stats["packet_count"] / elapsed
@@ -124,7 +114,6 @@ class HostBehavioralProfile:
             self.baselines["session_count"] += alpha * (session_count - self.baselines["session_count"])
             self.baselines["session_duration"] += alpha * (session_duration - self.baselines["session_duration"])
             
-            # Update protocol baseline distribution
             total_protocols = sum(stats["protocol_usage"].values())
             if total_protocols > 0:
                 for proto, count in stats["protocol_usage"].items():
@@ -132,13 +121,11 @@ class HostBehavioralProfile:
                     existing_ratio = self.baselines["protocol_usage"].get(proto, 0.0)
                     self.baselines["protocol_usage"][proto] = existing_ratio + alpha * (current_ratio - existing_ratio)
                 
-                # Normalize just in case
                 proto_sum = sum(self.baselines["protocol_usage"].values())
                 if proto_sum > 0:
                     for proto in self.baselines["protocol_usage"]:
                         self.baselines["protocol_usage"][proto] /= proto_sum
             
-            # Capture periodic snapshot
             self.snapshots.append({
                 "timestamp": current_time,
                 "packet_rate": packet_rate,
@@ -148,7 +135,6 @@ class HostBehavioralProfile:
                 "threat_score": self.historical_threat_score
             })
             
-            # Update last baseline time
             self.last_baseline_time = current_time
 
     def _prune(self, current_time: float):
@@ -172,7 +158,6 @@ class HostBehavioralProfile:
         dst_ports = set()
         sessions = set()
         
-        # Iterate backwards from newest to oldest event
         for event in reversed(self.events):
             if event.timestamp < cutoff:
                 break
@@ -212,19 +197,17 @@ class HostBehavioralProfile:
         """
         Calculates a Behavioral Drift Score between 0.0 and 100.0 based on current 5m window vs baseline.
         """
-        if self.baseline_samples < 5:  # Not enough baseline data
+        if self.baseline_samples < 5:
             return 0.0
             
-        current = self.get_window_stats(current_time, 300) # 5-minute window for current behavior
+        current = self.get_window_stats(current_time, 300)
         elapsed = 300.0
         
-        # Calculate current rates
         curr_packet_rate = current["packet_count"] / elapsed
         curr_dst_div = current["destination_ip_count"]
         curr_port_div = current["destination_port_count"]
         curr_sess_dur = current["mean_session_duration"]
         
-        # Helper to compute normalized difference bounded to 1.0
         def norm_diff(curr, base):
             if base == 0:
                 return 1.0 if curr > 0 else 0.0
@@ -236,7 +219,6 @@ class HostBehavioralProfile:
         drift_port_div = norm_diff(curr_port_div, self.baselines["port_diversity"])
         drift_sess_dur = norm_diff(curr_sess_dur, self.baselines["session_duration"])
         
-        # Protocol drift using Total Variation Distance
         curr_total_proto = sum(current["protocol_usage"].values())
         curr_proto_dist = {}
         if curr_total_proto > 0:
@@ -247,8 +229,6 @@ class HostBehavioralProfile:
         tvd = 0.5 * sum(abs(curr_proto_dist.get(p, 0.0) - self.baselines["protocol_usage"].get(p, 0.0)) for p in all_protos)
         drift_protocol = min(1.0, tvd)
         
-        # Weighted aggregate
-        # Packet rate (20%), Dst Div (25%), Port Div (25%), Protocol (15%), Session Dur (15%)
         score = (
             drift_packet_rate * 20.0 +
             drift_dst_div * 25.0 +
@@ -306,7 +286,7 @@ class HostBehavioralProfile:
 
         if raw_features:
             syn_ratio = raw_features.get("host_syn_ratio", 0.0)
-            if syn_ratio > 0.6:  # Considering >60% as significant
+            if syn_ratio > 0.6:
                 explanations.append("SYN ratio increased significantly.")
         
         drift = self.calculate_drift(current_time)
@@ -350,7 +330,6 @@ class HostBehavioralProfile:
             "destination_port_count": len(self.destination_ports),
             "session_count": self.session_count,
             
-            # Rolling window statistics
             "windows": {
                 "1m": self.get_window_stats(current_time, 60),
                 "5m": self.get_window_stats(current_time, 300),
@@ -359,7 +338,6 @@ class HostBehavioralProfile:
                 "1h": self.get_window_stats(current_time, 3600)
             },
             
-            # Baseline statistics
             "baseline_samples": self.baseline_samples,
             "baselines": self.baselines,
             "drift_score": self.calculate_drift(current_time),
@@ -432,7 +410,6 @@ class BehavioralProfileEngine:
         stats_a = profile_a.get_window_stats(current_time, 300)
         stats_b = profile_b.get_window_stats(current_time, 300)
         
-        # 1. Target Overlap (Jaccard on Destination IPs)
         dest_a = profile_a.destination_ips
         dest_b = profile_b.destination_ips
         if dest_a and dest_b:
@@ -440,7 +417,6 @@ class BehavioralProfileEngine:
         else:
             dest_overlap = 0.0
             
-        # 2. Port Overlap
         port_a = profile_a.destination_ports
         port_b = profile_b.destination_ports
         if port_a and port_b:
@@ -448,7 +424,6 @@ class BehavioralProfileEngine:
         else:
             port_overlap = 0.0
             
-        # 3. Protocol Similarity
         proto_a = stats_a["protocol_usage"]
         proto_b = stats_b["protocol_usage"]
         tot_a = sum(proto_a.values())
@@ -461,7 +436,6 @@ class BehavioralProfileEngine:
             tvd = 0.5 * sum(abs(dist_a.get(p, 0.0) - dist_b.get(p, 0.0)) for p in all_protos)
             proto_sim = 1.0 - tvd
             
-        # 4. Metric Intensity Similarity (Relative difference)
         def relative_sim(val1, val2):
             m = max(val1, val2)
             return 1.0 - (abs(val1 - val2) / m) if m > 0 else 1.0
@@ -470,10 +444,8 @@ class BehavioralProfileEngine:
         port_div_sim = relative_sim(stats_a["destination_port_count"], stats_b["destination_port_count"])
         dest_div_sim = relative_sim(stats_a["destination_ip_count"], stats_b["destination_ip_count"])
         
-        # 5. Threat / Drift Score Similarity
         drift_sim = relative_sim(profile_a.calculate_drift(current_time), profile_b.calculate_drift(current_time))
         
-        # Weighted Score
         score = (
             dest_overlap * 0.3 +
             port_overlap * 0.2 +
@@ -523,7 +495,6 @@ class BehavioralProfileEngine:
             
         explanations = self._profiles[src_ip].generate_drift_explanation(current_time, raw_features=raw_features)
         
-        # Inject correlation logic
         correlated = self.find_correlated_hosts(src_ip, current_time, min_correlation=0.6)
         if correlated:
             hosts_str = ", ".join([c["host"] for c in correlated[:3]])

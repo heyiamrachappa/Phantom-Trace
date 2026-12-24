@@ -76,11 +76,9 @@ def main() -> None:
             elif "Src IP" in idd.columns:
                 cluster_ids = idd["Src IP"].astype(str).to_numpy()
 
-        # Deduplication masks under BOTH 5_core & 11_si
         uniq_5_idx = df_te.drop_duplicates(subset=FEATURES_5_CORE, keep="first").index.to_numpy()
         uniq_11_idx = df_te.drop_duplicates(subset=FEATURES_11, keep="first").index.to_numpy()
 
-        # Pattern-hash buckets for pattern-cluster bootstrap when IPs are unavailable (unsw_to_cic, cic17_to_cic18)
         pattern_ids = pd.util.hash_pandas_object(df_te[FEATURES_5_CORE], index=False).to_numpy() if cluster_ids is None else cluster_ids
 
         out["cluster_audits"][cohort] = {
@@ -104,7 +102,6 @@ def main() -> None:
                 preds.append(dfp["y_pred"].to_numpy(dtype=int))
             preds_seed42[mname] = preds[0]
 
-            # IP cluster bootstrap where IPs exist; stratified flow bootstrap elsewhere
             ci_main = pooled_multiseed_bootstrap_cis(
                 y_te, preds, n_boot=1000, cluster_ids=cluster_ids, seed=42
             )
@@ -116,7 +113,6 @@ def main() -> None:
             if cluster_ids is not None:
                 out["worst_cluster_tails"][cohort][mname] = worst_cluster_performance(y_te, preds[0], cluster_ids)
 
-        # Deduplicated McNemar + Holm-Bonferroni
         raw_p_5, raw_p_11 = [], []
         pair_keys = []
         res_5, res_11 = {}, {}
@@ -159,7 +155,6 @@ def main() -> None:
 
         print(f"Completed stats for cohort: {cohort}")
 
-    # Feature shift & MLP probability collapse diagnostics (including independent Keio HIKARI-2021/2022)
     for direction in ["unsw_to_cic", "cic_to_unsw", "cic17_to_cic18", "unsw_to_ton", "cic17_to_hikari21", "hikari_21_to_22_longitudinal"]:
         df_tr = load_split(direction, "train")
         df_te = load_split(direction, "test")
@@ -183,7 +178,6 @@ def main() -> None:
     with open(out_path, "w") as f:
         json.dump(out, f, indent=2)
 
-    # E8: Cross-Domain Feature Attribution Stability (XGBoost & MLP across Recon cohorts)
     imp_out = {"per_cohort": {}, "cross_cohort_rank_corr": {}}
     rng = np.random.default_rng(42)
     imp_cohorts = ["time_wise", "host_wise_balanced", "unsw_to_cic", "cic_to_unsw", "cic17_to_cic18", "unsw_to_ton", "cic17_to_hikari21", "hikari_21_to_22_longitudinal"]
@@ -192,7 +186,6 @@ def main() -> None:
         df_tr = load_split(cohort, "train")
         df_va = load_split(cohort, "val")
         df_te = load_split(cohort, "test")
-        # Subsample up to 40,000 test rows deterministically for quick 5-repeat permutation attribution
         sub_i = rng.choice(len(df_te), size=min(40000, len(df_te)), replace=False)
         df_sub = df_te.iloc[sub_i]
 
@@ -242,7 +235,6 @@ def main() -> None:
             elif mname == "mlp":
                 vectors_mlp[cohort] = vec_perm
 
-    # Compute pairwise Spearman correlations of feature importance vectors vs time_wise baseline
     for model_tag, vecs in [("xgboost", vectors_xgb), ("mlp", vectors_mlp)]:
         imp_out["cross_cohort_rank_corr"][model_tag] = {}
         ref_v = vecs["time_wise"]

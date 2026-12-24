@@ -86,7 +86,6 @@ def make_all_tables() -> list[str]:
 
     md = ["# PhantomTrace Regenerated Paper Tables (Derived from `results/`)\n"]
 
-    # Table 1: All 28 Split Configurations with Actual IPs, Kish N_eff, Dup% & Train-Test Overlap
     ov_map = forensic.get("a3_lotdo_and_psri_diagnostics", {}).get("split_duplicate_overlap_28", {})
     t1_rows = []
     for cname, r in splits.items():
@@ -117,7 +116,6 @@ def make_all_tables() -> list[str]:
         })
     _write_table("table_01_splits", pd.DataFrame(t1_rows), md, "Table 1: Complete 28-Cohort V5 Split, HIKARI & Cluster Integrity Audit")
 
-    # Table 2: Canonical SI Feature Mapping across all 5 Public Corpora (observed empirically)
     schema_specs = [
         ("flow_duration", "Yes", "Flow Duration × 10^-6", "Flow Duration × 10^-6", "dur (s) [97.5%]", "FLOW_DURATION_MS × 10^-3 [6.9% wrap; 93.1% 0]", "s / Timedelta [92.3% / 87.5%]"),
         ("flow_packet_count", "Yes", "Tot Fwd+Bwd Pkts", "Tot Fwd+Bwd Pkts", "spkts + dpkts [100%]", "IN_PKTS + OUT_PKTS [100%]", "fwd+bwd_pkts [100% / 100%]"),
@@ -138,7 +136,6 @@ def make_all_tables() -> list[str]:
         "Table 2: Canonical 11-Feature SI Schema & Empirical Support Across All 5 Public Corpora",
     )
 
-    # Table 3: Primary 5-Core Benchmark across Recon + Controls + LODO (mean +- SD over 10 seeds)
     t3_rows = []
     for cohort, sdict in prim["results"].items():
         ref = prim["all_positive_reference"][cohort]
@@ -161,7 +158,6 @@ def make_all_tables() -> list[str]:
         })
     _write_table("table_03_recon_and_lodo", pd.DataFrame(t3_rows), md, "Table 3: Unified Benchmark Across All 20 Reconnaissance, Temporal/Host, HIKARI & LODO Cohorts (5_core)")
 
-    # Table 4: Schema Sensitivity (5_core vs 11_si)
     t4_rows = []
     for cohort, sdict in prim["results"].items():
         if "11_si" not in sdict:
@@ -181,7 +177,6 @@ def make_all_tables() -> list[str]:
             })
     _write_table("table_04_schema_sensitivity", pd.DataFrame(t4_rows), md, "Table 4: Common-Support 5-Core vs Zero-Imputed 11-SI Schema Sensitivity")
 
-    # Table 5: Cluster Audits, Worst-IP Tails, CIs & Dedup McNemar
     t5_rows = []
     for cohort, cis in stats["bootstrap_cis_95"].items():
         ca = stats["cluster_audits"][cohort]
@@ -226,7 +221,6 @@ def make_all_tables() -> list[str]:
             })
     _write_table("table_05b_mcnemar_wilcoxon", pd.DataFrame(t5b_rows), md, "Table 5b: Deduplicated Holm-McNemar & Split Benign/Attack Cluster Wilcoxon Tests")
 
-    # Table 6: Operational 20-Draw Low Prevalence (0.1%..10%) & Fixed-FPR Recall
     t6_rows = []
     for cohort, pdict in oper["results"].items():
         for pk, obj in pdict.items():
@@ -246,7 +240,6 @@ def make_all_tables() -> list[str]:
                 })
     _write_table("table_06_operational_20draw", pd.DataFrame(t6_rows), md, "Table 6: 20-Draw Operational Low-Prevalence Evaluation (0.1%–10%), Fixed-FPR Recall & ECE")
 
-    # Table 7: DoS / DDoS Parity Benchmark
     t7_rows = []
     for cohort, sdict in dos["results"].items():
         ref = dos["all_positive_reference"][cohort]
@@ -265,7 +258,6 @@ def make_all_tables() -> list[str]:
             })
     _write_table("table_07_dos_parity", pd.DataFrame(t7_rows), md, "Table 7: Unified 10-Seed DoS / DDoS Intra-Dataset & Cross-Dataset Generalization")
 
-    # Table 8: PSRI LOTDO & Deduplicated Direction-Level Validation vs Baselines
     t8_rows = []
     cb = psri.get("dedup_5core_cohort_benchmark", psri.get("cohort_level_benchmark", {}))
     for det, mvals in sorted(psri["model_cohort_benchmark"].items(), key=lambda kv: kv[1]["fail_mcc_lt_02_auroc"], reverse=True):
@@ -319,7 +311,6 @@ def make_all_tables() -> list[str]:
                 })
         _write_table("table_08b_lotdo_per_fold", pd.DataFrame(t8b_rows), md, "Table 8b: Complete 6-Fold LOTDO Breakdown & Prior-Free PSRI Comparison")
 
-    # Table 9: 8-Method Strictly Inductive Domain Adaptation & Calibration Trade-Offs
     t9_rows = []
     for cohort, cobj in cal_adapt["inductive_adaptation"].items():
         ref = cal_adapt["all_positive_reference"][cohort]
@@ -376,7 +367,6 @@ def make_all_tables() -> list[str]:
         pol_rows = [{"Policy": k, **v} for k, v in cal_adapt["policy_portfolio_summary"].items()]
         _write_table("table_09b_policy_portfolio", pd.DataFrame(pol_rows), md, "Table 9b: Inductive Policy Portfolio Utility (Accept / CORAL+Q / Abstain)")
 
-    # Table 10: Ablations (Raw vs Cleaned CIC, Units, k-Caps, 20-Draw Counterfactuals)
     t10_rows = []
     for cond_k, cond_lbl in [
         ("unsw_to_clean_cic_5core", f"Cleaned CIC (dup={unit_dedup['raw_vs_cleaned_cic']['cleaned_stats']['dup_pct_11si']:.2f}%)"),
@@ -414,7 +404,6 @@ def make_all_tables() -> list[str]:
                 })
         _write_table("table_10b_ton_unwrap", pd.DataFrame(t10b_rows), md, "Table 10b: NF-ToN-IoT-v2 uint32 Duration Wraparound Unwrap Diagnostic (5_core, 10 Seeds)")
 
-    # Table 11: Scale-Free Feature Shift & Cross-Cohort Importance Stability
     t11_rows = []
     for direction, flist in stats["feature_shift_diagnostics"].items():
         for r in flist[:6]:

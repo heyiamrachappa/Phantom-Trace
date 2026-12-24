@@ -268,7 +268,6 @@ def pooled_multiseed_bootstrap_cis(
                 bas.append(float(np.mean(0.5 * (tpr + tnr))))
                 fprs.append(float(np.mean(fpr_s)))
         else:
-            # Single-attacker-IP corpus: preserve full benign-cluster variance + within-attacker flow sampling
             boot_mode = "benign_cluster_plus_att_flows"
             pos_rows = np.where(y_true == 1)[0]
             n_pos_draw = min(len(pos_rows), 25000)

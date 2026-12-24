@@ -5,7 +5,6 @@ import time
 import shutil
 import logging
 
-# Ensure project root is in PYTHONPATH
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from utils.helpers import setup_logger, load_config, get_project_root
@@ -24,13 +23,11 @@ def run_pipeline_validation():
     pcap_path = os.path.join(project_root, "pcaps", "synthetic_scan.pcap")
     alert_file = os.path.join(project_root, "logs", "alerts.log")
     
-    # 1. Clean previous run logs and results for absolute verification
     logger.info("Step 1: Cleaning previous logs and serialized weights...")
     for folder in ["dataset", "models", "results", "logs"]:
         path = os.path.join(project_root, folder)
         if os.path.exists(path):
             if folder == "models":
-                # Only clean serialized weights and configurations, preserve our python code files
                 for item in os.listdir(path):
                     if not item.endswith(".py"):
                         item_path = os.path.join(path, item)
@@ -44,14 +41,12 @@ def run_pipeline_validation():
         else:
             os.makedirs(path, exist_ok=True)
     
-    # 2. Generate Synthetic Attack PCAP
     logger.info("Step 2: Generating synthetic stealth scanning PCAP...")
     try:
         from scapy.all import IP, TCP, wrpcap
         pkts = []
         base_time = time.time()
         
-        # Simulating normal TCP handshake flows (10 sessions, 3 packets each)
         for i in range(10):
             sport = 45000 + i
             pkts.append(IP(src="192.168.1.100", dst="8.8.8.8")/TCP(sport=sport, dport=80, flags="S"))
@@ -61,8 +56,6 @@ def run_pipeline_validation():
             pkts.append(IP(src="192.168.1.100", dst="8.8.8.8")/TCP(sport=sport, dport=80, flags="A"))
             pkts[-1].time = base_time + (i * 0.2) + 0.1
             
-        # Simulating stealth SYN scan attacker (1 attacker IP -> targets 25 victim ports)
-        # Slow intervals (0.5s between SYNs), only SYN sent (half-open scan behavior)
         for i in range(25):
             target_port = 20 + i
             pkts.append(IP(src="192.168.1.187", dst="192.168.1.5")/TCP(sport=38200+i, dport=target_port, flags="S"))
@@ -75,7 +68,6 @@ def run_pipeline_validation():
         logger.error(f"Failed to generate synthetic scan PCAP: {e}")
         sys.exit(1)
 
-    # 3. Process Dataset Pipeline
     logger.info("Step 3: Executing Feature Preprocessing & Scale Normalization Pipeline...")
     try:
         pipeline = DatasetPipeline()
@@ -91,7 +83,6 @@ def run_pipeline_validation():
         logger.error(f"Dataset Pipeline validation failed: {e}")
         sys.exit(1)
 
-    # 4. Train Models Suite
     logger.info("Step 4: Executing Machine Learning Classifier Training & Evaluation...")
     try:
         engine = ModelEngine()
@@ -106,19 +97,15 @@ def run_pipeline_validation():
         logger.error(f"Model Training validation failed: {e}")
         sys.exit(1)
 
-    # 5. Run Real-Time Stream Detector Simulation
     logger.info("Step 5: Executing Real-Time Streaming Detection Engine Simulation...")
     try:
-        # Load detector with pre-trained Random Forest and PCAP simulation file
         detector = RealTimeDetectorSystem(
             model_name="random_forest",
             interface="none",
             pcap_simulation=pcap_path
         )
-        # Run simulation
         detector.start(duration=15)
         
-        # Verify alert output
         if os.path.exists(alert_file) and os.path.getsize(alert_file) > 0:
             with open(alert_file, 'r') as f:
                 alerts_count = sum(1 for line in f if line.strip())

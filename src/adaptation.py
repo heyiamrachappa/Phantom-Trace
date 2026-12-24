@@ -177,7 +177,6 @@ def sinkhorn_barycentric_transport(
             u = np.zeros(n)
             v = np.zeros(m)
             for _ in range(35):
-                # Stabilized log-sum-exp updates
                 M_u = K + v[None, :]
                 m_u = np.max(M_u, axis=1, keepdims=True)
                 u = log_a - (m_u[:, 0] + np.log(np.sum(np.exp(M_u - m_u), axis=1) + 1e-30))
@@ -187,7 +186,6 @@ def sinkhorn_barycentric_transport(
                 v = log_b - (m_v[0, :] + np.log(np.sum(np.exp(M_v - m_v), axis=0) + 1e-30))
 
             log_P = K + u[:, None] + v[None, :]
-            # Row-normalize barycentric conditional expectation
             row_max = np.max(log_P, axis=1, keepdims=True)
             W = np.exp(log_P - row_max)
             W /= np.sum(W, axis=1, keepdims=True) + 1e-12

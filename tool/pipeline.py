@@ -9,7 +9,6 @@ from typing import List, Tuple, Optional
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
-# Add root folder to python path to resolve imports correctly
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from utils.helpers import setup_logger, load_config, get_project_root
@@ -45,13 +44,9 @@ class DatasetPipeline:
             df.loc[ip_mask, "label"] = 1
             logger.info(f"Labeled {ip_mask.sum()} flows based on attacker IP list.")
             
-        # Core stealth reconnaissance detection heuristics
         heuristic_mask = (
-            # Port scanning indicator: high host port entropy + high failed flows
             ((df["host_port_entropy"] > 2.0) & (df["host_failed_flow_ratio"] > 0.7) & (df["flow_syn_ratio"] > 0.5)) |
-            # Subnet sweep / enumeration: high destination IP diversity + syn dominance
             ((df["host_dst_diversity"] > 4) & (df["host_dst_entropy"] > 1.5) & (df["host_syn_ratio"] > 0.7)) |
-            # TCP flags half-open scan signature
             ((df["flow_packet_count"] <= 2) & (df["flow_syn_ratio"] == 1.0) & (df["flow_ack_ratio"] == 0.0) & (df["host_port_entropy"] > 1.5))
         )
         
@@ -67,7 +62,7 @@ class DatasetPipeline:
         logger.info(f"Processing offline PCAP capture: {pcap_path}")
         from scapy.all import PcapReader
         
-        tracker = FlowTracker(flow_timeout_seconds=99999) # Infinite timeout for batch parsing
+        tracker = FlowTracker(flow_timeout_seconds=99999)
         try:
             with PcapReader(pcap_path) as reader:
                 for pkt in reader:
@@ -107,17 +102,14 @@ class DatasetPipeline:
             
         dataset = pd.concat(all_dfs, ignore_index=True)
         
-        # Save raw dataset for research reference
         raw_path = os.path.join(self.dataset_dir, "raw_features.csv")
         dataset.to_csv(raw_path, index=False)
         logger.info(f"Saved raw feature dataset to {raw_path}")
         
-        # Strip identifiers before training to prevent topology overfitting
         cols_to_drop = ["src_ip", "dst_ip", "src_port", "dst_port", "proto", "label"]
         X = dataset.drop(columns=cols_to_drop, errors="ignore")
         y = dataset["label"]
         
-        # Save feature columns lists
         feature_names = list(X.columns)
         names_path = os.path.join(self.models_dir, "feature_names.json")
         with open(names_path, 'w') as f:
@@ -132,12 +124,10 @@ class DatasetPipeline:
         X_train_scaled = scaler.fit_transform(X_train)
         X_test_scaled = scaler.transform(X_test)
         
-        # Serialize fitted scaler
         scaler_path = os.path.join(self.models_dir, "scaler.joblib")
         joblib.dump(scaler, scaler_path)
         logger.info(f"Standard scaler successfully saved to {scaler_path}")
         
-        # Output train/test frames
         train_df = pd.DataFrame(X_train_scaled, columns=X.columns)
         train_df["label"] = y_train.values
         

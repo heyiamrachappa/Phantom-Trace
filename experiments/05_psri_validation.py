@@ -78,7 +78,7 @@ def _bootstrap_ci_pair(x: np.ndarray, ref_x: np.ndarray, y_fail: np.ndarray, y_m
 
 def _selective_aurc(risk_scores: np.ndarray, target_mcc: np.ndarray) -> float:
     """Normalized Area Under Selective-Acceptance MCC Curve across top [25%..100%] lowest-risk runs."""
-    order = np.argsort(risk_scores)  # Lowest shift risk accepted first!
+    order = np.argsort(risk_scores)
     mccs_sorted = target_mcc[order]
     n = len(mccs_sorted)
     covs = np.linspace(0.25, 1.0, 31)
@@ -180,7 +180,6 @@ def main() -> None:
     df = pd.DataFrame(records)
     print(f"Loaded {len(df)} (cohort, schema, model) observations across {df['cohort'].nunique()} cohorts & {df['target_domain'].nunique()} target domains.")
 
-    # Strictly Hold Out ENTIRE Target Domains (LOTDO) so zero leakage across tasks/schemas targeting same lab!
     lotdo_features_data = ["r_axis_a", "r_w1", "r_ood", "r_cov"]
     lotdo_features_full = ["r_axis_a", "r_w1", "r_ood", "r_cov", "r_score_w1", "ppr_shift_mag"]
     lotdo_data, lotdo_full = np.zeros(len(df)), np.zeros(len(df))
@@ -230,7 +229,6 @@ def main() -> None:
             **bci,
         }
 
-    # Strictly Deduplicated Direction-Level (5_core only! Zero 5_core/11_si double-counting!)
     df_5 = df[df["schema"] == "5_core"].copy()
     grp5 = df_5.groupby("cohort")[["target_mcc", "target_mcc_drop", "target_precision", "failed_mcc_lt_02"] + cand_cols].mean().reset_index()
     grp5["grp_fail"] = (grp5["target_mcc"] < 0.20).astype(int)
@@ -252,7 +250,6 @@ def main() -> None:
             **dci,
         }
 
-    # Zero-Shot Unseen Lab Evaluation on Keio HIKARI-2021 + HIKARI-2022 exclusively!
     df_hk = df[df["target_domain"].isin(["hikari21", "hikari22"])].copy()
     hk_eval = {}
     for col in ["baseline_ks", "baseline_mmd", "baseline_c2st", "psri_shift_nor", "psri_joint_nor", "psri_lotdo_full_prob"]:

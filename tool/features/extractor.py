@@ -45,14 +45,12 @@ class FeatureExtractor:
         host_data: Dict[str, Dict[str, Any]] = {}
         
         for flow in all_flows:
-            # Skip flows outside the sliding window
             if current_time > 0.0 and (current_time - flow.end_time) > window:
                 continue
                 
             if not flow.packets:
                 continue
                 
-            # Attribute connection starting host
             initiator_ip = flow.src_ip
             
             if initiator_ip not in host_data:
@@ -71,7 +69,6 @@ class FeatureExtractor:
             host = host_data[initiator_ip]
             host["flows_count"] += 1
             
-            # Record packet specifics inside the session
             for pkt in flow.packets:
                 if pkt.src_ip == initiator_ip:
                     host["total_packets"] += 1
@@ -86,11 +83,9 @@ class FeatureExtractor:
                     if "A" in pkt.flags.upper():
                         host["total_ack"] += 1
             
-            # Reconnaissance metric: connection failed (sent SYN, never completed handshake)
             if flow.syn_count > 0 and flow.ack_count == 0:
                 host["failed_flows"] += 1
                 
-        # Calculate behavioral feature profiles for active hosts
         host_profiles: Dict[str, Dict[str, float]] = {}
         for ip, data in host_data.items():
             timestamps = sorted(data["timestamps"])
@@ -136,7 +131,6 @@ class FeatureExtractor:
         rst_ratio = flow.rst_count / total_pkts if total_pkts > 0 else 0.0
         fin_ratio = flow.fin_count / total_pkts if total_pkts > 0 else 0.0
         
-        # Retrieve context of initiator
         initiator_ip = flow.src_ip
         host_feat = host_profiles.get(initiator_ip, {
             "host_port_entropy": 0.0,
@@ -187,7 +181,6 @@ class FeatureExtractor:
                 
             vector = self.extract_single_flow_vector(flow, host_profiles)
             
-            # Append indexing metadata
             vector["src_ip"] = flow.src_ip
             vector["dst_ip"] = flow.dst_ip
             vector["src_port"] = flow.src_port

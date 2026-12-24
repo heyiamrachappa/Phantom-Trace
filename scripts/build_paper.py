@@ -485,7 +485,6 @@ def build_paper() -> tuple[Path, Path]:
 
     doc = configure_doc("PhantomTrace: Unlabeled Shift-Risk Prediction, Cluster Auditing, and Inductive Domain Adaptation")
 
-    # --- TITLE & AUTHOR HEADER ---
     pt = doc.add_paragraph()
     pt.alignment = WD_ALIGN_PARAGRAPH.CENTER
     pt.paragraph_format.space_before = Pt(1)
@@ -519,7 +518,6 @@ def build_paper() -> tuple[Path, Path]:
     raf.font.italic = True
     raf.font.color.rgb = SLATE
 
-    # --- ABSTRACT (Strictly 200-240 words, clean academic narrative, zero code leaks) ---
     add_heading(doc, "Abstract", level=1)
     abstract_text = (
         f"Machine learning network intrusion detection systems (NIDS) routinely achieve high accuracy on random intra-corpus splits yet fail silently on unseen enterprise, campus, IoT, and encrypted networks. "
@@ -534,7 +532,6 @@ def build_paper() -> tuple[Path, Path]:
     )
     add_body(doc, abstract_text)
 
-    # --- RESEARCH HIGHLIGHTS (Strictly 5 bullets, each <= 85 characters incl. spaces) ---
     add_heading(doc, "Research Highlights", level=2)
     highlights = [
         "Unified 28-cohort SI benchmark spans 6 public releases and 4 capture laboratories.",
@@ -553,7 +550,6 @@ def build_paper() -> tuple[Path, Path]:
         bold_prefix="Keywords: ",
     )
 
-    # --- SECTION 1 ---
     add_heading(doc, "1. Introduction and Problem Formulation", level=1)
     add_body(
         doc,
@@ -586,7 +582,6 @@ def build_paper() -> tuple[Path, Path]:
         "Roadmap: Section 2 synthesizes prior cross-dataset, shift-detection, and domain-adaptation literature. Section 3 details canonical feature mapping, exporter defects, and 28-cohort construction, while Section 4 formalizes PSRI and its gating policy. Section 5 specifies locked models and statistical tests, Sections 6 and 7 answer RQ1–RQ5, Section 8 discusses literature comparisons, deployment playbooks, validity threats, and reproducibility, and Section 9 concludes. Complete hyperparameter tables, isolated cohort splits, and full per-cell sweeps appear in Online Supplementary Material (Tables S1–S13).",
     )
 
-    # --- SECTION 2 (Strictly 700-900 words prose, synthesized thematically) ---
     add_heading(doc, "2. Related Work and Comparative Positioning", level=1)
     add_heading(doc, "2.1 Cross-Dataset NIDS Generalization and Methodological Pitfalls", level=2)
     add_body(
@@ -646,7 +641,6 @@ def build_paper() -> tuple[Path, Path]:
         font_size=6.5,
     )
 
-    # --- SECTION 3 ---
     add_heading(doc, "3. Dataset Ecology, SI Feature Mapping, and 28-Cohort Construction", level=1)
     add_body(
         doc,
@@ -736,7 +730,6 @@ def build_paper() -> tuple[Path, Path]:
         width_in=6.25,
     )
 
-    # --- SECTION 4 (First-principles derivation of Prior-Free PSRI_PF + math symbols) ---
     add_heading(doc, "4. PhantomTrace Shift-Risk Index (PSRI) and Policy Gating Formulation", level=1)
     add_body(
         doc,
@@ -770,7 +763,6 @@ def build_paper() -> tuple[Path, Path]:
         "Closed-Loop Gating Policy & Three-Outcome Controller: On unlabeled adaptation traffic ($D_{T}^{adapt}$), a four-branch rule outputs three execution actions. It abstains when $PSRI ≥ 0.85$ (or under baseline $PSRI_{Orig}$ when $r_{supp} ≥ 0.30$), adapts via masking when $r_{schema} ≥ 0.25$ or unsupervised alignment otherwise (both executing as adaptation on 5-core where $r_{schema} = 0$), and deploys directly when $PSRI < 0.25$ and $|ΔPPR| < 0.20$. We benchmark original PSRI gating against scalar RBF-MMD gating (adapting with CORAL+Q when $MMD ≥ 0.35$) plus three prior-free policies: Prior-Free gating with quantile matching (+Q), Prior-Free gating with alignment-only CORAL (PSRI-PF + CORAL), and two-action deploy-or-abstain ($PSRI_{PF} ≥ 0.85$ or $r_{OOD} ≥ 0.35$).",
     )
 
-    # --- SECTION 5 (Deterministic SVM & Single Adapt Split justification, no file paths) ---
     add_heading(doc, "5. Experimental Protocol, Locked Models, Adaptation, and Statistical Inference", level=1)
     add_body(
         doc,
@@ -785,7 +777,6 @@ def build_paper() -> tuple[Path, Path]:
         "Small attacker-IP counts ($n = 1$ in CIC-IDS-2017 PortScan) create seed-test floors ($p ≥ 0.0625$ [5]) and degenerate cluster draws. We resolve both issues through three statistical procedures. First, stratified IP-cluster bootstrapping (1,000 resamples) draws attack and benign IPs separately when attacker clusters number $≥ 2$, and draws benign IP clusters alongside attack flows otherwise. Second, split cluster Wilcoxon [46] signed-rank tests separate benign-IP FPR from attacker-IP recall across hosts with $≥ 5$ flows. Third, deduplicated Holm–Bonferroni [33] McNemar tests [32] ($α = 0.05$) pair with 1,000-bootstrap ΔAUROC intervals against MMD [27] and selective Area Under Selective-Utility Curve (AUSUC-MCC [41], mean target MCC over 25%–100% coverage) across 28 directions and six LOTDO holdouts.",
     )
 
-    # --- SECTION 6 (RQ1-RQ3 Results, Sequential Figs 2-5, Sequential Tables 4-9) ---
     add_heading(doc, "6. Empirical Results: Generalization, Schema Laws, Cluster Audits, and PSRI LOTDO", level=1)
     add_heading(doc, "6.1 Cross-Dataset, Temporal, and Encrypted Generalization (RQ1)", level=2)
     add_body(
@@ -1106,7 +1097,6 @@ def build_paper() -> tuple[Path, Path]:
         tint="F1F5F9",
     )
 
-    # --- SECTION 7 (RQ4, RQ5, RQ2; Sequential Tables 10-15, Figs 6-8) ---
     add_heading(doc, "7. Inductive Domain Adaptation, Operational SOC Auditing, and Forensic Ablations", level=1)
     add_heading(doc, "7.1 Inductive Adaptation, CORAL vs. Quantile-Shift Decomposition, and Portfolio Utility (RQ4)", level=2)
     add_body(
@@ -1381,7 +1371,6 @@ def build_paper() -> tuple[Path, Path]:
         tint="F1F5F9",
     )
 
-    # --- SECTION 8 (New 8.1 Comparative Discussion [450-650w] + 8.2 Playbook + 8.3 Threats + 8.4 Reproducibility) ---
     add_heading(doc, "8. Discussion, Operational Playbook, Threats to Validity, and Reproducibility", level=1)
     add_heading(doc, "8.1 Comparative Discussion and Synthesis with Prior Literature", level=2)
     add_body(
@@ -1434,7 +1423,6 @@ def build_paper() -> tuple[Path, Path]:
         bold_prefix="Declaration of Generative AI and AI-Assisted Technologies: ",
     )
 
-    # --- SECTION 9 (220-300 words, 3 paragraphs + 3 concrete future directions) ---
     add_heading(doc, "9. Conclusion and Future Work", level=1)
     add_body(
         doc,
@@ -1449,7 +1437,6 @@ def build_paper() -> tuple[Path, Path]:
         "Three concrete avenues remain for future work: (1) executing an external confirmatory validation of Prior-Free $PSRI_{PF}$ on untouched datasets including CIC-IoT-2023 [12]; (2) integrating strictly unlabeled target prior-estimation algorithms such as Black-Box Shift Estimation or Saerens Expectation-Maximization [26, 28] prior to threshold adjustment; and (3) extending stratified cluster evaluation to multi-host scanner packet captures and payload-level TLS/header modalities.",
     )
 
-    # --- REFERENCES [1..46] ---
     add_heading(doc, "References", level=1)
     refs = [
         "[1] I. Sharafaldin, A. H. Lashkari, and A. A. Ghorbani, 'Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,' Proc. 4th Int. Conf. Inf. Syst. Secur. Privacy (ICISSP), pp. 108–116, 2018. DOI: 10.5220/0006639801080116.",
@@ -1517,7 +1504,6 @@ def build_paper() -> tuple[Path, Path]:
     if OUT_MAIN_DL.parent.exists():
         doc.save(str(OUT_MAIN_DL))
 
-    # --- BUILD CLEAN ONLINE SUPPLEMENTARY MATERIAL (Tables S1-S13) ---
     sdoc = configure_doc("Online Supplementary Material — PhantomTrace V7")
     spt = sdoc.add_paragraph()
     spt.alignment = WD_ALIGN_PARAGRAPH.CENTER

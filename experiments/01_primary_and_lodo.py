@@ -110,7 +110,6 @@ def _run_cohort_schema(cohort: str, schema_name: str, feature_cols: list[str], p
 
     out_dir = pred_root / cohort / schema_name
     out_dir.mkdir(parents=True, exist_ok=True)
-    # Save validation ground truth once for calibration/PSRI score audits
     pd.DataFrame({"y_true": y_va}).to_parquet(out_dir / "_val_truth.parquet", index=False)
 
     models_out = {}

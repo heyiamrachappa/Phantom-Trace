@@ -34,7 +34,6 @@ class ForensicThreatReport:
         self.severity = "SAFE"
         self.threat_score = 0.0
         
-        # Threat Scoring Sub-components
         self.behavior_score = 0.0
         self.protocol_score = 0.0
         self.flow_score = 0.0
@@ -50,18 +49,15 @@ class ForensicThreatReport:
         """
         Inspects TCP flags, feature values, and ML outputs to categorize and score threats.
         """
-        # Determine scan category based on TCP flag combinations
         is_syn = flow.syn_count > 0 and flow.ack_count == 0
         is_fin = flow.fin_count > 0 and flow.syn_count == 0 and flow.ack_count == 0
         
-        # Check for NULL scan (TCP packets with no flags set)
         is_null = False
         if flow.proto == 6:
             has_tcp_flags = any(len(p.flags) > 0 for p in flow.packets)
             if not has_tcp_flags and len(flow.packets) > 0:
                 is_null = True
                 
-        # 1. Identify Stealth Reconnaissance Category
         if self.ml_prediction == 1 or self.features.get("host_port_entropy", 0) > 2.0:
             if is_syn:
                 self.scan_category = "TCP SYN Stealth Reconnaissance"
@@ -87,14 +83,11 @@ class ForensicThreatReport:
             self.scan_category = "Standard Session"
             self.rule_confidence = 0.0
 
-        # 2. Compute Multi-Factor Threat Score (0.0 to 100.0)
-        # Behavior Score
         pe = self.features.get("host_port_entropy", 0.0)
         hd = self.features.get("host_dst_diversity", 0.0)
         ff = self.features.get("host_failed_flow_ratio", 0.0)
         self.behavior_score = min(100.0, (pe * 15.0) + (hd * 5.0) + (ff * 50.0))
         
-        # Protocol Score
         proto_ent = self.features.get("host_proto_entropy", 0.0)
         syn_ratio = self.features.get("host_syn_ratio", 0.0)
         ps = 0.0
@@ -103,17 +96,14 @@ class ForensicThreatReport:
         ps += (proto_ent * 20.0) + (syn_ratio * 30.0)
         self.protocol_score = min(100.0, ps)
         
-        # Flow Score
         fs_syn_ack = self.features.get("flow_syn_ack_ratio", 0.0)
         self.flow_score = min(100.0, fs_syn_ack * 50.0)
         if len(flow.packets) <= 3 and is_syn:
             self.flow_score = max(self.flow_score, 85.0)
             
-        # Historical Deviation Score (using burstiness as proxy)
         burst = self.features.get("host_burstiness", 0.0)
         self.historical_score = min(100.0, abs(burst) * 50.0)
         
-        # Fusion
         ml_score = self.ml_confidence * 100.0
         self.threat_score = (
             (0.30 * ml_score) +
@@ -127,7 +117,6 @@ class ForensicThreatReport:
         if self.scan_category == "Standard Session":
             self.threat_score = min(self.threat_score, 25.0)
 
-        # 3. Assign Severity Levels
         if self.threat_score >= 91.0:
             self.severity = "CRITICAL"
         elif self.threat_score >= 71.0:
@@ -139,9 +128,7 @@ class ForensicThreatReport:
         else:
             self.severity = "SAFE"
 
-        # 4. Generate Explanatory Forensic Evidence
         
-        # A. Detection Rationale & ML
         if self.ml_prediction == 1:
             self.evidence.append(f"[Detection Rationale] ML engine '{self.model_name}' classified flow as anomalous with {self.ml_confidence*100:.1f}% confidence. Final Threat Score: {self.threat_score:.1f}/100.")
         elif self.threat_score > 25:
@@ -149,11 +136,9 @@ class ForensicThreatReport:
         else:
             self.evidence.append(f"[Detection Rationale] Traffic profile matches standard baseline (Threat Score: {self.threat_score:.1f}/100).")
             
-        # B. MITRE ATT&CK
         if self.mitre_mappings:
             self.evidence.append(f"[MITRE ATT&CK Mapping] Matches adversarial techniques: {', '.join(self.mitre_mappings)}.")
 
-        # C. Feature Contributions
         feature_factors = []
         pe_val = self.features.get("host_port_entropy", 0.0)
         if pe_val > 2.0:
@@ -170,7 +155,6 @@ class ForensicThreatReport:
         if feature_factors:
             self.evidence.append(f"[Contributing Features] Anomalous behavioral indicators triggered: {', '.join(feature_factors)}.")
 
-        # D. Protocol Evidence
         if is_syn:
             self.evidence.append("[Protocol Evidence] TCP SYN stealth scan signature detected (incomplete 3-way handshakes).")
         elif is_fin:
@@ -182,11 +166,9 @@ class ForensicThreatReport:
         if proto_ent > 1.0:
             self.evidence.append(f"[Protocol Evidence] Protocol multiplexing or abnormal protocol usage detected (Entropy: {proto_ent:.2f}).")
             
-        # E. Flow Statistics
         fs_syn_ack = self.features.get("flow_syn_ack_ratio", 0.0)
         self.evidence.append(f"[Flow Statistics] SYN/ACK Ratio: {fs_syn_ack:.2f}. Total Packets in Flow: {len(flow.packets)}.")
 
-        # F. Historical Deviation
         burst = self.features.get("host_burstiness", 0.0)
         if abs(burst) > 0.5:
             self.evidence.append(f"[Historical Deviation] Abnormal traffic burstiness detected (Index: {abs(burst):.2f}). Indicates sharp deviation from historical baseline flow rates.")
@@ -243,7 +225,6 @@ class IncidentReport:
         self.historical_scores = []
         self.rule_confidences = []
         
-        # UI accessible fields (populated on finalize)
         self.timestamp = ""
         self.dst_port = ""
         self.proto = ""
@@ -311,7 +292,6 @@ class IncidentReport:
         else:
             self.severity = "SAFE"
 
-    # Support compatibility with the dashboard attribute access
     @property
     def mitre_mappings(self):
         return self._mitre_mappings_list
@@ -361,15 +341,12 @@ class ThreatAnalyzer:
         """
         flow_reports = []
         
-        # Pre-group host profiles to fast-resolve contextual lookups
         extractor = features_df.copy() if hasattr(features_df, "copy") else features_df
         
         for flow in flows:
-            # Skip flows with too few packets to prevent noise overfitting
             if len(flow.packets) < 2:
                 continue
                 
-            # Locate corresponding row in features dataframe
             mask = (
                 (features_df["src_ip"] == flow.src_ip) &
                 (features_df["dst_ip"] == flow.dst_ip) &
@@ -383,10 +360,8 @@ class ThreatAnalyzer:
                 
             raw_features = rows.iloc[0].drop(labels=["src_ip", "dst_ip", "src_port", "dst_port", "proto", "label"], errors="ignore").to_dict()
             
-            # Run machine learning model prediction
             prediction, confidence = self.engine.predict(raw_features)
             
-            # Instantiate analysis report
             report = ForensicThreatReport(
                 flow=flow,
                 features=raw_features,
@@ -397,7 +372,6 @@ class ThreatAnalyzer:
             
             flow_reports.append((report, flow))
             
-        # Group into Incidents
         flow_reports.sort(key=lambda x: x[0].start_epoch)
         incidents = {}
         time_window = 60.0

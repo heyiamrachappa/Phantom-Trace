@@ -17,13 +17,11 @@ FEATURES_20 = [
 FEATURES_11 = FEATURES_20[:11]
 HOST_FEATURES = FEATURES_20[11:]
 
-# Features genuinely observed in BOTH CIC-IDS-2017 and UNSW-NB15
 FEATURES_7_COMMON = [
     "flow_duration", "flow_packet_count", "flow_bytes",
     "flow_syn_ratio", "flow_rst_ratio", "flow_size_mean", "flow_interval_mean",
 ]
 
-# Strict common-support features observed across ALL four corpora (CIC17, CIC18, UNSW, NF-ToN-IoT-v2)
 FEATURES_5_CORE = [
     "flow_duration", "flow_packet_count", "flow_bytes",
     "flow_size_mean", "flow_interval_mean",

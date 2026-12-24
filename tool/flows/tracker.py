@@ -13,7 +13,7 @@ class FlowSession:
     """
     Tracks state and aggregates rolling packet-level stats for a single network flow.
     """
-    flow_key: Tuple[str, str, int, int, int]  # Canonical: (IP_low, IP_high, port_low, port_high, proto)
+    flow_key: Tuple[str, str, int, int, int]
     src_ip: str
     dst_ip: str
     src_port: int
@@ -45,7 +45,6 @@ class FlowSession:
         self.packets.append(pkt)
         self.end_time = pkt.timestamp
         
-        # Check direction of connection flow
         is_forward = (pkt.src_ip == self.src_ip and pkt.src_port == self.src_port)
         
         if is_forward:
@@ -55,8 +54,7 @@ class FlowSession:
             self.backward_packets += 1
             self.backward_bytes += pkt.payload_len
             
-        # Parse TCP flags
-        if pkt.proto == 6:  # TCP
+        if pkt.proto == 6:
             flags = pkt.flags.upper()
             if "S" in flags:
                 self.syn_count += 1
@@ -89,7 +87,6 @@ class FlowTracker:
         self.active_sessions: Dict[Tuple[str, str, int, int, int], FlowSession] = {}
         self.lock = threading.Lock()
         
-        # Start background pruner thread
         self.running = True
         self.pruner_thread = threading.Thread(target=self._pruning_loop, daemon=True)
         self.pruner_thread.start()
@@ -112,7 +109,6 @@ class FlowTracker:
         
         with self.lock:
             if key not in self.active_sessions:
-                # Store the original packet's source and destination as the flow's primary direction
                 self.active_sessions[key] = FlowSession(
                     flow_key=key,
                     src_ip=pkt.src_ip,
@@ -139,14 +135,13 @@ class FlowTracker:
         """
         logger.info("Session pruner thread started.")
         while self.running:
-            time.sleep(5.0)  # Prune every 5 seconds
+            time.sleep(5.0)
             
             current_time = time.time()
             expired_keys = []
             
             with self.lock:
                 for key, session in self.active_sessions.items():
-                    # If flow has had no new packet for longer than the timeout threshold
                     if (current_time - session.end_time) > self.flow_timeout:
                         expired_keys.append(key)
                 

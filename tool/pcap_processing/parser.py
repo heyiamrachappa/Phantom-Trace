@@ -27,7 +27,7 @@ class PacketRecord:
         self.dst_ip = dst_ip
         self.src_port = src_port
         self.dst_port = dst_port
-        self.proto = proto  # 6 = TCP, 17 = UDP
+        self.proto = proto
         self.payload_len = payload_len
         self.flags = flags
 
@@ -57,12 +57,12 @@ class PCAPParser:
             dst_port = 0
             flags = ""
             
-            if proto == 6 and packet.haslayer(TCP):  # TCP
+            if proto == 6 and packet.haslayer(TCP):
                 tcp_layer = packet[TCP]
                 src_port = tcp_layer.sport
                 dst_port = tcp_layer.dport
                 flags = tcp_layer.sprintf("%TCP.flags%")
-            elif proto == 17 and packet.haslayer(UDP):  # UDP
+            elif proto == 17 and packet.haslayer(UDP):
                 udp_layer = packet[UDP]
                 src_port = udp_layer.sport
                 dst_port = udp_layer.dport

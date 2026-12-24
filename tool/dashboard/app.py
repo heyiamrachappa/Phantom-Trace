@@ -9,7 +9,6 @@ import streamlit as st
 import matplotlib.pyplot as plt
 from typing import Dict, List, Any, Optional, Tuple
 
-# Ensure project root is in PYTHONPATH
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from utils.helpers import load_config, get_project_root
@@ -19,7 +18,6 @@ from ml_engine.engine import MLInferenceEngine
 from threat_analysis.analyzer import ThreatAnalyzer, ForensicThreatReport
 from reporting.generator import ForensicReporter
 
-# Imports for live capture and real-time analysis
 import queue
 import threading
 from scapy.all import sniff, wrpcap, PcapReader
@@ -39,7 +37,6 @@ def run_simulation_thread(pcap_path, packet_queue, stop_event):
         last_pkt_time = None
         while not stop_event.is_set():
             with PcapReader(pcap_path) as reader:
-                # Setup a fresh wall clock baseline for this simulation pass
                 time_offset = time.time()
                 first_pkt_time = None
                 
@@ -52,7 +49,6 @@ def run_simulation_thread(pcap_path, packet_queue, stop_event):
                         if first_pkt_time is None:
                             first_pkt_time = parsed.timestamp
                             
-                        # Shift the epoch to current time to align with flow pruner and real-time HUD
                         relative_offset = parsed.timestamp - first_pkt_time
                         normalized_time = time_offset + relative_offset
                         
@@ -64,12 +60,10 @@ def run_simulation_thread(pcap_path, packet_queue, stop_event):
                         except queue.Full:
                             pass
                             
-                        # Replicate interval sleeps to emulate live flows
                         if last_pkt_time is not None:
                             delta = min(0.1, max(0.0, parsed.timestamp - last_pkt_time))
                             time.sleep(delta)
                         last_pkt_time = parsed.timestamp
-            # Loop the simulation PCAP so the live capture dashboard runs indefinitely
             time.sleep(0.5)
     except Exception:
         pass
@@ -82,7 +76,6 @@ def run_live_sniffer_thread(interface, packet_queue, stop_event, error_list):
     def packet_callback(pkt):
         parsed = PacketSniffer.parse_packet(pkt)
         if parsed:
-            # Force packet timestamp to match current real-time
             parsed.timestamp = time.time()
             pkt.time = parsed.timestamp
             try:
@@ -94,7 +87,7 @@ def run_live_sniffer_thread(interface, packet_queue, stop_event, error_list):
         "prn": packet_callback,
         "filter": "ip and (tcp or udp)",
         "store": 0,
-        "timeout": 1.0  # Periodic timeout to allow checking stop_event
+        "timeout": 1.0
     }
     if interface and interface != "any":
         sniff_args["iface"] = interface
@@ -122,7 +115,6 @@ def consumer_thread_loop(packet_queue, tracker, captured_packets_list, raw_packe
                 captured_packets_list.append(pkt)
                 raw_packets_list.append(raw_pkt)
                 
-                # Prevent memory exhaustion by clipping arrays to the last 5,000 packets
                 if len(captured_packets_list) > 5000:
                     captured_packets_list.pop(0)
                 if len(raw_packets_list) > 5000:
@@ -144,7 +136,6 @@ def detection_thread_loop(tracker, active_model, realtime_alerts, triggered_aler
     analyzer = RealtimeThreatAnalyzer(model_name=active_model)
     
     while not stop_event.is_set():
-        # Dynamic check interval totaling 5 seconds
         for _ in range(50):
             if stop_event.is_set():
                 break
@@ -155,18 +146,15 @@ def detection_thread_loop(tracker, active_model, realtime_alerts, triggered_aler
             if not active_sessions:
                 continue
                 
-            # Run same feature extraction preprocessing as offline
             df_features = extractor.extract_features(active_sessions)
             if df_features.empty:
                 continue
                 
-            # Perform ML classification and scoring
             reports = analyzer.analyze_flows(active_sessions, df_features)
             
             with state_lock:
                 for r in reports:
                     if r.ml_prediction == 1 or r.severity in ["CRITICAL", "HIGH", "MEDIUM", "LOW"]:
-                        # Prevent duplicate incident rendering within a rolling window
                         alert_key = (r.src_ip, r.dst_ip, r.scan_category)
                         
                         if alert_key not in triggered_alerts:
@@ -182,7 +170,6 @@ def detection_thread_loop(tracker, active_model, realtime_alerts, triggered_aler
         except Exception:
             pass
 
-# Setup page properties
 st.set_page_config(
     page_title="PhantomTrace // OFFLINE PCAP FORENSIC WORKSTATION",
     page_icon="🔬",
@@ -190,7 +177,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom High-End Modernistic Forensic CSS injection
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
@@ -551,7 +537,6 @@ class ForensicWorkstationApp:
         self.available_models = ["random_forest", "xgboost", "svm", "isolation_forest"]
         self.metrics_file = os.path.join(self.project_root, "results", "model_metrics.json")
         
-        # Threat intelligence engine setup
         abuse_k = st.session_state.get("abuseipdb_api_key")
         vt_k = st.session_state.get("virustotal_api_key")
         shodan_k = st.session_state.get("shodan_api_key")
@@ -590,24 +575,19 @@ class ForensicWorkstationApp:
         theta = np.linspace(0, 2*np.pi, 100)
         ax.fill_between(theta, 0, 95, color=(0.0, 0.949, 0.996, 0.025))
         
-        # Plot parsed threat reports as blips
         r_blips = []
         theta_blips = []
         color_blips = []
         
-        # Compile threat anomalies
         anomalies = [r for r in reports if r.severity in ["CRITICAL", "HIGH", "MEDIUM"]]
         import re
-        for i, a in enumerate(anomalies[:40]):  # Limit to 40 polar elements
-            # Extract numerical port safely
+        for i, a in enumerate(anomalies[:40]):
             port_match = re.search(r'\d+', str(a.dst_port))
             first_port = int(port_match.group()) if port_match else 0
             
-            # Logarithmic distribution for ports (0-65535) -> (15-90) radius
             port_scaled = (np.log10(first_port + 1) / 4.8) * 75.0 if first_port > 0 else 0.0
             r = min(90.0, 15.0 + port_scaled)
             
-            # Jitter angle based on time to prevent perfectly overlapping dots
             jitter = (hash(a.timestamp) % 20) - 10
             base_angle = hash(a.src_ip) % 360
             t = ((base_angle + jitter) % 360) * (np.pi / 180.0)
@@ -645,17 +625,14 @@ class ForensicWorkstationApp:
             df = pd.DataFrame([r.to_dict() for r in reports])
             df["time"] = pd.to_datetime(df["timestamp"])
             
-            # Group by exact time and compute max threat score
             trend_df = df.groupby("time")["threat_score"].max().reset_index()
             trend_df = trend_df.sort_values("time")
             
             ax.plot(trend_df["time"], trend_df["threat_score"], color='#8B5CF6', linewidth=2.5, label='Max Threat Score')
             ax.fill_between(trend_df["time"], 0, trend_df["threat_score"], color=(0.545, 0.361, 0.965, 0.12))
             
-            # Set Y-axis for accurate 0-100 severity scaling
             ax.set_ylim(0, 100)
             
-            # Add severity horizontal threshold lines
             ax.axhline(y=91, color='#EF4444', linestyle='--', alpha=0.3, linewidth=1)
             ax.axhline(y=71, color='#FF5E62', linestyle='--', alpha=0.3, linewidth=1)
             ax.axhline(y=51, color='#FBBF24', linestyle='--', alpha=0.3, linewidth=1)
@@ -704,7 +681,6 @@ class ForensicWorkstationApp:
             pkts = []
             base_time = time.time()
 
-            # Normal flows: 12 bidirectional TCP handshakes
             for i in range(12):
                 sport = 49100 + i
                 pkt_syn = IP(src="192.168.1.10", dst="8.8.8.8")/TCP(sport=sport, dport=80, flags="S")
@@ -717,7 +693,6 @@ class ForensicWorkstationApp:
                 pkt_ack.time = base_time + i * 0.15 + 0.04
                 pkts.append(pkt_ack)
 
-            # TCP SYN Scan attacker: 25 half-open probes
             for i in range(25):
                 target_port = 20 + i
                 pkt = IP(src="192.168.1.187", dst="192.168.1.5")/TCP(sport=38200 + i, dport=target_port, flags="S")
@@ -751,13 +726,11 @@ class ForensicWorkstationApp:
         Tracks active packets, draws metrics, computes timelines/radar sweeps,
         performs reputation lookup, and exports PCAP summaries.
         """
-        # Render any background thread capture errors
         if st.session_state.get("capture_errors"):
             st.error(f"⚠️ **SENSOR CAPTURE ERROR:** {st.session_state.capture_errors[-1]}")
             st.session_state.is_capturing = False
             st.session_state.stop_event.set()
             
-        # 1. CONTROL PANEL PANEL
         st.markdown("<div class='cyber-panel'><h4>LIVE DECK SENSORS CONTROL PANEL</h4>", unsafe_allow_html=True)
         col1, col2, col3, col4 = st.columns([2, 1, 1, 1])
         
@@ -798,9 +771,7 @@ class ForensicWorkstationApp:
             
         st.markdown("</div>", unsafe_allow_html=True)
 
-        # START CAPTURE HANDLER
         if start_btn:
-            # Recreate simulated scanner PCAP if missing
             if "SIMULATED" in selected_if:
                 pcap_sim_path = os.path.join(self.project_root, "pcaps", "synthetic_scan.pcap")
                 if not os.path.exists(pcap_sim_path):
@@ -820,7 +791,6 @@ class ForensicWorkstationApp:
             st.session_state.saved_pcap_name = None
             st.session_state.is_capturing = True
             
-            # 1. Start Consumer Thread
             c_thread = threading.Thread(
                 target=consumer_thread_loop,
                 args=(
@@ -835,7 +805,6 @@ class ForensicWorkstationApp:
             )
             c_thread.start()
             
-            # 2. Start ML Detection Thread
             d_thread = threading.Thread(
                 target=detection_thread_loop,
                 args=(
@@ -850,7 +819,6 @@ class ForensicWorkstationApp:
             )
             d_thread.start()
             
-            # 3. Start Sniffer/Simulation Thread
             if "SIMULATED" in selected_if:
                 pcap_sim_path = os.path.join(self.project_root, "pcaps", "synthetic_scan.pcap")
                 s_thread = threading.Thread(
@@ -868,13 +836,11 @@ class ForensicWorkstationApp:
             
             st.rerun()
 
-        # STOP CAPTURE HANDLER
         if stop_btn:
             st.session_state.stop_event.set()
             st.session_state.is_capturing = False
             st.session_state.capture_duration = time.time() - st.session_state.start_time
             
-            # Write standard PCAP file from raw packet dump
             with st.session_state.state_lock:
                 raw_dumps = list(st.session_state.raw_packets)
                 
@@ -890,7 +856,6 @@ class ForensicWorkstationApp:
                     st.error(f"Failed to compile PCAP file: {e}")
             st.rerun()
 
-        # 2. DYNAMIC TELEMETRY HUD BAR
         with st.session_state.state_lock:
             pkts_count = len(st.session_state.captured_packets)
             alerts_copy = list(st.session_state.realtime_alerts)
@@ -924,7 +889,6 @@ class ForensicWorkstationApp:
         </div>
         """, unsafe_allow_html=True)
 
-        # 3. SOC ANALYTICS PLOTS GRID
         st.markdown("<h3 style='font-family:\"Orbitron\"; letter-spacing:0.05em; color:#00F2FE;'>📊 LIVE INTRUSION SECURITY REPORT</h3>", unsafe_allow_html=True)
         col_plot1, col_plot2, col_plot3 = st.columns(3)
         
@@ -943,7 +907,6 @@ class ForensicWorkstationApp:
         with col_plot3:
             st.markdown("<div class='cyber-panel'><h4>ROLLING TRAFFIC DENSITY (PPS)</h4>", unsafe_allow_html=True)
             
-            # Calculate rolling Packets Per Second (PPS) for the last 30 seconds
             import collections
             now = time.time()
             time_bins = collections.defaultdict(int)
@@ -956,7 +919,6 @@ class ForensicWorkstationApp:
                     bin_sec = int(p.timestamp)
                     time_bins[bin_sec] += 1
             
-            # Ensure complete 30 second window without broken gaps
             now_sec = int(now)
             sec_keys = list(range(now_sec - 30, now_sec + 1))
             pps_vals = [time_bins.get(s, 0) for s in sec_keys]
@@ -985,7 +947,6 @@ class ForensicWorkstationApp:
             st.pyplot(fig_pps)
             st.markdown("</div>", unsafe_allow_html=True)
 
-        # 4. WIRESHARK-STYLE LIVE PACKET VIEWER
         st.markdown("<h3 style='font-family:\"Orbitron\"; letter-spacing:0.05em; color:#00F2FE;'>🔬 WIRESHARK LIVE PACKET CAPTURE VIEW</h3>", unsafe_allow_html=True)
         st.markdown("<div class='cyber-panel'>", unsafe_allow_html=True)
         
@@ -998,7 +959,6 @@ class ForensicWorkstationApp:
         with st.session_state.state_lock:
             snap_packets = list(st.session_state.captured_packets)
 
-        # Filter packets
         filtered_pkts = []
         search_q = search_query.strip().lower()
         for p in snap_packets:
@@ -1018,7 +978,6 @@ class ForensicWorkstationApp:
                     continue
             filtered_pkts.append(p)
 
-        # Display packet table (Newest first)
         table_rows = []
         display_limit = 100
         for idx, p in enumerate(reversed(filtered_pkts[-display_limit:])):
@@ -1050,7 +1009,6 @@ class ForensicWorkstationApp:
             st.info("Awaiting incoming packets from sensor bindings...")
         st.markdown("</div>", unsafe_allow_html=True)
 
-        # 5. LIVE INCIDENT ALERTS FEED & MITRE ATT&CK COUNTER
         st.markdown("<h3 style='font-family:\"Orbitron\"; letter-spacing:0.05em; color:#00F2FE;'>🚨 REAL-TIME AI INCIDENT FEED</h3>", unsafe_allow_html=True)
         feed_col1, feed_col2 = st.columns([2, 1])
         
@@ -1102,7 +1060,6 @@ class ForensicWorkstationApp:
 
         with feed_col2:
             st.markdown("<div class='cyber-panel'><h4>MITRE ATT&CK TACTICAL COVERAGE</h4>", unsafe_allow_html=True)
-            # Count tactical techniques observed
             mitre_counts = {}
             for a in alerts_copy:
                 for mapping in a.mitre_mappings:
@@ -1125,7 +1082,6 @@ class ForensicWorkstationApp:
                 st.info("No adversarial reconnaissance tactics mapped yet.")
             st.markdown("</div>", unsafe_allow_html=True)
 
-        # 6. FORENSIC DRAWER / HOST REPUTATION LOOKUP
         st.markdown("<h3 style='font-family:\"Orbitron\"; letter-spacing:0.05em; color:#00F2FE;'>🔬 DYNAMIC SOURCE IP FORENSIC INSPECTOR</h3>", unsafe_allow_html=True)
         st.markdown("<div class='cyber-panel'>", unsafe_allow_html=True)
         
@@ -1133,7 +1089,6 @@ class ForensicWorkstationApp:
         if suspicious_ips:
             sel_suspect = st.selectbox("Select anomalous IP from capture logs to inspect", suspicious_ips, index=0)
             if sel_suspect:
-                # Query Threat Intelligence Engine
                 with st.spinner("Aggregating threat intelligence feeds..."):
                     intel = self.intel_engine.lookup_ip(sel_suspect)
                     
@@ -1172,7 +1127,6 @@ class ForensicWorkstationApp:
             st.info("Awaiting alerts to select a suspicious host for dossier inspection.")
         st.markdown("</div>", unsafe_allow_html=True)
 
-        # 7. CAPTURE MANAGEMENT EXPORT DECK
         if not st.session_state.is_capturing and st.session_state.saved_pcap_path:
             st.markdown("<h3 style='font-family:\"Orbitron\"; letter-spacing:0.05em; color:#00F2FE;'>📥 SESSION EXPORT DECK</h3>", unsafe_allow_html=True)
             st.markdown("<div class='cyber-panel'>", unsafe_allow_html=True)
@@ -1180,7 +1134,6 @@ class ForensicWorkstationApp:
             
             ex_col1, ex_col2, ex_col3, ex_col4 = st.columns(4)
             
-            # Load PCAP bytes
             pcap_bytes = b""
             if os.path.exists(st.session_state.saved_pcap_path):
                 with open(st.session_state.saved_pcap_path, "rb") as f:
@@ -1195,7 +1148,6 @@ class ForensicWorkstationApp:
                     use_container_width=True
                 )
                 
-            # Build CSV features bytes
             csv_bytes = b""
             live_flows = st.session_state.tracker.get_active_sessions() if st.session_state.tracker else []
             if live_flows:
@@ -1214,7 +1166,6 @@ class ForensicWorkstationApp:
                     disabled=len(csv_bytes) == 0
                 )
                 
-            # Build JSON alerts bytes
             alert_dicts = [a.to_dict() for a in alerts_copy]
             json_bytes = json.dumps(alert_dicts, indent=2).encode('utf-8')
             
@@ -1228,7 +1179,6 @@ class ForensicWorkstationApp:
                     disabled=len(json_bytes) == 0
                 )
                 
-            # Build Markdown report bytes
             metadata_dict = {
                 "file_name": st.session_state.saved_pcap_name,
                 "file_size_mb": os.path.getsize(st.session_state.saved_pcap_path) / (1024 * 1024) if os.path.exists(st.session_state.saved_pcap_path) else 0.0,
@@ -1258,7 +1208,6 @@ class ForensicWorkstationApp:
                 )
             st.markdown("</div>", unsafe_allow_html=True)
 
-        # 8. AUTO-REFRESH RERUNNER
         if st.session_state.is_capturing:
             time.sleep(1.0)
             st.rerun()
@@ -1268,7 +1217,6 @@ class ForensicWorkstationApp:
         Unified Forensic Workstation orchestrator.
         Manages state initializations and branches routing to targeted deck pages.
         """
-        # Ensure thread-safe session states are active
         if "captured_packets" not in st.session_state:
             st.session_state.captured_packets = []
         if "raw_packets" not in st.session_state:
@@ -1302,7 +1250,6 @@ class ForensicWorkstationApp:
 
         navigation, active_model = self.draw_sidebar()
 
-        # ROUTER DISPATCHING
         if navigation == "Live SOC Console":
             st.markdown("""
             <div class="lab-header">
@@ -1320,7 +1267,6 @@ class ForensicWorkstationApp:
             </div>
             """, unsafe_allow_html=True)
 
-            # 1. PCAP Upload Center
             if navigation == "PCAP Upload Center":
                 st.markdown("<div class='cyber-panel'><h4>1. WIRESHARK PCAP FORENSIC LOAD PANEL</h4>", unsafe_allow_html=True)
                 st.markdown("<p style='color:#94A3B8;'>Drag and drop any standard packet capture file (.pcap or .pcapng) below to execute feature preprocessing, scale standardizations, and multi-model machine learning scans.</p>", unsafe_allow_html=True)
@@ -1340,7 +1286,6 @@ class ForensicWorkstationApp:
                 else:
                     st.info("Drag and load a network capture to launch forensic analytics.")
 
-            # Load and Cache PCAP analysis
             pcap_path = st.session_state.get("loaded_pcap_path")
             filename = st.session_state.get("loaded_filename", "No PCAP Loaded")
 
@@ -1349,7 +1294,6 @@ class ForensicWorkstationApp:
                 
             elif pcap_path and os.path.exists(pcap_path):
                 with st.spinner("Decoding packets and extracting connection sessions..."):
-                    # Static load & cached analysis
                     if "cached_reports" not in st.session_state or st.session_state.get("cached_pcap_path") != pcap_path or st.session_state.get("cached_model") != active_model:
                         try:
                             packets, metadata = PCAPParser.load_pcap(pcap_path)
@@ -1376,11 +1320,9 @@ class ForensicWorkstationApp:
                 anomalies = [r for r in reports if r.ml_prediction == 1 or r.severity in ["CRITICAL", "HIGH", "MEDIUM", "LOW"]]
                 anom_count = len(anomalies)
             
-                # Draw HUD HUD bar
                 self.draw_hud_bar(filename, metadata.get("total_packets", 0), anom_count, metadata.get("duration_seconds", 0.0))
             
                 if navigation == "Forensic Overview":
-                    # High-level statistics counts
                     c1, c2, c3, c4 = st.columns(4)
                     with c1:
                         st.markdown(f"""
@@ -1418,12 +1360,10 @@ class ForensicWorkstationApp:
                     
                     st.markdown("<div class='tech-line'></div>", unsafe_allow_html=True)
                 
-                    # Visual charts
                     st.markdown("<div class='cyber-panel'>", unsafe_allow_html=True)
                     st.pyplot(self.generate_anomaly_timeline_plot(reports, figsize=(12, 4)))
                     st.markdown("</div>", unsafe_allow_html=True)
                     
-                    # Threat Feed Details
                     st.markdown("<div class='tech-line'></div>", unsafe_allow_html=True)
                     mc1, mc2 = st.columns([3, 1])
                     with mc1:
@@ -1487,7 +1427,6 @@ class ForensicWorkstationApp:
                     st.markdown("<h3>Forensic MITRE ATT&CK Matrix Mapping</h3>", unsafe_allow_html=True)
                     st.markdown("<p style='color:#94A3B8; margin-bottom:20px;'>Reconstructed scan events mapped directly to standard enterprise MITRE ATT&CK tactics.</p>", unsafe_allow_html=True)
                 
-                    # Dynamic compilation of MITRE counts
                     mitre_counts = {}
                     for a in anomalies:
                         for m in a.mitre_mappings:
@@ -1511,7 +1450,6 @@ class ForensicWorkstationApp:
                         st.info("No network reconnaissance sessions flagged to map to MITRE ATT&CK matrices.")
                     st.markdown("</div>", unsafe_allow_html=True)
                 
-                    # Interactive export panel
                     st.markdown("<div class='tech-line'></div>", unsafe_allow_html=True)
                     st.markdown("<h3>Forensic dossier summary center</h3>", unsafe_allow_html=True)
                 
@@ -1532,7 +1470,6 @@ class ForensicWorkstationApp:
                     with ec2:
                         st.markdown("<div class='cyber-panel'>", unsafe_allow_html=True)
                         st.markdown("📊 **FLOW FEATURES (CSV)**")
-                        # Build CSV payload
                         csv_rows = []
                         for r in reports:
                             row = r.to_dict()
@@ -1616,7 +1553,6 @@ class ForensicWorkstationApp:
                             timeline_records = []
                             last_timeline_save = 0.0
                             
-                            # Process chronologically
                             for pkt in sorted(packets, key=lambda p: p.timestamp):
                                 engine.update_profile(
                                     src_ip=pkt.src_ip,
@@ -1634,7 +1570,6 @@ class ForensicWorkstationApp:
                                         if ds > 0:
                                             timeline_records.append({"time": pkt.timestamp, "host": host_ip, "drift": ds})
                         
-                        # Get all profiles
                         all_profiles = engine.retrieve_all_profiles()
                         ranked_hosts = sorted(all_profiles.values(), key=lambda p: p.get("drift_score", 0.0), reverse=True)
                         
@@ -1675,7 +1610,6 @@ class ForensicWorkstationApp:
                             ax.set_ylabel("Drift Score (0-100)", color="#94A3B8")
                             ax.set_xlabel("Seconds from Start", color="#94A3B8")
                             
-                            # Limit to top 5 hosts
                             top_hosts_list = [p["src_ip"] for p in ranked_hosts[:5]]
                             for col in tl_pivot.columns:
                                 if col in top_hosts_list:
@@ -1700,7 +1634,6 @@ class ForensicWorkstationApp:
                                     c3.metric("Pkt Rate (pkts/sec)", f"{w5m.get('packet_count', 0)/300.0:.2f}", f"Baseline: {base.get('packet_rate', 0.0):.2f}", delta_color="inverse")
                                     c4.metric("Mean Session Duration", f"{w5m.get('mean_session_duration', 0.0):.2f}s", f"Baseline: {base.get('session_duration', 0.0):.2f}s", delta_color="inverse")
                                     
-                                    # Interactive Timeline Charts
                                     snapshots = host_data.get("snapshots", [])
                                     if snapshots:
                                         st.markdown("<h5 style='margin-top: 20px;'>Host Behavioral Timeline</h5>", unsafe_allow_html=True)
@@ -1764,7 +1697,6 @@ class ForensicWorkstationApp:
                         st.session_state["virustotal_api_key"] = v_key
                         st.session_state["shodan_api_key"] = s_key
                         
-                        # Re-instantiate the threat intel engine dynamically
                         self.intel_engine = ThreatIntelEngine(abuseipdb_key=a_key, virustotal_key=v_key, shodan_key=s_key)
                         st.success("Cyber Threat Intelligence API Credentials updated and securely bound successfully!")
                     st.markdown("</div>", unsafe_allow_html=True)

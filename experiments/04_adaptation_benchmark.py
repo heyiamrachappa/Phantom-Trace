@@ -43,7 +43,6 @@ ADAPT_COHORTS = [
 ]
 ADAPT_METHODS = ["none", "standard", "robust", "quantile", "coral", "dann", "sinkhorn_ot"]
 ADAPT_MODELS = ["random_forest", "xgboost", "lightgbm", "catboost", "svm", "mlp"]
-# Representative seeds for heavy OT/DANN grid across 7 cohorts x 7 adaptors while keeping statistical variance
 ADAPT_SEEDS = [42, 7, 13, 99, 2024]
 
 
@@ -105,7 +104,6 @@ def main() -> None:
                     mets = compute_classification_metrics(y_t_eval, yp_eval, ypr_eval, raw_score=raw_eval)
                     per_seed.append(mets)
 
-                    # Test strictly inductive post-CORAL score quantile calibration fitted ONLY on target_adapt probs!
                     if method == "coral":
                         q_val_cut = float(np.mean(ypr_val >= 0.5))
                         if 0.0 < q_val_cut < 1.0:
@@ -120,7 +118,6 @@ def main() -> None:
                         post_q_seed, ["f1", "mcc", "ba", "fpr", "alerts_per_10k", "ece", "brier"]
                     )
 
-        # PSRI-Gated v2 (3-way Deploy / CORAL+Q / Abstain) vs Scalar MMD-Gated baseline!
         cohort_adapt["methods"]["psri_gated"] = {}
         cohort_adapt["methods"]["mmd_gated"] = {}
         for mname in ADAPT_MODELS:
@@ -169,7 +166,6 @@ def main() -> None:
                 chosen_stats["selected_method"] = "none"
             cohort_adapt["methods"]["psri_gated"][mname] = chosen_stats
 
-            # Scalar MMD baseline: lacks schema/support truncation gate -> adapt if MMD >= 0.35 else none
             mmd_adapt = psri_data["baseline_mmd"] >= 0.35
             if mmd_adapt:
                 c_raw = cohort_adapt["methods"]["coral"][mname]
@@ -190,7 +186,6 @@ def main() -> None:
         out["inductive_adaptation"][cohort] = cohort_adapt
         print(f"  Completed adaptors for {cohort} (PSRI={psri_data['r_data_nor']:.3f}, MMD={psri_data['baseline_mmd']:.3f})")
 
-        # Source calibration & oracle upper bounds cleanly separated for core transfers + HIKARI
         if cohort in ("cic_to_unsw", "unsw_to_cic", "cic17_to_cic18", "hikari_21_to_22_longitudinal", "cic17_to_hikari21"):
             cal_c = {}
             pi_s = float(np.mean(y_tr))
@@ -227,7 +222,6 @@ def main() -> None:
                 }
             out["calibration_bounds"][cohort] = cal_c
 
-    # Portfolio Policy Summary across ALL 10 cohorts (comparing Always-None, Always-CORAL+Q, MMD-Gated, PSRI-Gated v2)
     policy_summary = {}
     for pol in ["none", "coral", "coral+Q", "sinkhorn_ot", "mmd_gated", "psri_gated"]:
         all_mccs, acc_mccs, acc_fprs, acc_a10k, cat_fails = [], [], [], [], 0

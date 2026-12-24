@@ -26,11 +26,9 @@ def compute_mmd_rbf(Xs: np.ndarray, Xt: np.ndarray, max_n: int = 1500, seed: int
     idx_t = rng.choice(len(Xt), size=min(len(Xt), max_n), replace=False)
     A = Xs[idx_s]
     B = Xt[idx_t]
-    # Rank-normalize per column on A for bounded scale invariance
     Ar = np.column_stack([_rank_ecdf_transform(Xs[:, j], A[:, j]) for j in range(Xs.shape[1])])
     Br = np.column_stack([_rank_ecdf_transform(Xs[:, j], B[:, j]) for j in range(Xs.shape[1])])
     Z = np.vstack([Ar, Br])
-    # Median heuristic bandwidth
     pair = np.sum((Z[:300, None, :] - Z[None, :300, :]) ** 2, axis=2)
     med = float(np.median(pair))
     gamma = 1.0 / max(med, 1e-4)
@@ -64,11 +62,9 @@ def compute_psri_data_profile(
         w = np.maximum(w, 0.0)
         w = (w / w.sum()) if w.sum() > 0 else np.full(d, 1.0 / d)
 
-    # Subsample deterministically for fast O(N log N) empirical shift estimates
     Xs = X_s_full[rng.choice(len(X_s_full), size=min(len(X_s_full), 15000), replace=False)]
     Xt = X_t_full[rng.choice(len(X_t_full), size=min(len(X_t_full), 25000), replace=False)]
 
-    # Axis A: Schema & Zero-Inflation Support Mismatch
     sd_s = np.std(X_s_full, axis=0)
     sd_t = np.std(X_t_full, axis=0)
     const_mask = ((sd_s < 1e-9) & (sd_t >= 1e-9)) | ((sd_s >= 1e-9) & (sd_t < 1e-9))
@@ -78,7 +74,6 @@ def compute_psri_data_profile(
     r_supp = float(np.sum(w * np.abs(nz_s - nz_t)))
     r_axis_a = max(r_schema, r_supp)
 
-    # Axis B: Scale-Free Bounded ECDF-Wasserstein, OOD Tail Excursion, Rank-Covariance, KS, C2ST, MMD
     ks_vals, w1_vals, ood_vals = [], [], []
     Rs = np.zeros_like(Xs)
     Rt = np.zeros_like(Xt)
@@ -98,7 +93,6 @@ def compute_psri_data_profile(
     r_ood = float(np.sum(w * np.array(ood_vals)))
     r_cov = float(min(1.0, np.linalg.norm(np.cov(Rs, rowvar=False) - np.cov(Rt, rowvar=False), ord="fro") / (d + 1e-12)))
 
-    # C2ST domain discriminator AUC in rank-ECDF space (bounded 2*(AUC-0.5) in [0,1])
     Z_d = np.vstack([Rs[:5000], Rt[:5000]])
     y_d = np.concatenate([np.zeros(min(5000, len(Rs))), np.ones(min(5000, len(Rt)))])
     perm = rng.permutation(len(y_d))
@@ -109,14 +103,10 @@ def compute_psri_data_profile(
 
     mmd_rbf = compute_mmd_rbf(Xs, Xt, max_n=1200, seed=seed)
 
-    # Composite Weight-Free Shift Indices via Noisy-OR (Probabilistic Union):
-    #   Eq. (1a) PSRI_Orig: includes support-gap r_supp inside r_axis_a = max(r_schema, r_supp)
-    #   Eq. (1b) PSRI_PF  : Prior-Free variant replacing r_axis_a with variance-collapse r_schema
     r_data_nor = float(1.0 - (1.0 - r_axis_a) * (1.0 - r_w1) * (1.0 - r_ood))
     r_data_nor_pf = float(1.0 - (1.0 - r_schema) * (1.0 - r_w1) * (1.0 - r_ood))
     r_data_max = float(max(r_axis_a, r_w1, r_ood))
 
-    # Axis C: Evaluation Fragility / Dependency Risk (strictly separated from shift!)
     uniq_t = len(df_target_unlabeled[feature_cols].drop_duplicates())
     r_dup = float(1.0 - (uniq_t / max(1, len(df_target_unlabeled))))
     if cluster_ids_target is not None:

@@ -19,7 +19,6 @@ class ForensicReporter:
         rows = []
         for r in reports:
             data = r.to_dict()
-            # Flatten lists to comma-separated strings for CSV compatibility
             data["mitre_mappings"] = ", ".join(data["mitre_mappings"])
             data["evidence"] = "; ".join(data["evidence"])
             rows.append(data)
@@ -49,20 +48,17 @@ class ForensicReporter:
         anomalies = [r for r in reports if r.ml_prediction == 1 or r.severity in ["CRITICAL", "HIGH", "MEDIUM"]]
         anom_count = len(anomalies)
         
-        # Calculate severity counts
         sev_counts = {"CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0}
         for a in anomalies:
             sev_counts[a.severity] += 1
             
         unique_scanners = set(a.src_ip for a in anomalies)
         
-        # MITRE Mapping aggregates
         mitre_counts = {}
         for a in anomalies:
             for m in a.mitre_mappings:
                 mitre_counts[m] = mitre_counts.get(m, 0) + 1
                 
-        # Top scanner IP breakdown
         scanner_summary = {}
         for a in anomalies:
             if a.src_ip not in scanner_summary:

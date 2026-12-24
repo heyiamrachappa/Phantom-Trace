@@ -55,7 +55,6 @@ def main() -> None:
     t0 = time.time()
     out: dict = {"seeds": SEEDS, "n_counterfactual_draws": N_CF_DRAWS}
 
-    # 1. Raw vs Cleaned CIC (UNSW -> Raw vs Cleaned CIC on 5_core) & Deduplication Schema Audit (5_core vs 11_si)
     unsw_tr = load_split("unsw_to_cic", "train")
     unsw_va = load_split("unsw_to_cic", "val")
     clean_cic = load_mapped("cic_improved_friday_portscan_si")
@@ -87,7 +86,6 @@ def main() -> None:
     }
     print("Completed 1/4: Raw vs Cleaned CIC audit.")
 
-    # 2. SI vs Uncorrected Units Ablation (11 features across UNSW<->CIC)
     unsw_raw_df = load_unsw_full()
     unsw_rec_raw = map_unsw_df(unsw_raw_df, attack_cat_target="Reconnaissance", benign_ratio=2, random_state=42, unit_mode="raw_exported")
     fri_raw_df = load_cic_improved_day("friday", usecols=[
@@ -97,7 +95,6 @@ def main() -> None:
         "SYN Flag Count", "ACK Flag Count", "RST Flag Count", "FIN Flag Count", "Label",
     ])
     cic_rec_raw_units = map_cic_df(fri_raw_df, ["Portscan"], "cic2017_uncorrected", unit_mode="raw_exported")
-    # Build identical index splits in uncorrected units
     from sklearn.model_selection import train_test_split
     u_tv, _ = train_test_split(unsw_rec_raw, train_size=12000, stratify=unsw_rec_raw["label"], random_state=42)
     u_tr_raw, u_va_raw = train_test_split(u_tv, test_size=2000, stratify=u_tv["label"], random_state=42)
@@ -136,8 +133,6 @@ def main() -> None:
     }
     print("Completed 2/4: Unit ablation.")
 
-    # 3. Duplicate Capping Sensitivity (k=1,2,5,10,uncapped) using saved 5_core predictions on unsw_to_cic
-    # Fast exact mask slicing on pre-saved prediction Parquets!
     te_u2c = load_split("unsw_to_cic", "test").reset_index(drop=True)
     pdir = PRED_DIR / "unsw_to_cic" / "5_core"
     cap_out = {}
@@ -170,7 +165,6 @@ def main() -> None:
     out["duplicate_caps"] = cap_out
     print("Completed 3/4: Duplicate caps.")
 
-    # 4. 20-Draw Controlled 2x2 Prevalence-Duplicate Factorization (fixes single-draw artifact & arithmetic!)
     uniq_idx = te_u2c.groupby(FEATURES_5_CORE, sort=False).head(1).index.to_numpy()
     uniq_df = te_u2c.iloc[uniq_idx]
     pi_full = float(te_u2c["label"].mean())
@@ -184,7 +178,6 @@ def main() -> None:
     cf_models = ["random_forest", "xgboost", "svm", "mlp"]
     cf_cells = {"full_nat": [], "unique_nat": [], "unique_at_full_prev": [], "full_at_unique_prev": []}
 
-    # Exact fixed cells (no subsampling randomness) + 20 MC draws for subsampled cells
     n_neg_at_fullp = int(round(len(pos_u) * (1.0 - pi_full) / pi_full))
     n_pos_at_uniqp = int(round(len(neg_f) * pi_uniq / (1.0 - pi_uniq)))
 
@@ -228,7 +221,6 @@ def main() -> None:
             }
         cf_summary["cells"][cell] = cell_res
 
-    # Precompute exact matched-prevalence SVM ROC inflation deltas cleanly!
     sc = cf_summary["cells"]
     svm_roc_full = sc["full_nat"]["models"]["svm"]["roc_auc"]["mean"]
     svm_roc_uniq_fullp = sc["unique_at_full_prev"]["models"]["svm"]["roc_auc"]["mean"]

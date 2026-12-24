@@ -14,7 +14,7 @@ class FlowSession:
     """
     Tracks state and aggregates rolling packet-level stats for a single network flow.
     """
-    flow_key: Tuple[str, str, int, int, int]  # (IP_low, IP_high, port_low, port_high, proto)
+    flow_key: Tuple[str, str, int, int, int]
     src_ip: str
     dst_ip: str
     src_port: int
@@ -52,7 +52,7 @@ class FlowSession:
             self.backward_packets += 1
             self.backward_bytes += pkt.payload_len
             
-        if pkt.proto == 6:  # TCP
+        if pkt.proto == 6:
             flags = pkt.flags.upper()
             if "S" in flags:
                 self.syn_count += 1

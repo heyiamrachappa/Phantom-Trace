@@ -7,7 +7,6 @@ import argparse
 import threading
 from typing import Optional
 
-# Ensure project root is in python path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from utils.helpers import setup_logger, load_config
@@ -36,10 +35,8 @@ class RealTimeDetectorSystem:
         self.pcap_simulation = pcap_simulation
         self.running = False
         
-        # Core data structures
         self.packet_queue = queue.Queue(maxsize=10000)
         
-        # Modular engine instances
         self.sniffer: Optional[PacketSniffer] = None
         self.tracker = FlowTracker(flow_timeout_seconds=self.config.get("features", {}).get("flow_timeout_seconds", 60))
         self.extractor = FeatureExtractor()
@@ -47,9 +44,8 @@ class RealTimeDetectorSystem:
         self.alert_engine = AlertEngine()
         self.behavioral_engine = BehavioralProfileEngine()
         
-        # Configuration limits
         self.min_packets = self.config.get("features", {}).get("min_packets_per_flow", 3)
-        self.eval_interval = 3.0  # Periodic evaluation interval in seconds
+        self.eval_interval = 3.0
 
     def run_simulation(self) -> None:
         """
@@ -59,7 +55,6 @@ class RealTimeDetectorSystem:
         logger.info(f"PCAP Simulation Mode active: Streaming from {self.pcap_simulation}...")
         from capture.sniffer import PacketSniffer
         
-        # We temporarily load PCAP using Scapy reader to stream packets
         try:
             from scapy.all import PcapReader
             if not os.path.exists(self.pcap_simulation):
@@ -80,7 +75,6 @@ class RealTimeDetectorSystem:
                         except queue.Full:
                             pass
                             
-                        # Replicate interval sleeps to emulate live flows
                         if last_pkt_time is not None:
                             delta = min(0.2, max(0.0, parsed.timestamp - last_pkt_time))
                             time.sleep(delta)
@@ -101,7 +95,6 @@ class RealTimeDetectorSystem:
         
         while self.running or not self.packet_queue.empty():
             try:
-                # Retrieve parsed packet from queue
                 pkt = self.packet_queue.get(timeout=1.0)
                 session = self.tracker.handle_packet(pkt)
                 self.behavioral_engine.update_profile(
@@ -115,13 +108,11 @@ class RealTimeDetectorSystem:
                     session_duration=session.duration
                 )
             except queue.Empty:
-                # Perform periodic evaluations when no packets arrive
                 if (time.time() - last_eval_time) > self.eval_interval:
                     self.evaluate_active_flows()
                     last_eval_time = time.time()
                 continue
                 
-            # Perform periodic evaluation every 3 seconds
             if (time.time() - last_eval_time) > self.eval_interval:
                 self.evaluate_active_flows()
                 last_eval_time = time.time()
@@ -141,22 +132,17 @@ class RealTimeDetectorSystem:
         cpu_usage = psutil.cpu_percent()
         mem_usage = psutil.Process(os.getpid()).memory_info().rss / 1024 / 1024
         
-        # Compute sliding temporal behavioral profiles for initiating hosts
         host_profiles = self.extractor.compute_host_features(active_sessions)
         
-        # Check active flows exceeding min packet limits
         for flow in active_sessions:
             if len(flow.packets) < self.min_packets:
                 continue
                 
-            # Compute real-time rolling feature vector
             raw_features = self.extractor.extract_single_flow_vector(flow, host_profiles)
             
-            # Fetch drift score and behavioral explanations
             profile = self.behavioral_engine.retrieve_profile(flow.src_ip)
             drift_score = profile.get("drift_score", 0.0) if profile else 0.0
             
-            # Augment raw_features with behavioral stats for the AI pipeline
             if profile:
                 baselines = profile.get("baselines", {})
                 raw_features["behavioral_drift_score"] = drift_score
@@ -173,19 +159,16 @@ class RealTimeDetectorSystem:
                 raw_features["historical_session_count"] = 0.0
                 raw_features["historical_threat_score"] = 0.0
             
-            # Predict scanning behavior using machine learning / fallback heuristics
             prediction, confidence = self.inference_engine.predict(raw_features)
             
-            # Adjust confidence based on behavioral profile
             if prediction == 1:
-                if drift_score < 30.0:  # ML predicts attack but behavioral profile is normal
+                if drift_score < 30.0:
                     confidence = max(0.0, confidence - 0.15)
-                elif drift_score > 60.0:  # Both ML and behavioral profile indicate suspicious activity
+                elif drift_score > 60.0:
                     confidence = min(1.0, confidence + 0.15)
                     
             drift_explanations = self.behavioral_engine.retrieve_drift_explanation(flow.src_ip, raw_features=raw_features)
             
-            # Formulate structured threat incident alerts
             alert_record = self.alert_engine.generate_alert(
                 flow=flow,
                 raw_features=raw_features,
@@ -215,7 +198,6 @@ class RealTimeDetectorSystem:
         
         self.running = True
         
-        # Start capture sniffer (Producer)
         if self.pcap_simulation:
             sniffer_thread = threading.Thread(target=self.run_simulation, daemon=True)
         else:
@@ -226,7 +208,6 @@ class RealTimeDetectorSystem:
                 daemon=True
             )
             
-        # Start model inference engine (Consumer)
         analyzer_thread = threading.Thread(target=self.run_analyzer_thread, daemon=True)
         
         sniffer_thread.start()
@@ -236,7 +217,6 @@ class RealTimeDetectorSystem:
         try:
             while self.running:
                 time.sleep(1.0)
-                # Check run-duration limits
                 if duration > 0 and (time.time() - start_time) >= duration:
                     logger.info(f"Execution duration limit ({duration}s) reached.")
                     break
@@ -248,7 +228,6 @@ class RealTimeDetectorSystem:
                 self.sniffer.stop()
             self.tracker.stop()
             
-            # Wait for consumer thread to flush pending packet queue elements
             analyzer_thread.join(timeout=2.0)
             logger.info("PhantomTrace System closed.")
 
@@ -262,7 +241,6 @@ if __name__ == "__main__":
     
     args = parser.parse_args()
     
-    # Argparse attribute parsing for hyphenated arguments
     pcap_sim = getattr(args, 'sim_pcap', None)
     
     detector = RealTimeDetectorSystem(

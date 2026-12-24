@@ -185,7 +185,6 @@ def part_a1_adaptation_decomposition() -> dict:
             acts_pf_gated, acts_pf_coral, acts_pf_abs = [], [], []
 
             for seed in ADAPT_SEEDS:
-                # None & None+Q
                 yt_p_n, yt_pr_n, _, yv_pr_n, yv_p_n, ya_pr_n = run_inductive_adaptor(
                     "none", mdl, X_tr, y_tr, X_va, y_va, X_ta, X_tev, seed=seed
                 )
@@ -195,7 +194,6 @@ def part_a1_adaptation_decomposition() -> dict:
                 pred_nq = (yt_pr_n >= tau_n).astype(int)
                 m_none_q = compute_classification_metrics(y_tev, pred_nq, yt_pr_n)
 
-                # CORAL & CORAL+Q
                 yt_p_c, yt_pr_c, _, yv_pr_c, yv_p_c, ya_pr_c = run_inductive_adaptor(
                     "coral", mdl, X_tr, y_tr, X_va, y_va, X_ta, X_tev, seed=seed
                 )
@@ -228,7 +226,6 @@ def part_a1_adaptation_decomposition() -> dict:
                     rows_pf_coral.append({"abstained": False, **m_coral})
                     acts_pf_coral.append("adapt_coral_only")
 
-                # Conservative 2-action deploy-or-abstain rule
                 if r_pf >= 0.85 or r_ood >= 0.35:
                     acts_pf_abs.append("abstain")
                     rows_pf_abs.append({"abstained": True})
@@ -282,7 +279,6 @@ def part_a1_adaptation_decomposition() -> dict:
 
     portfolio_summary = {k: _portfolio_stats(v) for k, v in portfolio_cells.items()}
 
-    # Per-cohort 6-model averages for Table 9c decomposition
     cohort_avg_decomposition = {}
     for coh, cdata in cohort_results.items():
         cohort_avg_decomposition[coh] = {}
@@ -336,7 +332,6 @@ def part_a2_ton_uint32_unwrap() -> dict:
         df_va = load_split(coh, "val")
         df_te = load_split(coh, "test")
 
-        # Raw PSRI check
         p_raw = compute_psri_data_profile(df_tr, df_te, FEATURES_5_CORE)
         r_pf_raw = 1.0 - (1.0 - p_raw["r_schema"]) * (1.0 - p_raw["r_w1"]) * (1.0 - p_raw["r_ood"])
 
@@ -483,7 +478,6 @@ def part_a3_lotdo_and_psri_diagnostics() -> dict:
     df["psri_max_pf"] = np.maximum.reduce([df["r_schema"], df["r_w1"], df["r_ood"]])
     df["psri_ood_plus_w1"] = 1.0 - (1.0 - df["r_w1"]) * (1.0 - df["r_ood"])
 
-    # Out-of-fold LOTDO logistic predictions (data-only original vs data-only prior-free)
     for col_tag, feats in [
         ("lotdo_orig_data_prob", ["r_schema", "r_supp", "r_w1", "r_ood", "r_cov"]),
         ("lotdo_pf_data_prob", ["r_schema", "r_w1", "r_ood"]),
@@ -497,7 +491,6 @@ def part_a3_lotdo_and_psri_diagnostics() -> dict:
             oof[te_mask] = clf.predict_proba(df.loc[te_mask, feats].to_numpy())[:, 1]
         df[col_tag] = oof
 
-    # Deduplicated 5_core cohort averages (N=28)
     df_ded = df[df["schema"] == "5_core"].groupby("cohort", as_index=False).mean(numeric_only=True)
     df_ded["failed_mcc_lt_02"] = (df_ded["target_mcc"] < 0.20).astype(int)
 
@@ -532,7 +525,6 @@ def part_a3_lotdo_and_psri_diagnostics() -> dict:
     for sname, sdf in subsets.items():
         lotdo_summary[sname] = {col: _eval_score_metrics(sdf, col) for col in score_cols}
 
-    # Component Spearman correlation matrix on pooled (N=351) and dedup (N=28)
     corr_cols = [
         "r_schema",
         "r_supp",
@@ -549,7 +541,6 @@ def part_a3_lotdo_and_psri_diagnostics() -> dict:
     corr_pooled = df[corr_cols].corr(method="spearman").round(4).to_dict()
     corr_dedup = df_ded[corr_cols].corr(method="spearman").round(4).to_dict()
 
-    # Exact duplicate & train-test overlap audit across all 28 cohorts
     overlap_audit = {}
     splits_dir = ROOT / "splits"
     for coh_dir in sorted(p for p in splits_dir.iterdir() if p.is_dir()):

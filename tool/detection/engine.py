@@ -62,23 +62,18 @@ class MLInferenceEngine:
         :param raw_features: Dictionary of calculated connection metrics.
         :return: Tuple of (prediction [0/1], confidence_score [0.0 - 1.0])
         """
-        # Fallback to heuristics if no ML models are loaded
         if self.model is None or self.scaler is None or not self.feature_names:
             return self._heuristic_fallback(raw_features)
 
         try:
-            # Structurize features to match the exact schema columns
             df_inf = pd.DataFrame([raw_features])[self.feature_names]
             
-            # Standardize feature matrix
             df_scaled = pd.DataFrame(self.scaler.transform(df_inf), columns=self.feature_names)
             
             if self.model_name == "isolation_forest":
                 raw_pred = self.model.predict(df_scaled)[0]
-                # Isolation Forest outputs -1 for anomalies, 1 for normal
                 prediction = 1 if raw_pred == -1 else 0
                 confidence = -self.model.decision_function(df_scaled)[0]
-                # Scale Isolation Forest decision function between 0 and 1
                 confidence = float(min(1.0, max(0.0, (confidence + 0.5) / 1.0)))
             else:
                 prediction = int(self.model.predict(df_scaled)[0])
@@ -99,11 +94,9 @@ class MLInferenceEngine:
         dst_diversity = raw_features.get("host_dst_diversity", 1.0)
         syn_ratio= raw_features.get("host_syn_ratio", 0.0)
         
-        # Rule 1: High port entropy + failed flows (Horizontal/Vertical Port Scan)
         if port_entropy > 2.2 and failed_flow_ratio > 0.8:
             return 1, 0.95
             
-        # Rule 2: High IP destination diversity + SYN flag dominance (Subnet Enumeration)
         if dst_diversity > 4 and syn_ratio > 0.8:
             return 1, 0.90
             

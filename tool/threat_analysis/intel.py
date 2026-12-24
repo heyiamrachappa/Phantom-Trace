@@ -17,12 +17,10 @@ class ThreatIntelEngine:
                  shodan_key: Optional[str] = None):
         self.config = load_config()
         
-        # Load API keys prioritising constructor arguments then falling back to configs
         self.abuseipdb_key = abuseipdb_key or self.config.get("intel", {}).get("abuseipdb_api_key")
         self.virustotal_key = virustotal_key or self.config.get("intel", {}).get("virustotal_api_key")
         self.shodan_key = shodan_key or self.config.get("intel", {}).get("shodan_api_key")
         
-        # In-memory lookup cache to prevent excessive API requests
         self._cache: Dict[str, Dict[str, Any]] = {}
 
     def is_private_ip(self, ip: str) -> bool:
@@ -35,16 +33,12 @@ class ThreatIntelEngine:
         if len(parts) != 4:
             return False
         
-        # 10.0.0.0/8
         if parts[0] == 10:
             return True
-        # 172.16.0.0/12
         if parts[0] == 172 and (16 <= parts[1] <= 31):
             return True
-        # 192.168.0.0/16
         if parts[0] == 192 and parts[1] == 168:
             return True
-        # 169.254.0.0/16 (Link-Local)
         if parts[0] == 169 and parts[1] == 254:
             return True
         return False
@@ -75,7 +69,6 @@ class ThreatIntelEngine:
             self._cache[ip] = res
             return res
 
-        # Run lookups using real endpoints or detailed, informative simulation fallbacks
         result = self._fetch_reputation(ip)
         self._cache[ip] = result
         return result
@@ -97,7 +90,6 @@ class ThreatIntelEngine:
             "details": "No active API keys found. Displaying realistic simulated telemetry."
         }
 
-        # 1. AbuseIPDB Lookup
         if self.abuseipdb_key:
             try:
                 url = "https://api.abuseipdb.com/api/v2/check"
@@ -113,7 +105,6 @@ class ThreatIntelEngine:
             except Exception as e:
                 logger.error(f"AbuseIPDB Lookup error for {ip}: {e}")
 
-        # 2. VirusTotal Lookup
         if self.virustotal_key:
             try:
                 url = f"https://www.virustotal.com/api/v3/ip_addresses/{ip}"
@@ -127,7 +118,6 @@ class ThreatIntelEngine:
             except Exception as e:
                 logger.error(f"VirusTotal Lookup error for {ip}: {e}")
 
-        # 3. Shodan Lookup
         if self.shodan_key:
             try:
                 url = f"https://api.shodan.io/shodan/host/{ip}?key={self.shodan_key}"
@@ -139,16 +129,12 @@ class ThreatIntelEngine:
             except Exception as e:
                 logger.error(f"Shodan Lookup error for {ip}: {e}")
 
-        # Fallback simulated response generating high-fidelity mock data if no live API calls succeeded
         if reputation["enrichment_source"] == "Simulated Cyber-Intel Feeds":
-            # Generate realistic deterministic values based on IP hash to make simulation feel alive
             ip_hash = hash(ip)
             
-            # Map malicious indicators deterministically
             abuse_score = abs(ip_hash) % 100
             vt_positives = abs(ip_hash) % 8
             
-            # Simulated open ports
             ports_pool = [22, 80, 443, 8080, 3389, 21, 23]
             shodan_ports = [p for p in ports_pool if (ip_hash + p) % 3 == 0]
             
@@ -174,7 +160,6 @@ class ThreatIntelEngine:
             )
             
         else:
-            # Map status for real API results
             asc = reputation["abuse_score"]
             vtp = reputation["vt_positives"]
             if asc > 75 or vtp >= 4:

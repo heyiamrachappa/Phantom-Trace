@@ -60,7 +60,6 @@ def make_all_figures() -> list[str]:
     imp = _load("shap/v4_importance.json")
     forensic = _load("ablation/v5_forensic_ablations.json") if (RESULTS_DIR / "ablation/v5_forensic_ablations.json").exists() else {}
 
-    # 1. Architecture & PSRI Decision Workflow (with generous padding -> 0 clipping)
     fig, ax = plt.subplots(figsize=(11.0, 4.8), dpi=300)
     ax.set_xlim(0, 100)
     ax.set_ylim(-1, 48)
@@ -100,7 +99,6 @@ def make_all_figures() -> list[str]:
     fig.savefig(FIGS_DIR / "fig1_architecture.pdf", bbox_inches="tight", pad_inches=0.35)
     plt.close(fig)
 
-    # 2. Cross-Corpus, HIKARI & LODO Transfer Heatmap Matrix (Recon/Ext 5_core across 20 cohorts x 9 models)
     COHORT_LABELS = {
         "time_wise": "Time-Wise",
         "time_wise_ip_disjoint": "Time-Wise (0-IP)",
@@ -144,7 +142,6 @@ def make_all_figures() -> list[str]:
     fig.savefig(FIGS_DIR / "fig2_transfer_heatmap.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    # 3. Scale-Free Feature Shift & Probability Saturation Diagnostics
     fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.3), dpi=300)
     dirs = ["cic_to_unsw", "unsw_to_cic", "cic17_to_cic18", "unsw_to_ton", "cic17_to_hikari21", "hikari_21_to_22_longitudinal"]
     dlbls = ["CIC17→UNSW", "UNSW→CIC17", "CIC17→18", "UNSW→ToN", "CIC17→HK21", "HK21→22"]
@@ -179,7 +176,6 @@ def make_all_figures() -> list[str]:
     fig.savefig(FIGS_DIR / "fig3_shift_and_saturation.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    # 4. PSRI Empirical Predictive Power (Scatter vs MCC & Benchmark Bar Comparison)
     fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.2), dpi=300)
     colors_fam = {"random_forest": "#1D4ED8", "xgboost": "#1D4ED8", "lightgbm": "#1D4ED8", "catboost": "#1D4ED8",
                   "svm": "#DC2626", "mlp": "#059669", "ft_transformer": "#059669", "isolation_forest": "#7C3AED", "autoencoder": "#7C3AED"}
@@ -220,7 +216,6 @@ def make_all_figures() -> list[str]:
     fig.savefig(FIGS_DIR / "fig4_psri_validation.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    # 5. Host Skew ($N_eff$) & Cluster-Balanced CI Comparison
     fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.2), dpi=300)
     for cname, col, lbl in [("host_wise", "#DC2626", f"Natural host_wise (N_eff={splits['host_wise']['test']['cluster_stats']['kish_n_eff']})"),
                             ("host_wise_balanced", "#059669", f"Balanced host_wise (N_eff={splits['host_wise_balanced']['test']['cluster_stats']['kish_n_eff']})")]:
@@ -254,7 +249,6 @@ def make_all_figures() -> list[str]:
     fig.savefig(FIGS_DIR / "fig5_host_skew_and_cis.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    # 6. Inductive CORAL/+Q Decomposition & 60-Cell Policy Portfolio Trade-Off
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.4), dpi=300)
     if "a1_adaptation_decomposition" in forensic:
         cad = forensic["a1_adaptation_decomposition"]["cohort_avg_decomposition"]
@@ -312,7 +306,6 @@ def make_all_figures() -> list[str]:
     fig.savefig(FIGS_DIR / "fig6_adaptation_pareto.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    # 7. Operational Low-Prevalence Curves (20-Draw Alerts/10k & Fixed-FPR Recall across 0.1%-10%)
     fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.2), dpi=300)
     pkeys = ["prev_0.001", "prev_0.01", "prev_0.05", "prev_0.1"]
     plbls = ["0.1%", "1%", "5%", "10%"]
@@ -341,7 +334,6 @@ def make_all_figures() -> list[str]:
     fig.savefig(FIGS_DIR / "fig7_operational_prevalence_v4.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    # 8. DoS Parity + 20-Draw Cleaning/Dedup Ablation + Cross-Cohort Importance Rank Shift
     fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.2), dpi=300)
     dos_show = ["dos_time_wise", "dos_host_wise_balanced", "dos_unsw_to_cic", "dos_cic_to_unsw", "dos_unsw_to_ton", "dos_cic17_to_cic18"]
     dos_lbls = ["DoS Time-Wise", "DoS Host-Bal", "DoS UNSW→CIC", "DoS CIC→UNSW", "DoS UNSW→ToN", "DoS CIC17→18"]
@@ -357,7 +349,6 @@ def make_all_figures() -> list[str]:
     axes[0].legend(ncol=3, fontsize=7.0, loc="upper right", framealpha=0.94)
     axes[0].grid(axis="y", alpha=0.25)
 
-    # Panel B: Cross-cohort XGBoost vs MLP importance rank correlation relative to time_wise
     ic = ["host_wise_balanced", "unsw_to_cic", "cic_to_unsw", "cic17_to_cic18", "unsw_to_ton", "cic17_to_hikari21", "hikari_21_to_22_longitudinal"]
     ic_l = ["Host-Bal", "UNSW→CIC", "CIC→UNSW", "CIC17→18", "UNSW→ToN", "CIC17→HK21", "HK21→22"]
     xi = np.arange(len(ic))

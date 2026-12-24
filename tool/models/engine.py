@@ -63,14 +63,12 @@ class ModelEngine:
         logger.info("Initializing multi-classifier training suite...")
         models = {}
         
-        # 1. Random Forest Classifier
         rf_est = self.config.get("ml", {}).get("rf_n_estimators", 100)
         logger.info(f"Training Random Forest Classifier (estimators={rf_est})...")
         rf = RandomForestClassifier(n_estimators=rf_est, random_state=42, class_weight="balanced")
         rf.fit(X_train, y_train)
         models["random_forest"] = rf
         
-        # 2. XGBoost Classifier
         logger.info("Training XGBoost Classifier...")
         xgb = XGBClassifier(
             max_depth=self.config.get("ml", {}).get("xgboost_max_depth", 5),
@@ -80,19 +78,16 @@ class ModelEngine:
         xgb.fit(X_train, y_train)
         models["xgboost"] = xgb
         
-        # 3. Support Vector Machine (SVM)
         logger.info("Training Support Vector Machine (RBF Kernel)...")
         svm = SVC(kernel="rbf", probability=True, random_state=42)
         svm.fit(X_train, y_train)
         models["svm"] = svm
         
-        # 4. Unsupervised Anomaly Isolation Forest
         logger.info("Training Unsupervised Anomaly Isolation Forest...")
         iso = IsolationForest(contamination=0.1, random_state=42)
         iso.fit(X_train)
         models["isolation_forest"] = iso
         
-        # Serialize trained models
         for name, model in models.items():
             model_path = os.path.join(self.models_dir, f"{name}_model.joblib")
             joblib.dump(model, model_path)
@@ -115,7 +110,6 @@ class ModelEngine:
         for name, model in models.items():
             logger.info(f"Evaluating {name}...")
             
-            # Run predictions
             if name == "isolation_forest":
                 raw_preds = model.predict(X_test)
                 y_pred = np.where(raw_preds == -1, 1, 0)
@@ -124,7 +118,6 @@ class ModelEngine:
                 y_pred = model.predict(X_test)
                 y_prob = model.predict_proba(X_test)[:, 1]
                 
-            # Compile key metrics
             acc = accuracy_score(y_test, y_pred)
             prec = precision_score(y_test, y_pred, zero_division=0)
             rec = recall_score(y_test, y_pred, zero_division=0)
@@ -141,7 +134,6 @@ class ModelEngine:
             
             logger.info(f"\n[{name.upper()} RESULTS]\n" + classification_report(y_test, y_pred, zero_division=0))
             
-            # ROC curves plotting
             if y_test.nunique() > 1:
                 fpr, tpr, _ = roc_curve(y_test, y_prob)
                 roc_auc = auc(fpr, tpr)

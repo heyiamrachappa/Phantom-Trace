@@ -1,8 +1,4 @@
 #!/bin/bash
-# ==============================================================================
-# Environment Setup and Provisioning Script
-# AI-Assisted Detection of Stealth Network Reconnaissance
-# ==============================================================================
 
 set -e
 
@@ -13,7 +9,6 @@ echo "=========================================================="
 echo "Initializing AI-Assisted Stealth IDS Setup"
 echo "=========================================================="
 
-# 1. Create directory structure
 echo "Step 1: Creating project directory structure..."
 mkdir -p "$PROJECT_ROOT/pcaps"
 mkdir -p "$PROJECT_ROOT/dataset"
@@ -25,13 +20,11 @@ mkdir -p "$PROJECT_ROOT/configs"
 
 echo "Directory structure created successfully."
 
-# 2. Check for python3
 if ! command -v python3 &> /dev/null; then
     echo "Error: Python 3 is not installed on this system." >&2
     exit 1
 fi
 
-# 3. Initialize virtual environment
 echo "Step 2: Creating virtual environment in $VENV_DIR..."
 if ! python3 -m venv --system-site-packages "$VENV_DIR"; then
     rm -rf "$VENV_DIR"
@@ -45,7 +38,6 @@ if ! python3 -m venv --system-site-packages "$VENV_DIR"; then
     exit 1
 fi
 
-# 4. Activate venv and install requirements
 echo "Step 3: Activating virtual environment and installing dependencies..."
 source "$VENV_DIR/bin/activate"
 pip install --upgrade pip
@@ -53,12 +45,10 @@ pip install -r "$PROJECT_ROOT/requirements.txt"
 
 echo "Python packages installed successfully."
 
-# 5. Non-root packet capture capabilities configuration
 echo "Step 4: Setting up capabilities for non-root live packet capture..."
 PYTHON_BIN="$VENV_DIR/bin/python3"
 if [ -f "$PYTHON_BIN" ]; then
     echo "Applying setcap cap_net_raw,cap_net_admin+eip to $PYTHON_BIN..."
-    # Attempt to setcap; if sudo isn't available or fails, inform the user
     if sudo setcap cap_net_raw,cap_net_admin+eip "$PYTHON_BIN" 2>/dev/null; then
         echo "Capabilities set successfully! You can run sniffing scripts without sudo."
     else

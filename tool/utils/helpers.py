@@ -21,7 +21,6 @@ def load_config(config_name: str = "config.json") -> Dict[str, Any]:
         try:
             with open(config_path, "r") as f:
                 config = json.load(f)
-                # Overwrite standard keys dynamically to keep paths correct
                 config["project_root"] = root
                 if "directories" in config:
                     for key, val in config["directories"].items():
@@ -35,7 +34,6 @@ def load_config(config_name: str = "config.json") -> Dict[str, Any]:
         except Exception as e:
             print(f"[ERROR] Failed to load config from {config_path}: {e}")
     
-    # Fallback default configuration
     return {
         "project_root": root,
         "directories": {
@@ -87,12 +85,10 @@ def setup_logger(name: str, level: int = logging.INFO) -> logging.Logger:
     if not logger.handlers:
         formatter = logging.Formatter("%(asctime)s [%(levelname)s] (%(filename)s:%(lineno)d) - %(message)s")
         
-        # Console handler
         ch = logging.StreamHandler()
         ch.setFormatter(formatter)
         logger.addHandler(ch)
         
-        # File handler
         fh = logging.FileHandler(log_file, mode="a")
         fh.setFormatter(formatter)
         logger.addHandler(fh)

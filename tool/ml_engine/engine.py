@@ -66,7 +66,6 @@ class MLInferenceEngine:
             return self._heuristic_fallback(raw_features)
 
         try:
-            # Maintain compatibility by ensuring all expected features are present
             for fn in self.feature_names:
                 if fn not in raw_features:
                     raw_features[fn] = 0.0
@@ -85,7 +84,6 @@ class MLInferenceEngine:
                 ml_prediction = int(self.model.predict(df_scaled)[0])
                 ml_confidence = float(self.model.predict_proba(df_scaled)[0][1])
                 
-            # Threat Score Fusion (Fixed Weight: 70% ML, 30% Rules)
             rule_prediction, rule_confidence = self._heuristic_fallback(raw_features)
             
             fused_confidence = (0.7 * ml_confidence) + (0.3 * rule_confidence)

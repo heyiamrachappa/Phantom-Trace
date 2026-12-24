@@ -81,7 +81,6 @@ def _balanced_group_split_ton(
         .sort_values(ascending=False)
         .index.tolist()
     )
-    # Stratified interleaved assignment across attack IPs (rank 0,3,6... -> tr; 1,4,7... -> te; etc.)
     tr_att_ips, va_att_ips, te_att_ips = set(), set(), set()
     for rank, ip in enumerate(att_ips):
         mod = rank % 6
@@ -91,7 +90,6 @@ def _balanced_group_split_ton(
             va_att_ips.add(ip)
         else:
             te_att_ips.add(ip)
-    # Fallback safeguard if fewer than 6 attack IPs
     if len(va_att_ips) == 0 and len(tr_att_ips) >= 2:
         moved = next(iter(sorted(tr_att_ips)))
         tr_att_ips.remove(moved)
@@ -112,12 +110,10 @@ def _balanced_group_split_ton(
     df_va_raw = df_mapped[df_mapped[ip_col].isin(va_ips)]
     df_te_raw = df_mapped[df_mapped[ip_col].isin(te_ips)]
 
-    # Cap per IP/label to lift Kish N_eff out of single-host monopoly
     df_tr_c = _cap_per_ip_class(df_tr_raw, ip_col, train_cap, seed=seed)
     df_va_c = _cap_per_ip_class(df_va_raw, ip_col, train_cap // 2, seed=seed + 1)
     df_te_c = _cap_per_ip_class(df_te_raw, ip_col, test_cap, seed=seed + 2)
 
-    # Cap train benign/attack totals at <=12,000 & val <=3,000 while keeping capped IP representation balanced
     def _cap_total(df_c, max_per_cls):
         p1 = df_c[df_c["label"] == 1]
         p0 = df_c[df_c["label"] == 0]
@@ -165,7 +161,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
     SPLITS_DIR.mkdir(parents=True, exist_ok=True)
     report: dict = {}
 
-    # 1. UNSW-NB15
     unsw_raw = load_unsw_full()
     unsw_recon = map_unsw_df(unsw_raw, attack_cat_target="Reconnaissance", benign_ratio=2, random_state=RANDOM_STATE, unit_mode="si")
     unsw_recon["source_corpus"] = "unsw_nb15_recon"
@@ -177,7 +172,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
     unsw_dos["source_row_id"] = unsw_dos.index
     unsw_dos.to_parquet(MAPPED_DIR / "unsw_dos_si.parquet", index=False)
 
-    # 2. Cleaned CIC-IDS-2017 (Thursday Recon, Friday PortScan+DDoS, Wednesday DoS)
     cic_cols = [
         "Src IP", "Dst IP", "Timestamp", "Flow Duration",
         "Total Fwd Packet", "Total Bwd packets",
@@ -213,7 +207,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
     wed_dos["source_corpus"] = "cic2017_improved_wednesday"
     wed_dos["source_row_id"] = wed_dos.index
 
-    # Original Raw CIC-IDS-2017 Friday PortScan (for cleaning audit)
     raw_blob = subprocess.check_output(
         ["git", "show", f"{raw_commit}:dataset/public/cic-ids-2017/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet"]
     )
@@ -223,7 +216,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
     cic_orig_si["source_row_id"] = np.arange(len(cic_orig_si))
     cic_orig_si.to_parquet(MAPPED_DIR / "cic_raw_friday_portscan_si.parquet", index=False)
 
-    # 3. CSE-CIC-IDS2018 (Thursday Infilteration Recon, Friday DoS)
     c18_cols = [
         "Timestamp", "Flow Duration", "Tot Fwd Pkts", "Tot Bwd Pkts",
         "TotLen Fwd Pkts", "TotLen Bwd Pkts", "Pkt Len Mean", "Pkt Len Var",
@@ -245,7 +237,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
     c18_dos["source_row_id"] = np.arange(len(c18_dos))
     c18_dos.to_parquet(MAPPED_DIR / "cic2018_dos_si.parquet", index=False)
 
-    # 4. NF-ToN-IoT-v2 (both sample for standard/cross-corpus AND full scanning/dos IP pool for balanced host-wise!)
     ton_cols = ["IPV4_SRC_ADDR", "FLOW_DURATION_MILLISECONDS", "IN_PKTS", "OUT_PKTS", "IN_BYTES", "OUT_BYTES", "Attack"]
     ton_raw = load_ton_iot_raw(usecols=ton_cols)
 
@@ -267,7 +258,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
     ton_dos["source_row_id"] = ton_dos.index
     ton_dos.to_parquet(MAPPED_DIR / "ton_iot_dos_si.parquet", index=False)
 
-    # Full IP-diverse pool from NF-ToN-IoT-v2 (keeping all minor scanning/dos IPs!)
     ton_rec_pool = map_ton_iot_df(ton_raw[ton_raw["Attack"].isin(["scanning", "Benign"])], ["scanning"], keep_meta_cols=["IPV4_SRC_ADDR"])
     ton_rec_pool["source_corpus"] = "nf_ton_iot_v2"
     ton_rec_pool["source_row_id"] = ton_rec_pool.index
@@ -276,16 +266,11 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
     ton_dos_pool["source_corpus"] = "nf_ton_iot_v2"
     ton_dos_pool["source_row_id"] = ton_dos_pool.index
 
-    # =========================================================================
-    # Build 22 V4 Benchmark Splits
-    # =========================================================================
-    # Reusable balanced train/val pools for Recon
     u_rec_tr, u_rec_va = _strat_sample_tv(unsw_recon, 10000, 2000, RANDOM_STATE)
     c17_rec_tr, c17_rec_va = _bal_sample_tv(fri_recon, 5000, 5000, 1000, 1000, RANDOM_STATE)
     c18_rec_tr, c18_rec_va = _bal_sample_tv(c18_recon, 5000, 5000, 1000, 1000, RANDOM_STATE)
     ton_rec_tr, ton_rec_va = _bal_sample_tv(ton_recon, 5000, 5000, 1000, 1000, RANDOM_STATE)
 
-    # --- A. Temporal Cohorts (Natural + True IP-Disjoint Next-Day) ---
     thu_sorted = thu_recon.sort_values("Timestamp").reset_index(drop=True)
     thu_ts = pd.to_datetime(thu_sorted["Timestamp"])
     cut_80, cut_85 = thu_ts.quantile(0.80), thu_ts.quantile(0.85)
@@ -307,7 +292,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
         },
     )
 
-    # Strict IP-disjoint temporal cohort: Thu scanner 192.168.10.8 + Group A benign IPs -> Fri scanner 172.16.0.1 + Group B benign IPs
     reserved_att = {"192.168.10.8", "172.16.0.1"}
     ben_vol = [ip for ip in fri_recon[fri_recon["label"] == 0]["Src IP"].value_counts().index.tolist() if ip not in reserved_att]
     thu_only_ben = set(thu_recon[thu_recon["label"] == 0]["Src IP"]) - set(ben_vol) - reserved_att
@@ -333,7 +317,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
         extra_meta={"ip_overlap_tr_te": 0, "ip_counts": {"train_ips": int(ipd_tr["Src IP"].nunique()), "val_ips": int(ipd_va["Src IP"].nunique()), "test_ips": int(ipd_te["Src IP"].nunique())}},
     )
 
-    # --- B. Host-Wise Cohorts (Natural Unbalanced vs Balanced IP-Capped) ---
     gss = GroupShuffleSplit(n_splits=1, test_size=0.25, random_state=RANDOM_STATE)
     trva_i, te_i = next(gss.split(ton_recon, ton_recon["label"].values, groups=ton_recon["IPV4_SRC_ADDR"]))
     ton_trva, ton_te = ton_recon.iloc[trva_i].reset_index(drop=True), ton_recon.iloc[te_i].reset_index(drop=True)
@@ -356,7 +339,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
     hwb_tr, hwb_va, hwb_te, hwb_meta = _balanced_group_split_ton(ton_rec_pool, train_cap=600, test_cap=300, seed=RANDOM_STATE)
     report["host_wise_balanced"] = _save_partition("host_wise_balanced", hwb_tr, hwb_va, hwb_te, extra_meta=hwb_meta)
 
-    # --- C. Pairwise Cross-Dataset Recon Cohorts (6) ---
     report["unsw_to_cic"] = _save_partition("unsw_to_cic", u_rec_tr, u_rec_va, fri_recon)
     report["cic_to_unsw"] = _save_partition("cic_to_unsw", c17_rec_tr, c17_rec_va, unsw_recon)
     report["unsw_to_ton"] = _save_partition("unsw_to_ton", u_rec_tr, u_rec_va, ton_recon)
@@ -364,7 +346,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
     report["cic17_to_cic18"] = _save_partition("cic17_to_cic18", c17_rec_tr, c17_rec_va, c18_recon)
     report["unsw_to_cic18"] = _save_partition("unsw_to_cic18", u_rec_tr, u_rec_va, c18_recon)
 
-    # --- D. Leave-One-Dataset-Out Multi-Source Recon Cohorts (4) ---
     lodo_pools = {
         "cic17": (c17_rec_tr, c17_rec_va, fri_recon),
         "unsw": (u_rec_tr, u_rec_va, unsw_recon),
@@ -379,7 +360,6 @@ def build_v4_corpora_and_splits(raw_commit: str = "68df51f") -> dict:
         va_lodo = pd.concat(va_parts, ignore_index=True).sample(frac=1.0, random_state=RANDOM_STATE)
         report[f"lodo_to_{target_name}"] = _save_partition(f"lodo_to_{target_name}", tr_lodo, va_lodo, lodo_pools[target_name][2])
 
-    # --- E. DoS / DDoS Parity Cohorts (8) ---
     u_dos_tr, u_dos_va = _strat_sample_tv(unsw_dos, 10000, 2000, RANDOM_STATE)
     c17_dos_tr, c17_dos_va = _bal_sample_tv(wed_dos, 5000, 5000, 1000, 1000, RANDOM_STATE)
     c17_dos_te = pd.concat([

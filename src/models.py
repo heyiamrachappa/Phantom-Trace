@@ -18,7 +18,6 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 from xgboost import XGBClassifier
 
-# 10 independent seeds
 SEEDS = [42, 7, 13, 99, 2024, 101, 202, 303, 404, 505]
 
 MODELS = [
@@ -45,8 +44,6 @@ MODEL_LABELS = {
     "ft_transformer": "FT-Transformer",
 }
 
-# Only RBF-SVC dual solver + L-BFGS Platt is strictly deterministic on fixed train/val matrices.
-# GBDTs (XGBoost, LightGBM, CatBoost) use subsampling/column-sampling for genuine 10-seed variation.
 DETERMINISTIC_MODELS = {"svm"}
 
 
@@ -230,7 +227,6 @@ def fit_unified_model(
                 opt.zero_grad()
                 loss_fn(ae(xb), xb).backward()
                 opt.step()
-        # Score = log1p(MSE); higher = more anomalous; pick threshold via validation F1 grid over [q05, q99]
         raw_va = ae.reconstruction_score(X_val)
         q_lo, q_hi = float(np.quantile(raw_va, 0.05)), float(np.quantile(raw_va, 0.99))
         best_th, best_f1 = float(np.quantile(raw_va, 0.90)), -1.0
