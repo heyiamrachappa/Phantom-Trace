@@ -109,8 +109,11 @@ def compute_psri_data_profile(
 
     mmd_rbf = compute_mmd_rbf(Xs, Xt, max_n=1200, seed=seed)
 
-    # Composite Weight-Free Shift Index (Axis A + ECDF-W1 + OOD-Tail via Probabilistic Union)
+    # Composite Weight-Free Shift Indices via Noisy-OR (Probabilistic Union):
+    #   Eq. (1a) PSRI_Orig: includes support-gap r_supp inside r_axis_a = max(r_schema, r_supp)
+    #   Eq. (1b) PSRI_PF  : Prior-Free variant replacing r_axis_a with variance-collapse r_schema
     r_data_nor = float(1.0 - (1.0 - r_axis_a) * (1.0 - r_w1) * (1.0 - r_ood))
+    r_data_nor_pf = float(1.0 - (1.0 - r_schema) * (1.0 - r_w1) * (1.0 - r_ood))
     r_data_max = float(max(r_axis_a, r_w1, r_ood))
 
     # Axis C: Evaluation Fragility / Dependency Risk (strictly separated from shift!)
@@ -133,6 +136,7 @@ def compute_psri_data_profile(
         "r_ood": round(r_ood, 4),
         "r_cov": round(r_cov, 4),
         "r_data_nor": round(r_data_nor, 4),
+        "r_data_nor_pf": round(r_data_nor_pf, 4),
         "r_data_max": round(r_data_max, 4),
         "baseline_ks": round(r_ks, 4),
         "baseline_c2st": round(c2st, 4),
