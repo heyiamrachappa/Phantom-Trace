@@ -1,17 +1,19 @@
 cff-version: 1.2.0
 message: "If you use PhantomTrace in your research, please cite the article below."
 type: software
-title: "PhantomTrace: A Reproducible Cross-Dataset and Temporal Evaluation Framework for Machine Learning-Based Network Reconnaissance Detection"
+title: "PhantomTrace: Unlabeled Shift-Risk Prediction, Cluster-Aware Auditing, and Inductive Domain Adaptation for Network Intrusion Detection"
 authors:
   - family-names: "Janakatti"
     given-names: "Rachappa R"
-    affiliation: "BMS College of Engineering, Bengaluru, India"
+    affiliation: "BMS College of Engineering, Bengaluru, Karnataka, India"
     email: "rr.rachappajanakatti@gmail.com"
-repository-code: "https://github.com/heyiamrachappa/Phantom-Trace"
+repository-code: "https://github.com/heyiamrachappa/Phantom-Trace/tree/paper-benchmark-release"
 license: "MIT"
 keywords:
   - network intrusion detection
-  - network reconnaissance
-  - cross-dataset evaluation
-  - dataset shift
+  - domain generalization
+  - dataset shift risk
+  - cluster bootstrap
+  - inductive domain adaptation
   - threshold calibration
+  - reproducibility

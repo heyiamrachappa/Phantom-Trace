@@ -1,0 +1,551 @@
+Cohort (AllPos F1),Method,Model,MCC,F1,ROC-AUC,FPR,Alerts/10k,ECE,Extra
+time_wise (0.524),none,Random Forest,+0.9529,0.9687,0.9986,0.0035,3382.3,0.0184,—
+time_wise (0.524),none,XGBoost,+0.9755,0.9841,0.9982,0.0043,3497.0,0.0110,—
+time_wise (0.524),none,LightGBM,+0.9756,0.9842,0.9982,0.0039,3492.2,0.0148,—
+time_wise (0.524),none,CatBoost,+0.9831,0.9890,0.9989,0.0037,3523.7,0.0070,—
+time_wise (0.524),none,SVM (RBF+Platt),+0.9784,0.9861,0.9978,0.0150,3647.1,0.0158,—
+time_wise (0.524),none,MLP,+0.9734,0.9828,0.9975,0.0189,3672.1,0.1476,—
+time_wise (0.524),standard,Random Forest,+0.9515,0.9677,0.9986,0.0035,3376.1,0.0192,—
+time_wise (0.524),standard,XGBoost,+0.9756,0.9841,0.9982,0.0043,3497.3,0.0112,—
+time_wise (0.524),standard,LightGBM,+0.9746,0.9835,0.9982,0.0039,3487.4,0.0158,—
+time_wise (0.524),standard,CatBoost,+0.9859,0.9909,0.9989,0.0036,3535.8,0.0067,—
+time_wise (0.524),standard,SVM (RBF+Platt),+0.9784,0.9861,0.9978,0.0150,3647.1,0.0158,—
+time_wise (0.524),standard,MLP,+0.9734,0.9828,0.9975,0.0189,3672.1,0.1476,—
+time_wise (0.524),robust,Random Forest,+0.9473,0.9648,0.9986,0.0035,3356.3,0.0201,—
+time_wise (0.524),robust,XGBoost,+0.9755,0.9841,0.9982,0.0043,3497.0,0.0110,—
+time_wise (0.524),robust,LightGBM,+0.9766,0.9848,0.9982,0.0041,3499.2,0.0143,—
+time_wise (0.524),robust,CatBoost,+0.9830,0.9890,0.9989,0.0037,3523.7,0.0070,—
+time_wise (0.524),robust,SVM (RBF+Platt),+0.0000,0.0000,0.9971,0.0000,0.0,0.1027,—
+time_wise (0.524),robust,MLP,+0.9906,0.9939,0.9972,0.0060,3587.4,0.1380,—
+time_wise (0.524),quantile,Random Forest,+0.9375,0.9597,0.9981,0.0414,3791.3,0.0328,—
+time_wise (0.524),quantile,XGBoost,+0.9378,0.9596,0.9905,0.0459,3846.8,0.0282,—
+time_wise (0.524),quantile,LightGBM,+0.9385,0.9601,0.9943,0.0451,3839.9,0.0285,—
+time_wise (0.524),quantile,CatBoost,+0.9468,0.9655,0.9985,0.0388,3800.5,0.0256,—
+time_wise (0.524),quantile,SVM (RBF+Platt),+0.9921,0.9949,0.9989,0.0049,3580.3,0.0107,—
+time_wise (0.524),quantile,MLP,+0.9844,0.9900,0.9973,0.0104,3616.1,0.0498,—
+time_wise (0.524),coral,Random Forest,+0.4600,0.6595,0.8301,0.5684,7215.3,0.2489,—
+time_wise (0.524),coral+q_thresh,Random Forest,+0.8226,0.8857,0.8301,0.1723,4660.3,0.2489,val-rank cutoff on target_adapt
+time_wise (0.524),coral,XGBoost,+0.8896,0.9279,0.9639,0.0862,4106.5,0.2168,—
+time_wise (0.524),coral+q_thresh,XGBoost,+0.9451,0.9645,0.9639,0.0372,3772.9,0.2168,val-rank cutoff on target_adapt
+time_wise (0.524),coral,LightGBM,+0.4637,0.6615,0.9955,0.5636,7184.1,0.2934,—
+time_wise (0.524),coral+q_thresh,LightGBM,+0.9902,0.9937,0.9955,0.0061,3587.4,0.2934,val-rank cutoff on target_adapt
+time_wise (0.524),coral,CatBoost,+0.7120,0.8124,0.9931,0.2652,5261.0,0.1993,—
+time_wise (0.524),coral+q_thresh,CatBoost,+0.9874,0.9919,0.9931,0.0078,3596.1,0.1993,val-rank cutoff on target_adapt
+time_wise (0.524),coral,SVM (RBF+Platt),+0.9638,0.9766,0.9978,0.0260,3718.1,0.0258,—
+time_wise (0.524),coral+q_thresh,SVM (RBF+Platt),+0.9519,0.9680,0.9978,0.0022,3360.0,0.0258,val-rank cutoff on target_adapt
+time_wise (0.524),coral,MLP,+0.9549,0.9708,0.9975,0.0329,3763.0,0.1335,—
+time_wise (0.524),coral+q_thresh,MLP,+0.9600,0.9734,0.9975,0.0026,3402.5,0.1335,val-rank cutoff on target_adapt
+time_wise (0.524),dann,MLP,+0.9633,0.9763,0.9977,0.0263,3720.1,0.0237,—
+time_wise (0.524),sinkhorn_ot,Random Forest,+0.1704,0.1982,0.3004,0.0047,738.2,0.3611,—
+time_wise (0.524),sinkhorn_ot,XGBoost,-0.0695,0.0025,0.8465,0.0247,163.7,0.3522,—
+time_wise (0.524),sinkhorn_ot,LightGBM,+0.1386,0.1994,0.7654,0.0230,865.8,0.3028,—
+time_wise (0.524),sinkhorn_ot,CatBoost,+0.1297,0.2009,0.7677,0.0265,887.9,0.3348,—
+time_wise (0.524),sinkhorn_ot,SVM (RBF+Platt),-0.0835,0.0005,0.9457,0.0201,130.3,0.2456,—
+time_wise (0.524),sinkhorn_ot,MLP,+0.5254,0.5837,0.9396,0.0366,2366.5,0.2755,—
+time_wise (0.524),psri_gated,Random Forest,+0.9529,0.9687,0.9986,0.0035,3382.3,0.0184,none
+time_wise (0.524),psri_gated,XGBoost,+0.9755,0.9841,0.9982,0.0043,3497.0,0.0110,none
+time_wise (0.524),psri_gated,LightGBM,+0.9756,0.9842,0.9982,0.0039,3492.2,0.0148,none
+time_wise (0.524),psri_gated,CatBoost,+0.9831,0.9890,0.9989,0.0037,3523.7,0.0070,none
+time_wise (0.524),psri_gated,SVM (RBF+Platt),+0.9784,0.9861,0.9978,0.0150,3647.1,0.0158,none
+time_wise (0.524),psri_gated,MLP,+0.9734,0.9828,0.9975,0.0189,3672.1,0.1476,none
+time_wise (0.524),mmd_gated,Random Forest,+0.9529,0.9687,0.9986,0.0035,3382.3,0.0184,none (MMD<0.35)
+time_wise (0.524),mmd_gated,XGBoost,+0.9755,0.9841,0.9982,0.0043,3497.0,0.0110,none (MMD<0.35)
+time_wise (0.524),mmd_gated,LightGBM,+0.9756,0.9842,0.9982,0.0039,3492.2,0.0148,none (MMD<0.35)
+time_wise (0.524),mmd_gated,CatBoost,+0.9831,0.9890,0.9989,0.0037,3523.7,0.0070,none (MMD<0.35)
+time_wise (0.524),mmd_gated,SVM (RBF+Platt),+0.9784,0.9861,0.9978,0.0150,3647.1,0.0158,none (MMD<0.35)
+time_wise (0.524),mmd_gated,MLP,+0.9734,0.9828,0.9975,0.0189,3672.1,0.1476,none (MMD<0.35)
+cic_to_unsw (0.500),none,Random Forest,+0.0000,0.0000,0.5790,0.0000,0.0,0.3300,—
+cic_to_unsw (0.500),none,XGBoost,+0.0098,0.0003,0.5590,0.0000,0.5,0.3318,—
+cic_to_unsw (0.500),none,LightGBM,+0.0000,0.0000,0.5972,0.0000,0.0,0.3333,—
+cic_to_unsw (0.500),none,CatBoost,+0.0000,0.0000,0.5002,0.0000,0.0,0.3351,—
+cic_to_unsw (0.500),none,SVM (RBF+Platt),+0.0000,0.0000,0.6598,0.0000,0.0,0.3331,—
+cic_to_unsw (0.500),none,MLP,+0.0078,0.0003,0.7745,0.0000,0.7,0.2956,—
+cic_to_unsw (0.500),standard,Random Forest,+0.0000,0.0000,0.5997,0.0000,0.0,0.3296,—
+cic_to_unsw (0.500),standard,XGBoost,+0.0098,0.0003,0.5590,0.0000,0.5,0.3318,—
+cic_to_unsw (0.500),standard,LightGBM,+0.0000,0.0000,0.6292,0.0000,0.0,0.3332,—
+cic_to_unsw (0.500),standard,CatBoost,+0.0000,0.0000,0.4948,0.0000,0.0,0.3324,—
+cic_to_unsw (0.500),standard,SVM (RBF+Platt),+0.0000,0.0000,0.6598,0.0000,0.0,0.3331,—
+cic_to_unsw (0.500),standard,MLP,+0.0078,0.0003,0.7745,0.0000,0.7,0.2956,—
+cic_to_unsw (0.500),robust,Random Forest,+0.0000,0.0000,0.5806,0.0000,0.0,0.3300,—
+cic_to_unsw (0.500),robust,XGBoost,+0.0098,0.0003,0.5590,0.0000,0.5,0.3318,—
+cic_to_unsw (0.500),robust,LightGBM,+0.0000,0.0000,0.5581,0.0000,0.0,0.3332,—
+cic_to_unsw (0.500),robust,CatBoost,+0.0000,0.0000,0.5002,0.0000,0.0,0.3351,—
+cic_to_unsw (0.500),robust,SVM (RBF+Platt),+0.3387,0.5345,0.7472,0.1658,2724.4,0.2965,—
+cic_to_unsw (0.500),robust,MLP,-0.0820,0.0041,0.7657,0.0266,184.4,0.3226,—
+cic_to_unsw (0.500),quantile,Random Forest,-0.0164,0.0016,0.6991,0.0034,25.5,0.3103,—
+cic_to_unsw (0.500),quantile,XGBoost,+0.2252,0.4864,0.7509,0.2656,3410.7,0.3399,—
+cic_to_unsw (0.500),quantile,LightGBM,+0.2878,0.5390,0.6789,0.2786,3772.7,0.3168,—
+cic_to_unsw (0.500),quantile,CatBoost,+0.1353,0.3520,0.7153,0.1701,2091.8,0.2738,—
+cic_to_unsw (0.500),quantile,SVM (RBF+Platt),-0.0991,0.0027,0.7050,0.0322,219.7,0.3498,—
+cic_to_unsw (0.500),quantile,MLP,+0.2962,0.5160,0.7449,0.2002,2957.5,0.2227,—
+cic_to_unsw (0.500),coral,Random Forest,+0.0000,0.0000,0.7580,0.0000,0.0,0.1616,—
+cic_to_unsw (0.500),coral+q_thresh,Random Forest,+0.3521,0.5966,0.7580,0.6153,7263.2,0.1616,val-rank cutoff on target_adapt
+cic_to_unsw (0.500),coral,XGBoost,+0.4073,0.6268,0.7324,0.5141,6493.9,0.2786,—
+cic_to_unsw (0.500),coral+q_thresh,XGBoost,+0.4100,0.6316,0.7324,0.4174,5599.7,0.2786,val-rank cutoff on target_adapt
+cic_to_unsw (0.500),coral,LightGBM,+0.4362,0.6455,0.7226,0.4289,5774.6,0.3020,—
+cic_to_unsw (0.500),coral+q_thresh,LightGBM,+0.3615,0.6085,0.7226,0.4527,5787.2,0.3020,val-rank cutoff on target_adapt
+cic_to_unsw (0.500),coral,CatBoost,+0.3633,0.6025,0.7813,0.6019,7176.1,0.3583,—
+cic_to_unsw (0.500),coral+q_thresh,CatBoost,+0.5207,0.6944,0.7813,0.3233,5073.4,0.3583,val-rank cutoff on target_adapt
+cic_to_unsw (0.500),coral,SVM (RBF+Platt),+0.5218,0.6853,0.7717,0.4309,6107.9,0.2882,—
+cic_to_unsw (0.500),coral+q_thresh,SVM (RBF+Platt),+0.6312,0.7567,0.7717,0.2799,5030.7,0.2882,val-rank cutoff on target_adapt
+cic_to_unsw (0.500),coral,MLP,+0.4665,0.6522,0.7611,0.5069,6626.9,0.2960,—
+cic_to_unsw (0.500),coral+q_thresh,MLP,+0.5907,0.7330,0.7611,0.3045,5132.5,0.2960,val-rank cutoff on target_adapt
+cic_to_unsw (0.500),dann,MLP,+0.5859,0.7263,0.7659,0.3443,5502.0,0.2300,—
+cic_to_unsw (0.500),sinkhorn_ot,Random Forest,+0.0256,0.0091,0.6577,0.0015,25.5,0.2663,—
+cic_to_unsw (0.500),sinkhorn_ot,XGBoost,+0.0433,0.0623,0.7629,0.0232,267.2,0.2818,—
+cic_to_unsw (0.500),sinkhorn_ot,LightGBM,+0.0191,0.0331,0.7751,0.0167,171.9,0.3074,—
+cic_to_unsw (0.500),sinkhorn_ot,CatBoost,-0.0383,0.0284,0.7524,0.0318,264.1,0.2974,—
+cic_to_unsw (0.500),sinkhorn_ot,SVM (RBF+Platt),+0.4960,0.6795,0.7741,0.2653,4394.0,0.2359,—
+cic_to_unsw (0.500),sinkhorn_ot,MLP,+0.5307,0.6998,0.7719,0.2699,4566.9,0.1913,—
+cic_to_unsw (0.500),psri_gated,Random Forest,+0.3521,0.5966,0.7580,0.6153,7263.2,0.1616,coral+Q
+cic_to_unsw (0.500),psri_gated,XGBoost,+0.4100,0.6316,0.7324,0.4174,5599.7,0.2786,coral+Q
+cic_to_unsw (0.500),psri_gated,LightGBM,+0.3615,0.6085,0.7226,0.4527,5787.2,0.3020,coral+Q
+cic_to_unsw (0.500),psri_gated,CatBoost,+0.5207,0.6944,0.7813,0.3233,5073.4,0.3583,coral+Q
+cic_to_unsw (0.500),psri_gated,SVM (RBF+Platt),+0.6312,0.7567,0.7717,0.2799,5030.7,0.2882,coral+Q
+cic_to_unsw (0.500),psri_gated,MLP,+0.5907,0.7330,0.7611,0.3045,5132.5,0.2960,coral+Q
+cic_to_unsw (0.500),mmd_gated,Random Forest,+0.3521,0.5966,0.7580,0.6153,7263.2,0.1616,coral+Q (MMD>=0.35)
+cic_to_unsw (0.500),mmd_gated,XGBoost,+0.4100,0.6316,0.7324,0.4174,5599.7,0.2786,coral+Q (MMD>=0.35)
+cic_to_unsw (0.500),mmd_gated,LightGBM,+0.3615,0.6085,0.7226,0.4527,5787.2,0.3020,coral+Q (MMD>=0.35)
+cic_to_unsw (0.500),mmd_gated,CatBoost,+0.5207,0.6944,0.7813,0.3233,5073.4,0.3583,coral+Q (MMD>=0.35)
+cic_to_unsw (0.500),mmd_gated,SVM (RBF+Platt),+0.6312,0.7567,0.7717,0.2799,5030.7,0.2882,coral+Q (MMD>=0.35)
+cic_to_unsw (0.500),mmd_gated,MLP,+0.5907,0.7330,0.7611,0.3045,5132.5,0.2960,coral+Q (MMD>=0.35)
+unsw_to_cic (0.524),none,Random Forest,-0.3040,0.0000,0.1212,0.2229,1437.0,0.5152,—
+unsw_to_cic (0.524),none,XGBoost,-0.3264,0.0000,0.3193,0.2513,1620.0,0.4900,—
+unsw_to_cic (0.524),none,LightGBM,-0.3160,0.0000,0.1967,0.2380,1534.5,0.5164,—
+unsw_to_cic (0.524),none,CatBoost,-0.3340,0.0000,0.1868,0.2612,1683.8,0.5259,—
+unsw_to_cic (0.524),none,SVM (RBF+Platt),+0.4732,0.6665,0.9967,0.5508,7101.6,0.3033,—
+unsw_to_cic (0.524),none,MLP,-0.0788,0.2578,0.4231,0.4678,4436.3,0.5165,—
+unsw_to_cic (0.524),standard,Random Forest,-0.3009,0.0000,0.1205,0.2190,1412.0,0.5138,—
+unsw_to_cic (0.524),standard,XGBoost,-0.3314,0.0000,0.3271,0.2578,1661.8,0.4905,—
+unsw_to_cic (0.524),standard,LightGBM,-0.2808,0.0000,0.1805,0.1942,1251.7,0.4941,—
+unsw_to_cic (0.524),standard,CatBoost,-0.3392,0.0000,0.1902,0.2679,1726.9,0.5299,—
+unsw_to_cic (0.524),standard,SVM (RBF+Platt),+0.4732,0.6665,0.9967,0.5508,7101.6,0.3033,—
+unsw_to_cic (0.524),standard,MLP,-0.0788,0.2578,0.4231,0.4678,4436.3,0.5165,—
+unsw_to_cic (0.524),robust,Random Forest,-0.3060,0.0000,0.1166,0.2253,1452.7,0.5156,—
+unsw_to_cic (0.524),robust,XGBoost,-0.3264,0.0000,0.3193,0.2513,1620.0,0.4900,—
+unsw_to_cic (0.524),robust,LightGBM,-0.2594,0.0000,0.1932,0.1689,1088.8,0.4819,—
+unsw_to_cic (0.524),robust,CatBoost,-0.3335,0.0000,0.1872,0.2606,1679.6,0.5258,—
+unsw_to_cic (0.524),robust,SVM (RBF+Platt),+0.4503,0.6543,0.8288,0.5819,7302.7,0.4135,—
+unsw_to_cic (0.524),robust,MLP,-0.4362,0.0002,0.1071,0.3983,2568.6,0.6054,—
+unsw_to_cic (0.524),quantile,Random Forest,-0.3429,0.0000,0.3491,0.2732,1761.0,0.4729,—
+unsw_to_cic (0.524),quantile,XGBoost,-0.2478,0.0000,0.5555,0.1557,1003.9,0.4396,—
+unsw_to_cic (0.524),quantile,LightGBM,-0.3401,0.0000,0.4881,0.2691,1734.8,0.5030,—
+unsw_to_cic (0.524),quantile,CatBoost,-0.2989,0.0000,0.4627,0.2167,1397.0,0.4873,—
+unsw_to_cic (0.524),quantile,SVM (RBF+Platt),-0.0241,0.0000,0.5733,0.0016,10.5,0.3536,—
+unsw_to_cic (0.524),quantile,MLP,-0.0179,0.0000,0.0204,0.0010,6.7,0.3538,—
+unsw_to_cic (0.524),coral,Random Forest,+0.0000,0.0000,0.9156,0.0000,0.0,0.3366,—
+unsw_to_cic (0.524),coral+q_thresh,Random Forest,+0.8775,0.9204,0.9156,0.0929,4126.3,0.3366,val-rank cutoff on target_adapt
+unsw_to_cic (0.524),coral,XGBoost,+0.0000,0.0000,0.8224,0.0000,0.0,0.3534,—
+unsw_to_cic (0.524),coral+q_thresh,XGBoost,+0.7831,0.8577,0.8224,0.1824,4726.0,0.3534,val-rank cutoff on target_adapt
+unsw_to_cic (0.524),coral,LightGBM,+0.0000,0.0000,0.7991,0.0000,0.0,0.3540,—
+unsw_to_cic (0.524),coral+q_thresh,LightGBM,+0.7583,0.8422,0.7991,0.2017,4829.5,0.3540,val-rank cutoff on target_adapt
+unsw_to_cic (0.524),coral,CatBoost,+0.0000,0.0000,0.4385,0.0000,0.0,0.3578,—
+unsw_to_cic (0.524),coral+q_thresh,CatBoost,+0.1635,0.4577,0.4385,0.4242,4866.3,0.3578,val-rank cutoff on target_adapt
+unsw_to_cic (0.524),coral,SVM (RBF+Platt),+0.0000,0.0000,0.9283,0.0000,0.0,0.2939,—
+unsw_to_cic (0.524),coral+q_thresh,SVM (RBF+Platt),+0.8965,0.9329,0.9283,0.0748,4010.4,0.2939,val-rank cutoff on target_adapt
+unsw_to_cic (0.524),coral,MLP,-0.0170,0.0000,0.8717,0.0008,5.5,0.3461,—
+unsw_to_cic (0.524),coral+q_thresh,MLP,+0.7237,0.8252,0.8717,0.1279,3897.8,0.3461,val-rank cutoff on target_adapt
+unsw_to_cic (0.524),dann,MLP,+0.9660,0.9780,0.9961,0.0243,3706.8,0.1114,—
+unsw_to_cic (0.524),sinkhorn_ot,Random Forest,-0.2094,0.0029,0.5204,0.1229,798.1,0.4181,—
+unsw_to_cic (0.524),sinkhorn_ot,XGBoost,-0.2777,0.0019,0.6429,0.1938,1253.9,0.4514,—
+unsw_to_cic (0.524),sinkhorn_ot,LightGBM,-0.2789,0.0020,0.6375,0.1969,1273.8,0.4481,—
+unsw_to_cic (0.524),sinkhorn_ot,CatBoost,-0.3082,0.0002,0.6085,0.2284,1473.1,0.4614,—
+unsw_to_cic (0.524),sinkhorn_ot,SVM (RBF+Platt),+0.9252,0.9514,0.9683,0.0559,3910.9,0.1805,—
+unsw_to_cic (0.524),sinkhorn_ot,MLP,+0.9201,0.9480,0.9749,0.0600,3937.9,0.2494,—
+unsw_to_cic (0.524),psri_gated,Random Forest,+0.8775,0.9204,0.9156,0.0929,4126.3,0.3366,coral+Q
+unsw_to_cic (0.524),psri_gated,XGBoost,+0.7831,0.8577,0.8224,0.1824,4726.0,0.3534,coral+Q
+unsw_to_cic (0.524),psri_gated,LightGBM,+0.7583,0.8422,0.7991,0.2017,4829.5,0.3540,coral+Q
+unsw_to_cic (0.524),psri_gated,CatBoost,+0.1635,0.4577,0.4385,0.4242,4866.3,0.3578,coral+Q
+unsw_to_cic (0.524),psri_gated,SVM (RBF+Platt),+0.8965,0.9329,0.9283,0.0748,4010.4,0.2939,coral+Q
+unsw_to_cic (0.524),psri_gated,MLP,+0.7237,0.8252,0.8717,0.1279,3897.8,0.3461,coral+Q
+unsw_to_cic (0.524),mmd_gated,Random Forest,+0.8775,0.9204,0.9156,0.0929,4126.3,0.3366,coral+Q (MMD>=0.35)
+unsw_to_cic (0.524),mmd_gated,XGBoost,+0.7831,0.8577,0.8224,0.1824,4726.0,0.3534,coral+Q (MMD>=0.35)
+unsw_to_cic (0.524),mmd_gated,LightGBM,+0.7583,0.8422,0.7991,0.2017,4829.5,0.3540,coral+Q (MMD>=0.35)
+unsw_to_cic (0.524),mmd_gated,CatBoost,+0.1635,0.4577,0.4385,0.4242,4866.3,0.3578,coral+Q (MMD>=0.35)
+unsw_to_cic (0.524),mmd_gated,SVM (RBF+Platt),+0.8965,0.9329,0.9283,0.0748,4010.4,0.2939,coral+Q (MMD>=0.35)
+unsw_to_cic (0.524),mmd_gated,MLP,+0.7237,0.8252,0.8717,0.1279,3897.8,0.3461,coral+Q (MMD>=0.35)
+cic17_to_cic18 (0.439),none,Random Forest,+0.1994,0.3894,0.5918,0.1597,2105.3,0.2847,—
+cic17_to_cic18 (0.439),none,XGBoost,+0.1998,0.3892,0.6005,0.1587,2095.7,0.2928,—
+cic17_to_cic18 (0.439),none,LightGBM,+0.1991,0.3895,0.6016,0.1603,2110.8,0.2944,—
+cic17_to_cic18 (0.439),none,CatBoost,+0.1993,0.3895,0.5932,0.1600,2108.1,0.2888,—
+cic17_to_cic18 (0.439),none,SVM (RBF+Platt),+0.1688,0.3999,0.5765,0.2278,2749.8,0.3226,—
+cic17_to_cic18 (0.439),none,MLP,+0.1630,0.4085,0.5910,0.2609,3078.8,0.2601,—
+cic17_to_cic18 (0.439),standard,Random Forest,+0.1994,0.3894,0.5918,0.1597,2105.3,0.2849,—
+cic17_to_cic18 (0.439),standard,XGBoost,+0.1998,0.3892,0.6005,0.1587,2095.7,0.2928,—
+cic17_to_cic18 (0.439),standard,LightGBM,+0.1969,0.3904,0.6025,0.1646,2152.4,0.2942,—
+cic17_to_cic18 (0.439),standard,CatBoost,+0.1990,0.3894,0.5927,0.1603,2110.7,0.2885,—
+cic17_to_cic18 (0.439),standard,SVM (RBF+Platt),+0.1688,0.3999,0.5765,0.2278,2749.8,0.3226,—
+cic17_to_cic18 (0.439),standard,MLP,+0.1630,0.4085,0.5910,0.2609,3078.8,0.2601,—
+cic17_to_cic18 (0.439),robust,Random Forest,+0.1994,0.3894,0.5918,0.1597,2105.3,0.2848,—
+cic17_to_cic18 (0.439),robust,XGBoost,+0.1998,0.3892,0.6005,0.1587,2095.7,0.2928,—
+cic17_to_cic18 (0.439),robust,LightGBM,+0.1985,0.3893,0.6021,0.1607,2114.1,0.2926,—
+cic17_to_cic18 (0.439),robust,CatBoost,+0.1993,0.3895,0.5932,0.1600,2108.1,0.2888,—
+cic17_to_cic18 (0.439),robust,SVM (RBF+Platt),+0.1033,0.4267,0.5817,0.5119,5440.4,0.2946,—
+cic17_to_cic18 (0.439),robust,MLP,+0.1659,0.3998,0.5852,0.2363,2826.2,0.2528,—
+cic17_to_cic18 (0.439),quantile,Random Forest,+0.1821,0.3876,0.6029,0.1818,2296.6,0.2900,—
+cic17_to_cic18 (0.439),quantile,XGBoost,+0.1202,0.4146,0.5821,0.3900,4272.3,0.4108,—
+cic17_to_cic18 (0.439),quantile,LightGBM,+0.1195,0.4149,0.5860,0.3935,4305.5,0.4093,—
+cic17_to_cic18 (0.439),quantile,CatBoost,+0.1267,0.4088,0.5979,0.3495,3880.6,0.3491,—
+cic17_to_cic18 (0.439),quantile,SVM (RBF+Platt),+0.1770,0.3969,0.5912,0.2071,2553.1,0.3121,—
+cic17_to_cic18 (0.439),quantile,MLP,+0.1569,0.3951,0.5872,0.2404,2845.8,0.2594,—
+cic17_to_cic18 (0.439),coral,Random Forest,-0.0044,0.0035,0.5918,0.0023,21.6,0.1673,—
+cic17_to_cic18 (0.439),coral+q_thresh,Random Forest,+0.0947,0.4338,0.5918,0.6025,6309.6,0.1673,val-rank cutoff on target_adapt
+cic17_to_cic18 (0.439),coral,XGBoost,+0.1655,0.4047,0.5929,0.2456,2926.6,0.3181,—
+cic17_to_cic18 (0.439),coral+q_thresh,XGBoost,+0.1145,0.4281,0.5929,0.4782,5139.7,0.3181,val-rank cutoff on target_adapt
+cic17_to_cic18 (0.439),coral,LightGBM,+0.1642,0.4038,0.5955,0.2459,2925.7,0.3398,—
+cic17_to_cic18 (0.439),coral+q_thresh,LightGBM,+0.0963,0.4331,0.5955,0.5889,6181.8,0.3398,val-rank cutoff on target_adapt
+cic17_to_cic18 (0.439),coral,CatBoost,+0.1375,0.3217,0.5923,0.1805,2189.7,0.2257,—
+cic17_to_cic18 (0.439),coral+q_thresh,CatBoost,+0.1134,0.4260,0.5923,0.4693,5047.6,0.2257,val-rank cutoff on target_adapt
+cic17_to_cic18 (0.439),coral,SVM (RBF+Platt),+0.1541,0.4233,0.5900,0.3276,3741.7,0.3533,—
+cic17_to_cic18 (0.439),coral+q_thresh,SVM (RBF+Platt),+0.1291,0.4348,0.5900,0.4639,5042.9,0.3533,val-rank cutoff on target_adapt
+cic17_to_cic18 (0.439),coral,MLP,+0.1472,0.4324,0.5971,0.3867,4322.3,0.3009,—
+cic17_to_cic18 (0.439),coral+q_thresh,MLP,+0.1306,0.4372,0.5971,0.4734,5141.7,0.3009,val-rank cutoff on target_adapt
+cic17_to_cic18 (0.439),dann,MLP,+0.1589,0.4154,0.5972,0.2890,3359.0,0.3386,—
+cic17_to_cic18 (0.439),sinkhorn_ot,Random Forest,+0.0706,0.1621,0.5542,0.0716,913.4,0.1888,—
+cic17_to_cic18 (0.439),sinkhorn_ot,XGBoost,+0.1311,0.4177,0.5945,0.3971,4359.3,0.3585,—
+cic17_to_cic18 (0.439),sinkhorn_ot,LightGBM,+0.1392,0.3227,0.5955,0.1932,2307.7,0.2695,—
+cic17_to_cic18 (0.439),sinkhorn_ot,CatBoost,+0.1216,0.3296,0.5953,0.2366,2718.3,0.2626,—
+cic17_to_cic18 (0.439),sinkhorn_ot,SVM (RBF+Platt),+0.1583,0.4142,0.5848,0.2867,3333.6,0.3440,—
+cic17_to_cic18 (0.439),sinkhorn_ot,MLP,+0.1525,0.4200,0.5944,0.3220,3678.3,0.2957,—
+cic17_to_cic18 (0.439),psri_gated,Random Forest,+0.0947,0.4338,0.5918,0.6025,6309.6,0.1673,coral+Q
+cic17_to_cic18 (0.439),psri_gated,XGBoost,+0.1145,0.4281,0.5929,0.4782,5139.7,0.3181,coral+Q
+cic17_to_cic18 (0.439),psri_gated,LightGBM,+0.0963,0.4331,0.5955,0.5889,6181.8,0.3398,coral+Q
+cic17_to_cic18 (0.439),psri_gated,CatBoost,+0.1134,0.4260,0.5923,0.4693,5047.6,0.2257,coral+Q
+cic17_to_cic18 (0.439),psri_gated,SVM (RBF+Platt),+0.1291,0.4348,0.5900,0.4639,5042.9,0.3533,coral+Q
+cic17_to_cic18 (0.439),psri_gated,MLP,+0.1306,0.4372,0.5971,0.4734,5141.7,0.3009,coral+Q
+cic17_to_cic18 (0.439),mmd_gated,Random Forest,+0.1994,0.3894,0.5918,0.1597,2105.3,0.2847,none (MMD<0.35)
+cic17_to_cic18 (0.439),mmd_gated,XGBoost,+0.1998,0.3892,0.6005,0.1587,2095.7,0.2928,none (MMD<0.35)
+cic17_to_cic18 (0.439),mmd_gated,LightGBM,+0.1991,0.3895,0.6016,0.1603,2110.8,0.2944,none (MMD<0.35)
+cic17_to_cic18 (0.439),mmd_gated,CatBoost,+0.1993,0.3895,0.5932,0.1600,2108.1,0.2888,none (MMD<0.35)
+cic17_to_cic18 (0.439),mmd_gated,SVM (RBF+Platt),+0.1688,0.3999,0.5765,0.2278,2749.8,0.3226,none (MMD<0.35)
+cic17_to_cic18 (0.439),mmd_gated,MLP,+0.1630,0.4085,0.5910,0.2609,3078.8,0.2601,none (MMD<0.35)
+unsw_to_ton (0.667),none,Random Forest,-0.1324,0.0022,0.4323,0.0379,195.2,0.4388,—
+unsw_to_ton (0.667),none,XGBoost,-0.1193,0.0044,0.2297,0.0345,183.6,0.4943,—
+unsw_to_ton (0.667),none,LightGBM,-0.0552,0.0223,0.2602,0.0263,189.7,0.3771,—
+unsw_to_ton (0.667),none,CatBoost,-0.1557,0.0029,0.2396,0.0520,267.6,0.4339,—
+unsw_to_ton (0.667),none,SVM (RBF+Platt),+0.1645,0.6764,0.3834,0.8257,8793.2,0.2840,—
+unsw_to_ton (0.667),none,MLP,-0.0478,0.2689,0.5057,0.3736,3733.6,0.2858,—
+unsw_to_ton (0.667),standard,Random Forest,-0.1358,0.0037,0.4045,0.0416,217.7,0.4708,—
+unsw_to_ton (0.667),standard,XGBoost,-0.1200,0.0038,0.2281,0.0338,179.0,0.4961,—
+unsw_to_ton (0.667),standard,LightGBM,-0.1025,0.0031,0.2438,0.0251,133.4,0.4261,—
+unsw_to_ton (0.667),standard,CatBoost,-0.1603,0.0029,0.1990,0.0550,282.6,0.4622,—
+unsw_to_ton (0.667),standard,SVM (RBF+Platt),+0.1645,0.6764,0.3834,0.8257,8793.2,0.2840,—
+unsw_to_ton (0.667),standard,MLP,-0.0478,0.2689,0.5057,0.3736,3733.6,0.2858,—
+unsw_to_ton (0.667),robust,Random Forest,-0.1460,0.0023,0.4295,0.0451,231.4,0.4421,—
+unsw_to_ton (0.667),robust,XGBoost,-0.1193,0.0044,0.2297,0.0345,183.6,0.4943,—
+unsw_to_ton (0.667),robust,LightGBM,-0.0936,0.0057,0.2565,0.0250,139.9,0.4259,—
+unsw_to_ton (0.667),robust,CatBoost,-0.1557,0.0029,0.2408,0.0520,267.6,0.4339,—
+unsw_to_ton (0.667),robust,SVM (RBF+Platt),+0.1847,0.6800,0.3848,0.8020,8651.4,0.1924,—
+unsw_to_ton (0.667),robust,MLP,-0.1713,0.0018,0.6086,0.0598,303.7,0.4758,—
+unsw_to_ton (0.667),quantile,Random Forest,-0.0552,0.0032,0.3086,0.0105,60.3,0.4283,—
+unsw_to_ton (0.667),quantile,XGBoost,-0.4093,0.1585,0.3213,0.5124,3212.8,0.5770,—
+unsw_to_ton (0.667),quantile,LightGBM,-0.3324,0.1271,0.3915,0.4109,2576.1,0.5448,—
+unsw_to_ton (0.667),quantile,CatBoost,-0.2946,0.1513,0.3550,0.4127,2678.3,0.5712,—
+unsw_to_ton (0.667),quantile,SVM (RBF+Platt),+0.1160,0.0783,0.4778,0.0059,234.3,0.4793,—
+unsw_to_ton (0.667),quantile,MLP,+0.1912,0.6386,0.7202,0.5412,6327.8,0.3354,—
+unsw_to_ton (0.667),coral,Random Forest,+0.0000,0.0000,0.5057,0.0000,0.0,0.4419,—
+unsw_to_ton (0.667),coral+q_thresh,Random Forest,+0.0381,0.6633,0.5057,0.9681,9724.7,0.4419,val-rank cutoff on target_adapt
+unsw_to_ton (0.667),coral,XGBoost,+0.0000,0.0000,0.3569,0.0000,0.0,0.4990,—
+unsw_to_ton (0.667),coral+q_thresh,XGBoost,-0.3218,0.4444,0.3569,0.7858,6411.0,0.4990,val-rank cutoff on target_adapt
+unsw_to_ton (0.667),coral,LightGBM,+0.0000,0.0000,0.5302,0.0000,0.0,0.4993,—
+unsw_to_ton (0.667),coral+q_thresh,LightGBM,+0.0632,0.5625,0.5302,0.5009,5345.8,0.4993,val-rank cutoff on target_adapt
+unsw_to_ton (0.667),coral,CatBoost,+0.0000,0.0000,0.3042,0.0000,0.0,0.4987,—
+unsw_to_ton (0.667),coral+q_thresh,CatBoost,-0.4128,0.4095,0.3042,0.8589,6695.1,0.4987,val-rank cutoff on target_adapt
+unsw_to_ton (0.667),coral,SVM (RBF+Platt),+0.0000,0.0000,0.3090,0.0000,0.0,0.4755,—
+unsw_to_ton (0.667),coral+q_thresh,SVM (RBF+Platt),-0.5537,0.3013,0.3090,0.8742,6033.3,0.4755,val-rank cutoff on target_adapt
+unsw_to_ton (0.667),coral,MLP,-0.0366,0.0001,0.3221,0.0031,15.5,0.3981,—
+unsw_to_ton (0.667),coral+q_thresh,MLP,-0.5317,0.2632,0.3221,0.8035,5384.0,0.3981,val-rank cutoff on target_adapt
+unsw_to_ton (0.667),dann,MLP,+0.0050,0.0410,0.3282,0.0164,194.1,0.4936,—
+unsw_to_ton (0.667),sinkhorn_ot,Random Forest,-0.0248,0.4706,0.4648,0.5290,5181.0,0.4090,—
+unsw_to_ton (0.667),sinkhorn_ot,XGBoost,-0.3381,0.2308,0.4529,0.5241,3625.2,0.5797,—
+unsw_to_ton (0.667),sinkhorn_ot,LightGBM,-0.3200,0.2542,0.4368,0.5341,3794.2,0.5464,—
+unsw_to_ton (0.667),sinkhorn_ot,CatBoost,-0.2200,0.3266,0.4656,0.5308,4248.0,0.4755,—
+unsw_to_ton (0.667),sinkhorn_ot,SVM (RBF+Platt),-0.1801,0.1865,0.3205,0.2764,2038.6,0.4339,—
+unsw_to_ton (0.667),sinkhorn_ot,MLP,-0.0310,0.0002,0.3495,0.0051,26.0,0.2193,—
+unsw_to_ton (0.667),psri_gated,Random Forest,+0.0000,0.0000,0.4323,0.0000,0.0,0.0000,abstain
+unsw_to_ton (0.667),psri_gated,XGBoost,+0.0000,0.0000,0.2297,0.0000,0.0,0.0000,abstain
+unsw_to_ton (0.667),psri_gated,LightGBM,+0.0000,0.0000,0.2602,0.0000,0.0,0.0000,abstain
+unsw_to_ton (0.667),psri_gated,CatBoost,+0.0000,0.0000,0.2396,0.0000,0.0,0.0000,abstain
+unsw_to_ton (0.667),psri_gated,SVM (RBF+Platt),+0.0000,0.0000,0.3834,0.0000,0.0,0.0000,abstain
+unsw_to_ton (0.667),psri_gated,MLP,+0.0000,0.0000,0.5057,0.0000,0.0,0.0000,abstain
+unsw_to_ton (0.667),mmd_gated,Random Forest,+0.0381,0.6633,0.5057,0.9681,9724.7,0.4419,coral+Q (MMD>=0.35)
+unsw_to_ton (0.667),mmd_gated,XGBoost,-0.3218,0.4444,0.3569,0.7858,6411.0,0.4990,coral+Q (MMD>=0.35)
+unsw_to_ton (0.667),mmd_gated,LightGBM,+0.0632,0.5625,0.5302,0.5009,5345.8,0.4993,coral+Q (MMD>=0.35)
+unsw_to_ton (0.667),mmd_gated,CatBoost,-0.4128,0.4095,0.3042,0.8589,6695.1,0.4987,coral+Q (MMD>=0.35)
+unsw_to_ton (0.667),mmd_gated,SVM (RBF+Platt),-0.5537,0.3013,0.3090,0.8742,6033.3,0.4755,coral+Q (MMD>=0.35)
+unsw_to_ton (0.667),mmd_gated,MLP,-0.5317,0.2632,0.3221,0.8035,5384.0,0.3981,coral+Q (MMD>=0.35)
+cic_to_ton (0.667),none,Random Forest,+0.0000,0.0000,0.5782,0.0000,0.0,0.4479,—
+cic_to_ton (0.667),none,XGBoost,-0.0063,0.0000,0.5327,0.0001,0.4,0.4979,—
+cic_to_ton (0.667),none,LightGBM,+0.0000,0.0000,0.5886,0.0000,0.0,0.4996,—
+cic_to_ton (0.667),none,CatBoost,+0.0000,0.0000,0.4214,0.0000,0.0,0.3740,—
+cic_to_ton (0.667),none,SVM (RBF+Platt),+0.0000,0.0000,0.3338,0.0000,0.0,0.4985,—
+cic_to_ton (0.667),none,MLP,-0.0068,0.0000,0.3552,0.0001,0.5,0.2585,—
+cic_to_ton (0.667),standard,Random Forest,+0.0000,0.0000,0.5766,0.0000,0.0,0.4480,—
+cic_to_ton (0.667),standard,XGBoost,-0.0063,0.0000,0.5327,0.0001,0.4,0.4979,—
+cic_to_ton (0.667),standard,LightGBM,+0.0000,0.0000,0.5896,0.0000,0.0,0.4991,—
+cic_to_ton (0.667),standard,CatBoost,+0.0000,0.0000,0.4983,0.0000,0.0,0.4042,—
+cic_to_ton (0.667),standard,SVM (RBF+Platt),+0.0000,0.0000,0.3338,0.0000,0.0,0.4985,—
+cic_to_ton (0.667),standard,MLP,-0.0068,0.0000,0.3552,0.0001,0.5,0.2585,—
+cic_to_ton (0.667),robust,Random Forest,+0.0000,0.0000,0.5782,0.0000,0.0,0.4479,—
+cic_to_ton (0.667),robust,XGBoost,-0.0063,0.0000,0.5327,0.0001,0.4,0.4979,—
+cic_to_ton (0.667),robust,LightGBM,+0.0000,0.0000,0.5904,0.0000,0.0,0.4975,—
+cic_to_ton (0.667),robust,CatBoost,+0.0000,0.0000,0.4214,0.0000,0.0,0.3740,—
+cic_to_ton (0.667),robust,SVM (RBF+Platt),+0.1422,0.6712,0.4941,0.8342,8803.9,0.2347,—
+cic_to_ton (0.667),robust,MLP,+0.1898,0.6709,0.4945,0.7235,7976.5,0.2490,—
+cic_to_ton (0.667),quantile,Random Forest,+0.0419,0.0421,0.7891,0.0009,122.6,0.4303,—
+cic_to_ton (0.667),quantile,XGBoost,+0.2081,0.6432,0.4833,0.5166,6177.7,0.4319,—
+cic_to_ton (0.667),quantile,LightGBM,+0.0148,0.4984,0.4624,0.5161,5233.3,0.4568,—
+cic_to_ton (0.667),quantile,CatBoost,-0.2751,0.2813,0.4089,0.5153,3816.6,0.4878,—
+cic_to_ton (0.667),quantile,SVM (RBF+Platt),+0.2376,0.2103,0.4905,0.0042,611.0,0.4203,—
+cic_to_ton (0.667),quantile,MLP,+0.0739,0.6302,0.4963,0.7524,7807.4,0.4155,—
+cic_to_ton (0.667),coral,Random Forest,-0.0032,0.0000,0.5964,0.0000,0.1,0.2829,—
+cic_to_ton (0.667),coral+q_thresh,Random Forest,+0.1696,0.4526,0.5964,0.4694,5242.2,0.2829,val-rank cutoff on target_adapt
+cic_to_ton (0.667),coral,XGBoost,-0.0032,0.0000,0.4640,0.0000,0.1,0.4997,—
+cic_to_ton (0.667),coral+q_thresh,XGBoost,+0.0319,0.6570,0.4640,0.9264,9343.4,0.4997,val-rank cutoff on target_adapt
+cic_to_ton (0.667),coral,LightGBM,-0.0032,0.0000,0.5115,0.0000,0.1,0.4999,—
+cic_to_ton (0.667),coral+q_thresh,LightGBM,+0.1192,0.6693,0.5115,0.8621,8991.5,0.4999,val-rank cutoff on target_adapt
+cic_to_ton (0.667),coral,CatBoost,-0.0024,0.0000,0.3916,0.0000,0.1,0.4235,—
+cic_to_ton (0.667),coral+q_thresh,CatBoost,-0.3597,0.3755,0.3916,0.7638,5869.0,0.4235,val-rank cutoff on target_adapt
+cic_to_ton (0.667),coral,SVM (RBF+Platt),-0.0077,0.0000,0.3395,0.0001,0.6,0.4920,—
+cic_to_ton (0.667),coral+q_thresh,SVM (RBF+Platt),-0.4917,0.2672,0.3395,0.7633,5176.2,0.4920,val-rank cutoff on target_adapt
+cic_to_ton (0.667),coral,MLP,+0.2376,0.2109,0.3736,0.0043,613.7,0.2969,—
+cic_to_ton (0.667),coral+q_thresh,MLP,-0.4606,0.2947,0.3736,0.7664,5370.2,0.2969,val-rank cutoff on target_adapt
+cic_to_ton (0.667),dann,MLP,-0.0072,0.0000,0.3577,0.0001,0.5,0.4968,—
+cic_to_ton (0.667),sinkhorn_ot,Random Forest,+0.0000,0.0000,0.5336,0.0000,0.0,0.4866,—
+cic_to_ton (0.667),sinkhorn_ot,XGBoost,+0.0000,0.0000,0.5052,0.0000,0.0,0.4978,—
+cic_to_ton (0.667),sinkhorn_ot,LightGBM,+0.1425,0.1262,0.5013,0.0026,366.8,0.4676,—
+cic_to_ton (0.667),sinkhorn_ot,CatBoost,+0.0475,0.0421,0.3211,0.0008,122.2,0.4758,—
+cic_to_ton (0.667),sinkhorn_ot,SVM (RBF+Platt),-0.1439,0.2029,0.3131,0.2569,1993.9,0.4266,—
+cic_to_ton (0.667),sinkhorn_ot,MLP,-0.3230,0.4066,0.3654,0.7660,6083.5,0.5355,—
+cic_to_ton (0.667),psri_gated,Random Forest,+0.0000,0.0000,0.5782,0.0000,0.0,0.0000,abstain
+cic_to_ton (0.667),psri_gated,XGBoost,+0.0000,0.0000,0.5327,0.0000,0.0,0.0000,abstain
+cic_to_ton (0.667),psri_gated,LightGBM,+0.0000,0.0000,0.5886,0.0000,0.0,0.0000,abstain
+cic_to_ton (0.667),psri_gated,CatBoost,+0.0000,0.0000,0.4214,0.0000,0.0,0.0000,abstain
+cic_to_ton (0.667),psri_gated,SVM (RBF+Platt),+0.0000,0.0000,0.3338,0.0000,0.0,0.0000,abstain
+cic_to_ton (0.667),psri_gated,MLP,+0.0000,0.0000,0.3552,0.0000,0.0,0.0000,abstain
+cic_to_ton (0.667),mmd_gated,Random Forest,+0.1696,0.4526,0.5964,0.4694,5242.2,0.2829,coral+Q (MMD>=0.35)
+cic_to_ton (0.667),mmd_gated,XGBoost,+0.0319,0.6570,0.4640,0.9264,9343.4,0.4997,coral+Q (MMD>=0.35)
+cic_to_ton (0.667),mmd_gated,LightGBM,+0.1192,0.6693,0.5115,0.8621,8991.5,0.4999,coral+Q (MMD>=0.35)
+cic_to_ton (0.667),mmd_gated,CatBoost,-0.3597,0.3755,0.3916,0.7638,5869.0,0.4235,coral+Q (MMD>=0.35)
+cic_to_ton (0.667),mmd_gated,SVM (RBF+Platt),-0.4917,0.2672,0.3395,0.7633,5176.2,0.4920,coral+Q (MMD>=0.35)
+cic_to_ton (0.667),mmd_gated,MLP,-0.4606,0.2947,0.3736,0.7664,5370.2,0.2969,coral+Q (MMD>=0.35)
+dos_cic_to_unsw (0.500),none,Random Forest,-0.0146,0.0005,0.3541,0.0011,8.5,0.3276,—
+dos_cic_to_unsw (0.500),none,XGBoost,-0.0457,0.0014,0.7283,0.0148,100.9,0.3392,—
+dos_cic_to_unsw (0.500),none,LightGBM,-0.0002,0.0017,0.7216,0.0009,8.6,0.3305,—
+dos_cic_to_unsw (0.500),none,CatBoost,+0.0032,0.0013,0.5364,0.0005,5.5,0.3353,—
+dos_cic_to_unsw (0.500),none,SVM (RBF+Platt),-0.0542,0.0712,0.3900,0.0695,603.3,0.3625,—
+dos_cic_to_unsw (0.500),none,MLP,-0.0464,0.0711,0.4276,0.0651,572.8,0.3680,—
+dos_cic_to_unsw (0.500),standard,Random Forest,-0.0147,0.0005,0.3538,0.0012,8.6,0.3276,—
+dos_cic_to_unsw (0.500),standard,XGBoost,-0.0457,0.0014,0.7283,0.0148,100.9,0.3392,—
+dos_cic_to_unsw (0.500),standard,LightGBM,-0.0006,0.0019,0.6861,0.0010,9.8,0.3323,—
+dos_cic_to_unsw (0.500),standard,CatBoost,+0.0030,0.0014,0.5612,0.0005,5.9,0.3363,—
+dos_cic_to_unsw (0.500),standard,SVM (RBF+Platt),-0.0542,0.0712,0.3900,0.0695,603.3,0.3625,—
+dos_cic_to_unsw (0.500),standard,MLP,-0.0464,0.0711,0.4276,0.0651,572.8,0.3680,—
+dos_cic_to_unsw (0.500),robust,Random Forest,-0.0146,0.0005,0.3542,0.0011,8.5,0.3277,—
+dos_cic_to_unsw (0.500),robust,XGBoost,-0.0457,0.0014,0.7283,0.0148,100.9,0.3392,—
+dos_cic_to_unsw (0.500),robust,LightGBM,-0.0010,0.0019,0.6918,0.0010,9.9,0.3325,—
+dos_cic_to_unsw (0.500),robust,CatBoost,+0.0032,0.0013,0.5363,0.0005,5.5,0.3353,—
+dos_cic_to_unsw (0.500),robust,SVM (RBF+Platt),+0.0179,0.4960,0.4045,0.9431,9459.8,0.1993,—
+dos_cic_to_unsw (0.500),robust,MLP,-0.0110,0.0183,0.6999,0.0117,109.7,0.3333,—
+dos_cic_to_unsw (0.500),quantile,Random Forest,-0.2585,0.1744,0.3252,0.4425,3550.1,0.5404,—
+dos_cic_to_unsw (0.500),quantile,XGBoost,-0.3040,0.1677,0.3229,0.4975,3925.2,0.5786,—
+dos_cic_to_unsw (0.500),quantile,LightGBM,-0.3079,0.1675,0.3476,0.5028,3962.9,0.5892,—
+dos_cic_to_unsw (0.500),quantile,CatBoost,-0.2784,0.1706,0.2381,0.4650,3699.5,0.5717,—
+dos_cic_to_unsw (0.500),quantile,SVM (RBF+Platt),-0.3024,0.1770,0.2921,0.5115,4064.4,0.6060,—
+dos_cic_to_unsw (0.500),quantile,MLP,-0.3146,0.1823,0.3405,0.5383,4282.8,0.5914,—
+dos_cic_to_unsw (0.500),coral,Random Forest,-0.0544,0.0065,0.4549,0.0175,127.9,0.2721,—
+dos_cic_to_unsw (0.500),coral+q_thresh,Random Forest,+0.2232,0.5457,0.4549,0.6834,7513.4,0.2721,val-rank cutoff on target_adapt
+dos_cic_to_unsw (0.500),coral,XGBoost,-0.0691,0.0495,0.3534,0.0609,501.4,0.3486,—
+dos_cic_to_unsw (0.500),coral+q_thresh,XGBoost,-0.3277,0.2178,0.3534,0.6217,5058.4,0.3486,val-rank cutoff on target_adapt
+dos_cic_to_unsw (0.500),coral,LightGBM,-0.0221,0.0125,0.4264,0.0113,96.6,0.3296,—
+dos_cic_to_unsw (0.500),coral+q_thresh,LightGBM,+0.1055,0.4775,0.4264,0.6248,6573.9,0.3296,val-rank cutoff on target_adapt
+dos_cic_to_unsw (0.500),coral,CatBoost,-0.0725,0.0143,0.4160,0.0329,244.5,0.3503,—
+dos_cic_to_unsw (0.500),coral+q_thresh,CatBoost,+0.1274,0.4845,0.4160,0.6040,6443.4,0.3503,val-rank cutoff on target_adapt
+dos_cic_to_unsw (0.500),coral,SVM (RBF+Platt),-0.2686,0.0589,0.4893,0.2742,1984.5,0.4740,—
+dos_cic_to_unsw (0.500),coral+q_thresh,SVM (RBF+Platt),+0.0272,0.4175,0.4893,0.4972,5068.5,0.4740,val-rank cutoff on target_adapt
+dos_cic_to_unsw (0.500),coral,MLP,-0.2642,0.0932,0.3753,0.3193,2396.0,0.4793,—
+dos_cic_to_unsw (0.500),coral+q_thresh,MLP,-0.3535,0.2126,0.3753,0.6500,5251.7,0.4793,val-rank cutoff on target_adapt
+dos_cic_to_unsw (0.500),dann,MLP,-0.2776,0.0836,0.3347,0.3231,2393.2,0.5112,—
+dos_cic_to_unsw (0.500),sinkhorn_ot,Random Forest,+0.1083,0.3705,0.5284,0.3083,3496.3,0.3004,—
+dos_cic_to_unsw (0.500),sinkhorn_ot,XGBoost,-0.1115,0.2068,0.3797,0.2862,2505.8,0.4006,—
+dos_cic_to_unsw (0.500),sinkhorn_ot,LightGBM,-0.0654,0.2078,0.4098,0.2248,2059.1,0.3665,—
+dos_cic_to_unsw (0.500),sinkhorn_ot,CatBoost,-0.1970,0.1838,0.3855,0.3704,3052.1,0.4372,—
+dos_cic_to_unsw (0.500),sinkhorn_ot,SVM (RBF+Platt),-0.2885,0.1582,0.4757,0.4584,3605.0,0.4803,—
+dos_cic_to_unsw (0.500),sinkhorn_ot,MLP,-0.3042,0.1613,0.4307,0.4867,3821.4,0.5282,—
+dos_cic_to_unsw (0.500),psri_gated,Random Forest,+0.2232,0.5457,0.4549,0.6834,7513.4,0.2721,coral+Q
+dos_cic_to_unsw (0.500),psri_gated,XGBoost,-0.3277,0.2178,0.3534,0.6217,5058.4,0.3486,coral+Q
+dos_cic_to_unsw (0.500),psri_gated,LightGBM,+0.1055,0.4775,0.4264,0.6248,6573.9,0.3296,coral+Q
+dos_cic_to_unsw (0.500),psri_gated,CatBoost,+0.1274,0.4845,0.4160,0.6040,6443.4,0.3503,coral+Q
+dos_cic_to_unsw (0.500),psri_gated,SVM (RBF+Platt),+0.0272,0.4175,0.4893,0.4972,5068.5,0.4740,coral+Q
+dos_cic_to_unsw (0.500),psri_gated,MLP,-0.3535,0.2126,0.3753,0.6500,5251.7,0.4793,coral+Q
+dos_cic_to_unsw (0.500),mmd_gated,Random Forest,-0.0146,0.0005,0.3541,0.0011,8.5,0.3276,none (MMD<0.35)
+dos_cic_to_unsw (0.500),mmd_gated,XGBoost,-0.0457,0.0014,0.7283,0.0148,100.9,0.3392,none (MMD<0.35)
+dos_cic_to_unsw (0.500),mmd_gated,LightGBM,-0.0002,0.0017,0.7216,0.0009,8.6,0.3305,none (MMD<0.35)
+dos_cic_to_unsw (0.500),mmd_gated,CatBoost,+0.0032,0.0013,0.5364,0.0005,5.5,0.3353,none (MMD<0.35)
+dos_cic_to_unsw (0.500),mmd_gated,SVM (RBF+Platt),-0.0542,0.0712,0.3900,0.0695,603.3,0.3625,none (MMD<0.35)
+dos_cic_to_unsw (0.500),mmd_gated,MLP,-0.0464,0.0711,0.4276,0.0651,572.8,0.3680,none (MMD<0.35)
+cic17_to_hikari21 (0.500),none,Random Forest,-0.2394,0.0000,0.3657,0.1543,1028.4,0.4373,—
+cic17_to_hikari21 (0.500),none,XGBoost,-0.2400,0.0000,0.5274,0.1549,1032.7,0.4340,—
+cic17_to_hikari21 (0.500),none,LightGBM,-0.2394,0.0000,0.2776,0.1543,1028.7,0.4341,—
+cic17_to_hikari21 (0.500),none,CatBoost,-0.2394,0.0000,0.5682,0.1543,1028.4,0.4421,—
+cic17_to_hikari21 (0.500),none,SVM (RBF+Platt),-0.2461,0.0000,0.2023,0.1621,1080.6,0.4394,—
+cic17_to_hikari21 (0.500),none,MLP,-0.2513,0.0000,0.1592,0.1682,1121.4,0.4580,—
+cic17_to_hikari21 (0.500),standard,Random Forest,-0.2394,0.0000,0.3658,0.1543,1028.4,0.4373,—
+cic17_to_hikari21 (0.500),standard,XGBoost,-0.2400,0.0000,0.5274,0.1549,1032.7,0.4340,—
+cic17_to_hikari21 (0.500),standard,LightGBM,-0.2394,0.0000,0.1700,0.1543,1028.7,0.4359,—
+cic17_to_hikari21 (0.500),standard,CatBoost,-0.2394,0.0000,0.5683,0.1543,1028.6,0.4401,—
+cic17_to_hikari21 (0.500),standard,SVM (RBF+Platt),-0.2461,0.0000,0.2023,0.1621,1080.6,0.4394,—
+cic17_to_hikari21 (0.500),standard,MLP,-0.2513,0.0000,0.1592,0.1682,1121.4,0.4580,—
+cic17_to_hikari21 (0.500),robust,Random Forest,-0.2394,0.0000,0.3658,0.1543,1028.4,0.4373,—
+cic17_to_hikari21 (0.500),robust,XGBoost,-0.2400,0.0000,0.5274,0.1549,1032.7,0.4340,—
+cic17_to_hikari21 (0.500),robust,LightGBM,-0.2394,0.0000,0.3298,0.1543,1028.5,0.4358,—
+cic17_to_hikari21 (0.500),robust,CatBoost,-0.2394,0.0000,0.5682,0.1543,1028.4,0.4421,—
+cic17_to_hikari21 (0.500),robust,SVM (RBF+Platt),-0.4247,0.0000,0.2336,0.3976,2650.9,0.5768,—
+cic17_to_hikari21 (0.500),robust,MLP,-0.2914,0.0000,0.2290,0.2178,1451.8,0.4771,—
+cic17_to_hikari21 (0.500),quantile,Random Forest,-0.2437,0.0004,0.2444,0.1597,1065.7,0.4079,—
+cic17_to_hikari21 (0.500),quantile,XGBoost,-0.5606,0.0444,0.1734,0.6430,4459.4,0.7314,—
+cic17_to_hikari21 (0.500),quantile,LightGBM,-0.5821,0.0233,0.1582,0.6391,4350.0,0.7448,—
+cic17_to_hikari21 (0.500),quantile,CatBoost,-0.5093,0.0087,0.1325,0.5247,3529.3,0.6219,—
+cic17_to_hikari21 (0.500),quantile,SVM (RBF+Platt),-0.2443,0.0000,0.1951,0.1600,1066.6,0.4369,—
+cic17_to_hikari21 (0.500),quantile,MLP,-0.4668,0.0000,0.2033,0.4537,3024.6,0.5776,—
+cic17_to_hikari21 (0.500),coral,Random Forest,+0.0000,0.0000,0.4938,0.0000,0.0,0.3332,—
+cic17_to_hikari21 (0.500),coral+q_thresh,Random Forest,+0.0000,0.5000,0.4938,1.0000,10000.0,0.3332,val-rank cutoff on target_adapt
+cic17_to_hikari21 (0.500),coral,XGBoost,+0.0000,0.0000,0.1487,0.0000,0.0,0.3327,—
+cic17_to_hikari21 (0.500),coral+q_thresh,XGBoost,-0.5367,0.1378,0.1487,0.7798,5924.6,0.3327,val-rank cutoff on target_adapt
+cic17_to_hikari21 (0.500),coral,LightGBM,+0.0000,0.0000,0.1546,0.0000,0.0,0.3333,—
+cic17_to_hikari21 (0.500),coral+q_thresh,LightGBM,-0.6224,0.0584,0.1546,0.7342,5143.2,0.3333,val-rank cutoff on target_adapt
+cic17_to_hikari21 (0.500),coral,CatBoost,+0.0000,0.0000,0.1297,0.0000,0.0,0.3315,—
+cic17_to_hikari21 (0.500),coral+q_thresh,CatBoost,-0.6624,0.0274,0.1297,0.7369,5027.3,0.3315,val-rank cutoff on target_adapt
+cic17_to_hikari21 (0.500),coral,SVM (RBF+Platt),-0.6319,0.0000,0.1037,0.6660,4440.2,0.7777,—
+cic17_to_hikari21 (0.500),coral+q_thresh,SVM (RBF+Platt),-0.6858,0.0172,0.1037,0.7490,5065.6,0.7777,val-rank cutoff on target_adapt
+cic17_to_hikari21 (0.500),coral,MLP,-0.6497,0.0000,0.1660,0.6866,4577.4,0.7031,—
+cic17_to_hikari21 (0.500),coral+q_thresh,MLP,-0.6321,0.0537,0.1660,0.7385,5151.5,0.7031,val-rank cutoff on target_adapt
+cic17_to_hikari21 (0.500),dann,MLP,-0.6090,0.0000,0.1693,0.6388,4258.7,0.7338,—
+cic17_to_hikari21 (0.500),sinkhorn_ot,Random Forest,-0.5152,0.0000,0.2038,0.5202,3467.8,0.5538,—
+cic17_to_hikari21 (0.500),sinkhorn_ot,XGBoost,-0.5363,0.0000,0.1643,0.5474,3649.6,0.6919,—
+cic17_to_hikari21 (0.500),sinkhorn_ot,LightGBM,-0.5256,0.0000,0.1583,0.5337,3557.9,0.6798,—
+cic17_to_hikari21 (0.500),sinkhorn_ot,CatBoost,-0.5342,0.0000,0.1427,0.5447,3631.1,0.6741,—
+cic17_to_hikari21 (0.500),sinkhorn_ot,SVM (RBF+Platt),-0.6321,0.0000,0.1135,0.6663,4441.9,0.7703,—
+cic17_to_hikari21 (0.500),sinkhorn_ot,MLP,-0.6469,0.0000,0.1743,0.6832,4554.9,0.6959,—
+cic17_to_hikari21 (0.500),psri_gated,Random Forest,+0.0000,0.5000,0.4938,1.0000,10000.0,0.3332,coral+Q
+cic17_to_hikari21 (0.500),psri_gated,XGBoost,-0.5367,0.1378,0.1487,0.7798,5924.6,0.3327,coral+Q
+cic17_to_hikari21 (0.500),psri_gated,LightGBM,-0.6224,0.0584,0.1546,0.7342,5143.2,0.3333,coral+Q
+cic17_to_hikari21 (0.500),psri_gated,CatBoost,-0.6624,0.0274,0.1297,0.7369,5027.3,0.3315,coral+Q
+cic17_to_hikari21 (0.500),psri_gated,SVM (RBF+Platt),-0.6858,0.0172,0.1037,0.7490,5065.6,0.7777,coral+Q
+cic17_to_hikari21 (0.500),psri_gated,MLP,-0.6321,0.0537,0.1660,0.7385,5151.5,0.7031,coral+Q
+cic17_to_hikari21 (0.500),mmd_gated,Random Forest,+0.0000,0.5000,0.4938,1.0000,10000.0,0.3332,coral+Q (MMD>=0.35)
+cic17_to_hikari21 (0.500),mmd_gated,XGBoost,-0.5367,0.1378,0.1487,0.7798,5924.6,0.3327,coral+Q (MMD>=0.35)
+cic17_to_hikari21 (0.500),mmd_gated,LightGBM,-0.6224,0.0584,0.1546,0.7342,5143.2,0.3333,coral+Q (MMD>=0.35)
+cic17_to_hikari21 (0.500),mmd_gated,CatBoost,-0.6624,0.0274,0.1297,0.7369,5027.3,0.3315,coral+Q (MMD>=0.35)
+cic17_to_hikari21 (0.500),mmd_gated,SVM (RBF+Platt),-0.6858,0.0172,0.1037,0.7490,5065.6,0.7777,coral+Q (MMD>=0.35)
+cic17_to_hikari21 (0.500),mmd_gated,MLP,-0.6321,0.0537,0.1660,0.7385,5151.5,0.7031,coral+Q (MMD>=0.35)
+unsw_to_hikari21 (0.500),none,Random Forest,-0.1841,0.0133,0.2309,0.1128,779.5,0.4149,—
+unsw_to_hikari21 (0.500),none,XGBoost,-0.2890,0.0007,0.1450,0.2159,1440.9,0.4346,—
+unsw_to_hikari21 (0.500),none,LightGBM,-0.2303,0.0016,0.1320,0.1479,989.2,0.4406,—
+unsw_to_hikari21 (0.500),none,CatBoost,-0.3007,0.0035,0.1332,0.2350,1575.0,0.4545,—
+unsw_to_hikari21 (0.500),none,SVM (RBF+Platt),-0.5566,0.0021,0.0899,0.5770,3854.1,0.6561,—
+unsw_to_hikari21 (0.500),none,MLP,-0.3664,0.0035,0.1237,0.3280,2194.9,0.5322,—
+unsw_to_hikari21 (0.500),standard,Random Forest,-0.2014,0.0104,0.2230,0.1282,876.2,0.4143,—
+unsw_to_hikari21 (0.500),standard,XGBoost,-0.2901,0.0009,0.1441,0.2176,1452.7,0.4357,—
+unsw_to_hikari21 (0.500),standard,LightGBM,-0.1822,0.0188,0.1493,0.1179,825.4,0.4260,—
+unsw_to_hikari21 (0.500),standard,CatBoost,-0.3013,0.0030,0.1373,0.2350,1573.6,0.4578,—
+unsw_to_hikari21 (0.500),standard,SVM (RBF+Platt),-0.5566,0.0021,0.0899,0.5770,3854.1,0.6561,—
+unsw_to_hikari21 (0.500),standard,MLP,-0.3664,0.0035,0.1237,0.3280,2194.9,0.5322,—
+unsw_to_hikari21 (0.500),robust,Random Forest,-0.2023,0.0116,0.2107,0.1312,898.6,0.4229,—
+unsw_to_hikari21 (0.500),robust,XGBoost,-0.2890,0.0007,0.1450,0.2159,1440.9,0.4346,—
+unsw_to_hikari21 (0.500),robust,LightGBM,-0.1992,0.0018,0.1399,0.1134,759.3,0.4130,—
+unsw_to_hikari21 (0.500),robust,CatBoost,-0.3002,0.0035,0.1332,0.2342,1570.2,0.4542,—
+unsw_to_hikari21 (0.500),robust,SVM (RBF+Platt),-0.5571,0.0044,0.1096,0.5809,3888.3,0.6079,—
+unsw_to_hikari21 (0.500),robust,MLP,-0.2772,0.0059,0.1261,0.2089,1406.5,0.4747,—
+unsw_to_hikari21 (0.500),quantile,Random Forest,-0.0147,0.1312,0.3333,0.0926,895.7,0.3239,—
+unsw_to_hikari21 (0.500),quantile,XGBoost,-0.0397,0.1248,0.2981,0.1057,973.5,0.3194,—
+unsw_to_hikari21 (0.500),quantile,LightGBM,-0.1300,0.1706,0.2722,0.2543,2164.6,0.4136,—
+unsw_to_hikari21 (0.500),quantile,CatBoost,-0.0526,0.1563,0.2712,0.1491,1360.5,0.3530,—
+unsw_to_hikari21 (0.500),quantile,SVM (RBF+Platt),-0.1112,0.0000,0.1886,0.0362,241.1,0.3424,—
+unsw_to_hikari21 (0.500),quantile,MLP,-0.1168,0.0000,0.3893,0.0399,265.7,0.3502,—
+unsw_to_hikari21 (0.500),coral,Random Forest,-0.0071,0.0000,0.1626,0.0002,1.0,0.4432,—
+unsw_to_hikari21 (0.500),coral+q_thresh,Random Forest,-0.5146,0.0000,0.1626,0.5194,3462.8,0.4432,val-rank cutoff on target_adapt
+unsw_to_hikari21 (0.500),coral,XGBoost,-0.0008,0.0000,0.1613,0.0000,0.1,0.3311,—
+unsw_to_hikari21 (0.500),coral+q_thresh,XGBoost,-0.5483,0.0005,0.1613,0.5639,3761.3,0.3311,val-rank cutoff on target_adapt
+unsw_to_hikari21 (0.500),coral,LightGBM,-0.0050,0.0000,0.2007,0.0001,0.6,0.3305,—
+unsw_to_hikari21 (0.500),coral+q_thresh,LightGBM,-0.5219,0.0005,0.2007,0.5297,3532.8,0.3305,val-rank cutoff on target_adapt
+unsw_to_hikari21 (0.500),coral,CatBoost,-0.0038,0.0000,0.1177,0.0000,0.3,0.3260,—
+unsw_to_hikari21 (0.500),coral+q_thresh,CatBoost,-0.5162,0.0003,0.1177,0.5219,3480.2,0.3260,val-rank cutoff on target_adapt
+unsw_to_hikari21 (0.500),coral,SVM (RBF+Platt),-0.5159,0.0000,0.0892,0.5210,3473.6,0.5995,—
+unsw_to_hikari21 (0.500),coral+q_thresh,SVM (RBF+Platt),-0.5835,0.0000,0.0892,0.6077,4051.4,0.5995,val-rank cutoff on target_adapt
+unsw_to_hikari21 (0.500),coral,MLP,-0.3062,0.0000,0.1432,0.3050,2033.2,0.4993,—
+unsw_to_hikari21 (0.500),coral+q_thresh,MLP,-0.5748,0.0000,0.1432,0.5966,3977.4,0.4993,val-rank cutoff on target_adapt
+unsw_to_hikari21 (0.500),dann,MLP,-0.5499,0.0000,0.1353,0.5652,3768.3,0.6103,—
+unsw_to_hikari21 (0.500),sinkhorn_ot,Random Forest,+0.0946,0.1385,0.4433,0.0310,489.5,0.2293,—
+unsw_to_hikari21 (0.500),sinkhorn_ot,XGBoost,+0.0661,0.2232,0.5865,0.1027,1242.2,0.2288,—
+unsw_to_hikari21 (0.500),sinkhorn_ot,LightGBM,+0.2165,0.3799,0.7144,0.1276,1890.9,0.1860,—
+unsw_to_hikari21 (0.500),sinkhorn_ot,CatBoost,-0.0777,0.2686,0.4881,0.3475,3207.3,0.3113,—
+unsw_to_hikari21 (0.500),sinkhorn_ot,SVM (RBF+Platt),-0.6406,0.0000,0.1065,0.6761,4507.4,0.5895,—
+unsw_to_hikari21 (0.500),sinkhorn_ot,MLP,-0.6062,0.0000,0.1444,0.6306,4203.9,0.5769,—
+unsw_to_hikari21 (0.500),psri_gated,Random Forest,-0.5146,0.0000,0.1626,0.5194,3462.8,0.4432,coral+Q
+unsw_to_hikari21 (0.500),psri_gated,XGBoost,-0.5483,0.0005,0.1613,0.5639,3761.3,0.3311,coral+Q
+unsw_to_hikari21 (0.500),psri_gated,LightGBM,-0.5219,0.0005,0.2007,0.5297,3532.8,0.3305,coral+Q
+unsw_to_hikari21 (0.500),psri_gated,CatBoost,-0.5162,0.0003,0.1177,0.5219,3480.2,0.3260,coral+Q
+unsw_to_hikari21 (0.500),psri_gated,SVM (RBF+Platt),-0.5835,0.0000,0.0892,0.6077,4051.4,0.5995,coral+Q
+unsw_to_hikari21 (0.500),psri_gated,MLP,-0.5748,0.0000,0.1432,0.5966,3977.4,0.4993,coral+Q
+unsw_to_hikari21 (0.500),mmd_gated,Random Forest,-0.1841,0.0133,0.2309,0.1128,779.5,0.4149,none (MMD<0.35)
+unsw_to_hikari21 (0.500),mmd_gated,XGBoost,-0.2890,0.0007,0.1450,0.2159,1440.9,0.4346,none (MMD<0.35)
+unsw_to_hikari21 (0.500),mmd_gated,LightGBM,-0.2303,0.0016,0.1320,0.1479,989.2,0.4406,none (MMD<0.35)
+unsw_to_hikari21 (0.500),mmd_gated,CatBoost,-0.3007,0.0035,0.1332,0.2350,1575.0,0.4545,none (MMD<0.35)
+unsw_to_hikari21 (0.500),mmd_gated,SVM (RBF+Platt),-0.5566,0.0021,0.0899,0.5770,3854.1,0.6561,none (MMD<0.35)
+unsw_to_hikari21 (0.500),mmd_gated,MLP,-0.3664,0.0035,0.1237,0.3280,2194.9,0.5322,none (MMD<0.35)
+hikari_21_to_22_longitudinal (0.111),none,Random Forest,+0.5150,0.4983,0.8065,0.0067,280.2,0.0310,—
+hikari_21_to_22_longitudinal (0.111),none,XGBoost,+0.5597,0.5547,0.8509,0.0080,331.0,0.0322,—
+hikari_21_to_22_longitudinal (0.111),none,LightGBM,+0.5574,0.5544,0.8420,0.0085,337.5,0.0320,—
+hikari_21_to_22_longitudinal (0.111),none,CatBoost,+0.5107,0.5112,0.8435,0.0106,337.8,0.0331,—
+hikari_21_to_22_longitudinal (0.111),none,SVM (RBF+Platt),+0.3506,0.3691,0.7250,0.1138,1447.2,0.1519,—
+hikari_21_to_22_longitudinal (0.111),none,MLP,+0.4316,0.4570,0.8443,0.0700,1025.1,0.1056,—
+hikari_21_to_22_longitudinal (0.111),standard,Random Forest,+0.5117,0.4948,0.8069,0.0068,278.8,0.0304,—
+hikari_21_to_22_longitudinal (0.111),standard,XGBoost,+0.5597,0.5547,0.8509,0.0080,331.0,0.0322,—
+hikari_21_to_22_longitudinal (0.111),standard,LightGBM,+0.5996,0.5963,0.8435,0.0074,349.5,0.0307,—
+hikari_21_to_22_longitudinal (0.111),standard,CatBoost,+0.4856,0.4830,0.8435,0.0103,316.6,0.0331,—
+hikari_21_to_22_longitudinal (0.111),standard,SVM (RBF+Platt),+0.3506,0.3691,0.7250,0.1138,1447.2,0.1519,—
+hikari_21_to_22_longitudinal (0.111),standard,MLP,+0.4316,0.4570,0.8443,0.0700,1025.1,0.1056,—
+hikari_21_to_22_longitudinal (0.111),robust,Random Forest,+0.5202,0.5042,0.8065,0.0067,283.9,0.0311,—
+hikari_21_to_22_longitudinal (0.111),robust,XGBoost,+0.5597,0.5547,0.8509,0.0080,331.0,0.0322,—
+hikari_21_to_22_longitudinal (0.111),robust,LightGBM,+0.5759,0.5721,0.8438,0.0079,340.5,0.0322,—
+hikari_21_to_22_longitudinal (0.111),robust,CatBoost,+0.5107,0.5112,0.8435,0.0106,337.8,0.0331,—
+hikari_21_to_22_longitudinal (0.111),robust,SVM (RBF+Platt),+0.0742,0.1396,0.7149,0.0912,967.3,0.2177,—
+hikari_21_to_22_longitudinal (0.111),robust,MLP,+0.4324,0.4546,0.8241,0.0752,1089.1,0.1076,—
+hikari_21_to_22_longitudinal (0.111),quantile,Random Forest,-0.0433,0.0016,0.7603,0.0370,348.4,0.0739,—
+hikari_21_to_22_longitudinal (0.111),quantile,XGBoost,+0.1632,0.2144,0.7967,0.1155,1294.4,0.1192,—
+hikari_21_to_22_longitudinal (0.111),quantile,LightGBM,+0.1505,0.2051,0.7712,0.1350,1483.4,0.1374,—
+hikari_21_to_22_longitudinal (0.111),quantile,CatBoost,+0.1269,0.1879,0.7674,0.1058,1158.3,0.1075,—
+hikari_21_to_22_longitudinal (0.111),quantile,SVM (RBF+Platt),-0.0771,0.0317,0.7133,0.1931,1855.6,0.1905,—
+hikari_21_to_22_longitudinal (0.111),quantile,MLP,-0.0563,0.0448,0.7330,0.1885,1832.9,0.1737,—
+hikari_21_to_22_longitudinal (0.111),coral,Random Forest,+0.0200,0.0641,0.4940,0.0365,374.0,0.1133,—
+hikari_21_to_22_longitudinal (0.111),coral+q_thresh,Random Forest,+0.0303,0.1201,0.4940,0.3973,4009.2,0.1133,val-rank cutoff on target_adapt
+hikari_21_to_22_longitudinal (0.111),coral,XGBoost,-0.0811,0.0316,0.5378,0.2058,1976.8,0.2086,—
+hikari_21_to_22_longitudinal (0.111),coral+q_thresh,XGBoost,+0.0565,0.1314,0.5378,0.3528,3595.9,0.2086,val-rank cutoff on target_adapt
+hikari_21_to_22_longitudinal (0.111),coral,LightGBM,-0.0425,0.0452,0.5042,0.1334,1295.4,0.1819,—
+hikari_21_to_22_longitudinal (0.111),coral+q_thresh,LightGBM,+0.0898,0.1501,0.5042,0.3539,3646.8,0.1819,val-rank cutoff on target_adapt
+hikari_21_to_22_longitudinal (0.111),coral,CatBoost,-0.0984,0.0274,0.4100,0.2457,2352.0,0.2328,—
+hikari_21_to_22_longitudinal (0.111),coral+q_thresh,CatBoost,-0.0299,0.0957,0.4100,0.4857,4819.5,0.2328,val-rank cutoff on target_adapt
+hikari_21_to_22_longitudinal (0.111),coral,SVM (RBF+Platt),+0.0587,0.1323,0.4227,0.3945,4017.2,0.4196,—
+hikari_21_to_22_longitudinal (0.111),coral+q_thresh,SVM (RBF+Platt),-0.0111,0.0938,0.4227,0.3333,3320.0,0.4196,val-rank cutoff on target_adapt
+hikari_21_to_22_longitudinal (0.111),coral,MLP,+0.0049,0.1008,0.4685,0.3162,3169.1,0.2981,—
+hikari_21_to_22_longitudinal (0.111),coral+q_thresh,MLP,+0.0386,0.1222,0.4685,0.3546,3592.8,0.2981,val-rank cutoff on target_adapt
+hikari_21_to_22_longitudinal (0.111),dann,MLP,+0.0607,0.1346,0.5168,0.2932,3002.0,0.2834,—
+hikari_21_to_22_longitudinal (0.111),sinkhorn_ot,Random Forest,+0.1581,0.1741,0.6822,0.0189,255.5,0.0984,—
+hikari_21_to_22_longitudinal (0.111),sinkhorn_ot,XGBoost,+0.1188,0.1549,0.7091,0.0316,371.1,0.0570,—
+hikari_21_to_22_longitudinal (0.111),sinkhorn_ot,LightGBM,+0.1758,0.2192,0.7547,0.0404,499.0,0.0765,—
+hikari_21_to_22_longitudinal (0.111),sinkhorn_ot,CatBoost,+0.1663,0.2071,0.7640,0.0385,469.9,0.0564,—
+hikari_21_to_22_longitudinal (0.111),sinkhorn_ot,SVM (RBF+Platt),+0.3610,0.3536,0.8545,0.1643,2004.7,0.2700,—
+hikari_21_to_22_longitudinal (0.111),sinkhorn_ot,MLP,+0.3961,0.3963,0.8730,0.1288,1655.8,0.1923,—
+hikari_21_to_22_longitudinal (0.111),psri_gated,Random Forest,+0.0303,0.1201,0.4940,0.3973,4009.2,0.1133,coral+Q
+hikari_21_to_22_longitudinal (0.111),psri_gated,XGBoost,+0.0565,0.1314,0.5378,0.3528,3595.9,0.2086,coral+Q
+hikari_21_to_22_longitudinal (0.111),psri_gated,LightGBM,+0.0898,0.1501,0.5042,0.3539,3646.8,0.1819,coral+Q
+hikari_21_to_22_longitudinal (0.111),psri_gated,CatBoost,-0.0299,0.0957,0.4100,0.4857,4819.5,0.2328,coral+Q
+hikari_21_to_22_longitudinal (0.111),psri_gated,SVM (RBF+Platt),-0.0111,0.0938,0.4227,0.3333,3320.0,0.4196,coral+Q
+hikari_21_to_22_longitudinal (0.111),psri_gated,MLP,+0.0386,0.1222,0.4685,0.3546,3592.8,0.2981,coral+Q
+hikari_21_to_22_longitudinal (0.111),mmd_gated,Random Forest,+0.5150,0.4983,0.8065,0.0067,280.2,0.0310,none (MMD<0.35)
+hikari_21_to_22_longitudinal (0.111),mmd_gated,XGBoost,+0.5597,0.5547,0.8509,0.0080,331.0,0.0322,none (MMD<0.35)
+hikari_21_to_22_longitudinal (0.111),mmd_gated,LightGBM,+0.5574,0.5544,0.8420,0.0085,337.5,0.0320,none (MMD<0.35)
+hikari_21_to_22_longitudinal (0.111),mmd_gated,CatBoost,+0.5107,0.5112,0.8435,0.0106,337.8,0.0331,none (MMD<0.35)
+hikari_21_to_22_longitudinal (0.111),mmd_gated,SVM (RBF+Platt),+0.3506,0.3691,0.7250,0.1138,1447.2,0.1519,none (MMD<0.35)
+hikari_21_to_22_longitudinal (0.111),mmd_gated,MLP,+0.4316,0.4570,0.8443,0.0700,1025.1,0.1056,none (MMD<0.35)

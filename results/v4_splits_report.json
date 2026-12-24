@@ -1,0 +1,1079 @@
+{
+  "time_wise": {
+    "train": {
+      "total": 12000,
+      "recon_or_attack": 5000,
+      "benign": 7000,
+      "prevalence": 0.4167,
+      "dup_pct_11": 33.57,
+      "cluster_stats": {
+        "n_clusters": 15,
+        "n_flows": 12000,
+        "kish_n_eff": 4.16,
+        "herfindahl_index": 0.2402,
+        "top_cluster_share": 0.4562
+      }
+    },
+    "val": {
+      "total": 3000,
+      "recon_or_attack": 1000,
+      "benign": 2000,
+      "prevalence": 0.3333,
+      "dup_pct_11": 25.6,
+      "cluster_stats": {
+        "n_clusters": 15,
+        "n_flows": 3000,
+        "kish_n_eff": 5.05,
+        "herfindahl_index": 0.1981,
+        "top_cluster_share": 0.397
+      }
+    },
+    "test": {
+      "total": 447610,
+      "recon_or_attack": 159066,
+      "benign": 288544,
+      "prevalence": 0.3554,
+      "dup_pct_11": 39.38,
+      "cluster_stats": {
+        "n_clusters": 27,
+        "n_flows": 447610,
+        "kish_n_eff": 5.93,
+        "herfindahl_index": 0.1686,
+        "top_cluster_share": 0.3557
+      }
+    },
+    "temporal_gap_hours": 15.93,
+    "ip_overlap_tr_te": 15
+  },
+  "time_wise_ip_disjoint": {
+    "train": {
+      "total": 12000,
+      "recon_or_attack": 5000,
+      "benign": 7000,
+      "prevalence": 0.4167,
+      "dup_pct_11": 33.83,
+      "cluster_stats": {
+        "n_clusters": 8,
+        "n_flows": 12000,
+        "kish_n_eff": 3.28,
+        "herfindahl_index": 0.3048,
+        "top_cluster_share": 0.4951
+      }
+    },
+    "val": {
+      "total": 3000,
+      "recon_or_attack": 1000,
+      "benign": 2000,
+      "prevalence": 0.3333,
+      "dup_pct_11": 21.03,
+      "cluster_stats": {
+        "n_clusters": 8,
+        "n_flows": 3000,
+        "kish_n_eff": 3.67,
+        "herfindahl_index": 0.2726,
+        "top_cluster_share": 0.4463
+      }
+    },
+    "test": {
+      "total": 268791,
+      "recon_or_attack": 159066,
+      "benign": 109725,
+      "prevalence": 0.5918,
+      "dup_pct_11": 60.59,
+      "cluster_stats": {
+        "n_clusters": 13,
+        "n_flows": 268791,
+        "kish_n_eff": 2.58,
+        "herfindahl_index": 0.3874,
+        "top_cluster_share": 0.5923
+      }
+    },
+    "ip_overlap_tr_te": 0,
+    "ip_counts": {
+      "train_ips": 8,
+      "val_ips": 8,
+      "test_ips": 13
+    }
+  },
+  "host_wise": {
+    "train": {
+      "total": 12000,
+      "recon_or_attack": 6000,
+      "benign": 6000,
+      "prevalence": 0.5,
+      "dup_pct_11": 91.95,
+      "cluster_stats": {
+        "n_clusters": 37,
+        "n_flows": 12000,
+        "kish_n_eff": 2.97,
+        "herfindahl_index": 0.3367,
+        "top_cluster_share": 0.4085
+      }
+    },
+    "val": {
+      "total": 2500,
+      "recon_or_attack": 1250,
+      "benign": 1250,
+      "prevalence": 0.5,
+      "dup_pct_11": 84.88,
+      "cluster_stats": {
+        "n_clusters": 32,
+        "n_flows": 2500,
+        "kish_n_eff": 2.99,
+        "herfindahl_index": 0.3347,
+        "top_cluster_share": 0.47
+      }
+    },
+    "test": {
+      "total": 65755,
+      "recon_or_attack": 47766,
+      "benign": 17989,
+      "prevalence": 0.7264,
+      "dup_pct_11": 98.22,
+      "cluster_stats": {
+        "n_clusters": 110,
+        "n_flows": 65755,
+        "kish_n_eff": 1.07,
+        "herfindahl_index": 0.9305,
+        "top_cluster_share": 0.9645
+      }
+    },
+    "ip_counts": {
+      "train_ips": 37,
+      "val_ips": 32,
+      "test_ips": 110,
+      "overlap": 0
+    }
+  },
+  "host_wise_balanced": {
+    "train": {
+      "total": 9630,
+      "recon_or_attack": 3630,
+      "benign": 6000,
+      "prevalence": 0.3769,
+      "dup_pct_11": 83.04,
+      "cluster_stats": {
+        "n_clusters": 1243,
+        "n_flows": 9630,
+        "kish_n_eff": 18.72,
+        "herfindahl_index": 0.0534,
+        "top_cluster_share": 0.0924
+      }
+    },
+    "val": {
+      "total": 2162,
+      "recon_or_attack": 662,
+      "benign": 1500,
+      "prevalence": 0.3062,
+      "dup_pct_11": 77.89,
+      "cluster_stats": {
+        "n_clusters": 487,
+        "n_flows": 2162,
+        "kish_n_eff": 9.2,
+        "herfindahl_index": 0.1087,
+        "top_cluster_share": 0.2026
+      }
+    },
+    "test": {
+      "total": 4413,
+      "recon_or_attack": 1307,
+      "benign": 3106,
+      "prevalence": 0.2962,
+      "dup_pct_11": 82.44,
+      "cluster_stats": {
+        "n_clusters": 1198,
+        "n_flows": 4413,
+        "kish_n_eff": 11.83,
+        "herfindahl_index": 0.0846,
+        "top_cluster_share": 0.136
+      }
+    },
+    "ip_counts": {
+      "train_ips": 1243,
+      "val_ips": 487,
+      "test_ips": 1198,
+      "train_att_ips": 10,
+      "val_att_ips": 3,
+      "test_att_ips": 7,
+      "overlap": 0
+    }
+  },
+  "unsw_to_cic": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 3333,
+      "benign": 6667,
+      "prevalence": 0.3333,
+      "dup_pct_11": 20.89
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 667,
+      "benign": 1333,
+      "prevalence": 0.3335,
+      "dup_pct_11": 16.45
+    },
+    "test": {
+      "total": 447610,
+      "recon_or_attack": 159066,
+      "benign": 288544,
+      "prevalence": 0.3554,
+      "dup_pct_11": 39.38,
+      "cluster_stats": {
+        "n_clusters": 27,
+        "n_flows": 447610,
+        "kish_n_eff": 5.93,
+        "herfindahl_index": 0.1686,
+        "top_cluster_share": 0.3557
+      }
+    }
+  },
+  "cic_to_unsw": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 5000,
+      "benign": 5000,
+      "prevalence": 0.5,
+      "dup_pct_11": 48.58,
+      "cluster_stats": {
+        "n_clusters": 16,
+        "n_flows": 10000,
+        "kish_n_eff": 3.63,
+        "herfindahl_index": 0.2753,
+        "top_cluster_share": 0.5002
+      }
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 1000,
+      "benign": 1000,
+      "prevalence": 0.5,
+      "dup_pct_11": 44.5,
+      "cluster_stats": {
+        "n_clusters": 14,
+        "n_flows": 2000,
+        "kish_n_eff": 3.63,
+        "herfindahl_index": 0.2757,
+        "top_cluster_share": 0.5005
+      }
+    },
+    "test": {
+      "total": 41961,
+      "recon_or_attack": 13987,
+      "benign": 27974,
+      "prevalence": 0.3333,
+      "dup_pct_11": 24.97
+    }
+  },
+  "unsw_to_ton": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 3333,
+      "benign": 6667,
+      "prevalence": 0.3333,
+      "dup_pct_11": 20.89
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 667,
+      "benign": 1333,
+      "prevalence": 0.3335,
+      "dup_pct_11": 16.45
+    },
+    "test": {
+      "total": 200000,
+      "recon_or_attack": 100000,
+      "benign": 100000,
+      "prevalence": 0.5,
+      "dup_pct_11": 96.46,
+      "cluster_stats": {
+        "n_clusters": 439,
+        "n_flows": 200000,
+        "kish_n_eff": 4.28,
+        "herfindahl_index": 0.2338,
+        "top_cluster_share": 0.3171
+      }
+    }
+  },
+  "cic_to_ton": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 5000,
+      "benign": 5000,
+      "prevalence": 0.5,
+      "dup_pct_11": 48.58,
+      "cluster_stats": {
+        "n_clusters": 16,
+        "n_flows": 10000,
+        "kish_n_eff": 3.63,
+        "herfindahl_index": 0.2753,
+        "top_cluster_share": 0.5002
+      }
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 1000,
+      "benign": 1000,
+      "prevalence": 0.5,
+      "dup_pct_11": 44.5,
+      "cluster_stats": {
+        "n_clusters": 14,
+        "n_flows": 2000,
+        "kish_n_eff": 3.63,
+        "herfindahl_index": 0.2757,
+        "top_cluster_share": 0.5005
+      }
+    },
+    "test": {
+      "total": 200000,
+      "recon_or_attack": 100000,
+      "benign": 100000,
+      "prevalence": 0.5,
+      "dup_pct_11": 96.46,
+      "cluster_stats": {
+        "n_clusters": 439,
+        "n_flows": 200000,
+        "kish_n_eff": 4.28,
+        "herfindahl_index": 0.2338,
+        "top_cluster_share": 0.3171
+      }
+    }
+  },
+  "cic17_to_cic18": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 5000,
+      "benign": 5000,
+      "prevalence": 0.5,
+      "dup_pct_11": 48.58,
+      "cluster_stats": {
+        "n_clusters": 16,
+        "n_flows": 10000,
+        "kish_n_eff": 3.63,
+        "herfindahl_index": 0.2753,
+        "top_cluster_share": 0.5002
+      }
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 1000,
+      "benign": 1000,
+      "prevalence": 0.5,
+      "dup_pct_11": 44.5,
+      "cluster_stats": {
+        "n_clusters": 14,
+        "n_flows": 2000,
+        "kish_n_eff": 3.63,
+        "herfindahl_index": 0.2757,
+        "top_cluster_share": 0.5005
+      }
+    },
+    "test": {
+      "total": 331100,
+      "recon_or_attack": 93063,
+      "benign": 238037,
+      "prevalence": 0.2811,
+      "dup_pct_11": 31.55
+    }
+  },
+  "unsw_to_cic18": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 3333,
+      "benign": 6667,
+      "prevalence": 0.3333,
+      "dup_pct_11": 20.89
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 667,
+      "benign": 1333,
+      "prevalence": 0.3335,
+      "dup_pct_11": 16.45
+    },
+    "test": {
+      "total": 331100,
+      "recon_or_attack": 93063,
+      "benign": 238037,
+      "prevalence": 0.2811,
+      "dup_pct_11": 31.55
+    }
+  },
+  "lodo_to_cic17": {
+    "train": {
+      "total": 12000,
+      "recon_or_attack": 5437,
+      "benign": 6563,
+      "prevalence": 0.4531,
+      "dup_pct_11": 42.58,
+      "cluster_stats": {
+        "n_clusters": 41,
+        "n_flows": 12000,
+        "kish_n_eff": 2.13,
+        "herfindahl_index": 0.4702,
+        "top_cluster_share": 0.6667
+      }
+    },
+    "val": {
+      "total": 3000,
+      "recon_or_attack": 1345,
+      "benign": 1655,
+      "prevalence": 0.4483,
+      "dup_pct_11": 37.93,
+      "cluster_stats": {
+        "n_clusters": 21,
+        "n_flows": 3000,
+        "kish_n_eff": 2.12,
+        "herfindahl_index": 0.4716,
+        "top_cluster_share": 0.6667
+      }
+    },
+    "test": {
+      "total": 447610,
+      "recon_or_attack": 159066,
+      "benign": 288544,
+      "prevalence": 0.3554,
+      "dup_pct_11": 39.38,
+      "cluster_stats": {
+        "n_clusters": 27,
+        "n_flows": 447610,
+        "kish_n_eff": 5.93,
+        "herfindahl_index": 0.1686,
+        "top_cluster_share": 0.3557
+      }
+    }
+  },
+  "lodo_to_unsw": {
+    "train": {
+      "total": 12000,
+      "recon_or_attack": 6123,
+      "benign": 5877,
+      "prevalence": 0.5102,
+      "dup_pct_11": 52.2,
+      "cluster_stats": {
+        "n_clusters": 41,
+        "n_flows": 12000,
+        "kish_n_eff": 2.13,
+        "herfindahl_index": 0.4702,
+        "top_cluster_share": 0.6667
+      }
+    },
+    "val": {
+      "total": 3000,
+      "recon_or_attack": 1512,
+      "benign": 1488,
+      "prevalence": 0.504,
+      "dup_pct_11": 46.77,
+      "cluster_stats": {
+        "n_clusters": 21,
+        "n_flows": 3000,
+        "kish_n_eff": 2.12,
+        "herfindahl_index": 0.4716,
+        "top_cluster_share": 0.6667
+      }
+    },
+    "test": {
+      "total": 41961,
+      "recon_or_attack": 13987,
+      "benign": 27974,
+      "prevalence": 0.3333,
+      "dup_pct_11": 24.97
+    }
+  },
+  "lodo_to_ton": {
+    "train": {
+      "total": 12000,
+      "recon_or_attack": 5437,
+      "benign": 6563,
+      "prevalence": 0.4531,
+      "dup_pct_11": 28.23,
+      "cluster_stats": {
+        "n_clusters": 16,
+        "n_flows": 12000,
+        "kish_n_eff": 2.1,
+        "herfindahl_index": 0.476,
+        "top_cluster_share": 0.6667
+      }
+    },
+    "val": {
+      "total": 3000,
+      "recon_or_attack": 1345,
+      "benign": 1655,
+      "prevalence": 0.4483,
+      "dup_pct_11": 22.3,
+      "cluster_stats": {
+        "n_clusters": 15,
+        "n_flows": 3000,
+        "kish_n_eff": 2.1,
+        "herfindahl_index": 0.4756,
+        "top_cluster_share": 0.6667
+      }
+    },
+    "test": {
+      "total": 200000,
+      "recon_or_attack": 100000,
+      "benign": 100000,
+      "prevalence": 0.5,
+      "dup_pct_11": 96.46,
+      "cluster_stats": {
+        "n_clusters": 439,
+        "n_flows": 200000,
+        "kish_n_eff": 4.28,
+        "herfindahl_index": 0.2338,
+        "top_cluster_share": 0.3171
+      }
+    }
+  },
+  "lodo_to_cic18": {
+    "train": {
+      "total": 12000,
+      "recon_or_attack": 5437,
+      "benign": 6563,
+      "prevalence": 0.4531,
+      "dup_pct_11": 52.48,
+      "cluster_stats": {
+        "n_clusters": 41,
+        "n_flows": 12000,
+        "kish_n_eff": 2.13,
+        "herfindahl_index": 0.4702,
+        "top_cluster_share": 0.6667
+      }
+    },
+    "val": {
+      "total": 3000,
+      "recon_or_attack": 1345,
+      "benign": 1655,
+      "prevalence": 0.4483,
+      "dup_pct_11": 48.0,
+      "cluster_stats": {
+        "n_clusters": 21,
+        "n_flows": 3000,
+        "kish_n_eff": 2.12,
+        "herfindahl_index": 0.4716,
+        "top_cluster_share": 0.6667
+      }
+    },
+    "test": {
+      "total": 331100,
+      "recon_or_attack": 93063,
+      "benign": 238037,
+      "prevalence": 0.2811,
+      "dup_pct_11": 31.55
+    }
+  },
+  "dos_time_wise": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 5000,
+      "benign": 5000,
+      "prevalence": 0.5,
+      "dup_pct_11": 0.22,
+      "cluster_stats": {
+        "n_clusters": 16,
+        "n_flows": 10000,
+        "kish_n_eff": 3.64,
+        "herfindahl_index": 0.2747,
+        "top_cluster_share": 0.5001
+      }
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 1000,
+      "benign": 1000,
+      "prevalence": 0.5,
+      "dup_pct_11": 0.0,
+      "cluster_stats": {
+        "n_clusters": 15,
+        "n_flows": 2000,
+        "kish_n_eff": 3.65,
+        "herfindahl_index": 0.2739,
+        "top_cluster_share": 0.5
+      }
+    },
+    "test": {
+      "total": 100000,
+      "recon_or_attack": 40000,
+      "benign": 60000,
+      "prevalence": 0.4,
+      "dup_pct_11": 1.66,
+      "cluster_stats": {
+        "n_clusters": 17,
+        "n_flows": 100000,
+        "kish_n_eff": 5.08,
+        "herfindahl_index": 0.1967,
+        "top_cluster_share": 0.4002
+      }
+    }
+  },
+  "dos_host_wise_balanced": {
+    "train": {
+      "total": 7524,
+      "recon_or_attack": 1524,
+      "benign": 6000,
+      "prevalence": 0.2026,
+      "dup_pct_11": 76.24,
+      "cluster_stats": {
+        "n_clusters": 1261,
+        "n_flows": 7524,
+        "kish_n_eff": 18.68,
+        "herfindahl_index": 0.0535,
+        "top_cluster_share": 0.1192
+      }
+    },
+    "val": {
+      "total": 1801,
+      "recon_or_attack": 301,
+      "benign": 1500,
+      "prevalence": 0.1671,
+      "dup_pct_11": 56.75,
+      "cluster_stats": {
+        "n_clusters": 338,
+        "n_flows": 1801,
+        "kish_n_eff": 12.07,
+        "herfindahl_index": 0.0828,
+        "top_cluster_share": 0.2277
+      }
+    },
+    "test": {
+      "total": 2853,
+      "recon_or_attack": 614,
+      "benign": 2239,
+      "prevalence": 0.2152,
+      "dup_pct_11": 77.46,
+      "cluster_stats": {
+        "n_clusters": 1196,
+        "n_flows": 2853,
+        "kish_n_eff": 12.77,
+        "herfindahl_index": 0.0783,
+        "top_cluster_share": 0.2103
+      }
+    },
+    "ip_counts": {
+      "train_ips": 1261,
+      "val_ips": 338,
+      "test_ips": 1196,
+      "train_att_ips": 4,
+      "val_att_ips": 2,
+      "test_att_ips": 3,
+      "overlap": 0
+    }
+  },
+  "dos_unsw_to_cic": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 3333,
+      "benign": 6667,
+      "prevalence": 0.3333,
+      "dup_pct_11": 29.57
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 667,
+      "benign": 1333,
+      "prevalence": 0.3335,
+      "dup_pct_11": 25.4
+    },
+    "test": {
+      "total": 90000,
+      "recon_or_attack": 30000,
+      "benign": 60000,
+      "prevalence": 0.3333,
+      "dup_pct_11": 1.61,
+      "cluster_stats": {
+        "n_clusters": 18,
+        "n_flows": 90000,
+        "kish_n_eff": 6.47,
+        "herfindahl_index": 0.1547,
+        "top_cluster_share": 0.3334
+      }
+    }
+  },
+  "dos_cic_to_unsw": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 5000,
+      "benign": 5000,
+      "prevalence": 0.5,
+      "dup_pct_11": 0.22,
+      "cluster_stats": {
+        "n_clusters": 16,
+        "n_flows": 10000,
+        "kish_n_eff": 3.64,
+        "herfindahl_index": 0.2747,
+        "top_cluster_share": 0.5001
+      }
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 1000,
+      "benign": 1000,
+      "prevalence": 0.5,
+      "dup_pct_11": 0.0,
+      "cluster_stats": {
+        "n_clusters": 15,
+        "n_flows": 2000,
+        "kish_n_eff": 3.65,
+        "herfindahl_index": 0.2739,
+        "top_cluster_share": 0.5
+      }
+    },
+    "test": {
+      "total": 49059,
+      "recon_or_attack": 16353,
+      "benign": 32706,
+      "prevalence": 0.3333,
+      "dup_pct_11": 34.53
+    }
+  },
+  "dos_unsw_to_ton": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 3333,
+      "benign": 6667,
+      "prevalence": 0.3333,
+      "dup_pct_11": 29.57
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 667,
+      "benign": 1333,
+      "prevalence": 0.3335,
+      "dup_pct_11": 25.4
+    },
+    "test": {
+      "total": 125000,
+      "recon_or_attack": 50000,
+      "benign": 75000,
+      "prevalence": 0.4,
+      "dup_pct_11": 90.7,
+      "cluster_stats": {
+        "n_clusters": 354,
+        "n_flows": 125000,
+        "kish_n_eff": 4.23,
+        "herfindahl_index": 0.2365,
+        "top_cluster_share": 0.3858
+      }
+    }
+  },
+  "dos_cic_to_ton": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 5000,
+      "benign": 5000,
+      "prevalence": 0.5,
+      "dup_pct_11": 0.22,
+      "cluster_stats": {
+        "n_clusters": 16,
+        "n_flows": 10000,
+        "kish_n_eff": 3.64,
+        "herfindahl_index": 0.2747,
+        "top_cluster_share": 0.5001
+      }
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 1000,
+      "benign": 1000,
+      "prevalence": 0.5,
+      "dup_pct_11": 0.0,
+      "cluster_stats": {
+        "n_clusters": 15,
+        "n_flows": 2000,
+        "kish_n_eff": 3.65,
+        "herfindahl_index": 0.2739,
+        "top_cluster_share": 0.5
+      }
+    },
+    "test": {
+      "total": 125000,
+      "recon_or_attack": 50000,
+      "benign": 75000,
+      "prevalence": 0.4,
+      "dup_pct_11": 90.7,
+      "cluster_stats": {
+        "n_clusters": 354,
+        "n_flows": 125000,
+        "kish_n_eff": 4.23,
+        "herfindahl_index": 0.2365,
+        "top_cluster_share": 0.3858
+      }
+    }
+  },
+  "dos_cic17_to_cic18": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 5000,
+      "benign": 5000,
+      "prevalence": 0.5,
+      "dup_pct_11": 0.22,
+      "cluster_stats": {
+        "n_clusters": 16,
+        "n_flows": 10000,
+        "kish_n_eff": 3.64,
+        "herfindahl_index": 0.2747,
+        "top_cluster_share": 0.5001
+      }
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 1000,
+      "benign": 1000,
+      "prevalence": 0.5,
+      "dup_pct_11": 0.0,
+      "cluster_stats": {
+        "n_clusters": 15,
+        "n_flows": 2000,
+        "kish_n_eff": 3.65,
+        "herfindahl_index": 0.2739,
+        "top_cluster_share": 0.5
+      }
+    },
+    "test": {
+      "total": 100000,
+      "recon_or_attack": 40000,
+      "benign": 60000,
+      "prevalence": 0.4,
+      "dup_pct_11": 18.54
+    }
+  },
+  "dos_unsw_to_cic18": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 3333,
+      "benign": 6667,
+      "prevalence": 0.3333,
+      "dup_pct_11": 29.57
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 667,
+      "benign": 1333,
+      "prevalence": 0.3335,
+      "dup_pct_11": 25.4
+    },
+    "test": {
+      "total": 100000,
+      "recon_or_attack": 40000,
+      "benign": 60000,
+      "prevalence": 0.4,
+      "dup_pct_11": 18.54
+    }
+  },
+  "hikari_21_to_22_longitudinal": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 3333,
+      "benign": 6667,
+      "prevalence": 0.3333,
+      "dup_pct_11": 13.68,
+      "cluster_stats": {
+        "n_clusters": 156,
+        "n_flows": 10000,
+        "kish_n_eff": 3.05,
+        "herfindahl_index": 0.3279,
+        "top_cluster_share": 0.5224
+      }
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 667,
+      "benign": 1333,
+      "prevalence": 0.3335,
+      "dup_pct_11": 9.55,
+      "cluster_stats": {
+        "n_clusters": 62,
+        "n_flows": 2000,
+        "kish_n_eff": 3.0,
+        "herfindahl_index": 0.3332,
+        "top_cluster_share": 0.5225
+      }
+    },
+    "test": {
+      "total": 226328,
+      "recon_or_attack": 13349,
+      "benign": 212979,
+      "prevalence": 0.059,
+      "dup_pct_11": 25.35,
+      "cluster_stats": {
+        "n_clusters": 5744,
+        "n_flows": 226328,
+        "kish_n_eff": 8.52,
+        "herfindahl_index": 0.1173,
+        "top_cluster_share": 0.3348
+      }
+    },
+    "ip_overlap_tr_te": 0,
+    "temporal_gap": "~12 months (2021->2022)"
+  },
+  "cic17_to_hikari21": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 5000,
+      "benign": 5000,
+      "prevalence": 0.5,
+      "dup_pct_11": 48.58
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 1000,
+      "benign": 1000,
+      "prevalence": 0.5,
+      "dup_pct_11": 44.5
+    },
+    "test": {
+      "total": 70164,
+      "recon_or_attack": 23388,
+      "benign": 46776,
+      "prevalence": 0.3333,
+      "dup_pct_11": 19.56,
+      "cluster_stats": {
+        "n_clusters": 560,
+        "n_flows": 70164,
+        "kish_n_eff": 2.74,
+        "herfindahl_index": 0.3654,
+        "top_cluster_share": 0.5376
+      }
+    }
+  },
+  "unsw_to_hikari21": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 3333,
+      "benign": 6667,
+      "prevalence": 0.3333,
+      "dup_pct_11": 20.89
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 667,
+      "benign": 1333,
+      "prevalence": 0.3335,
+      "dup_pct_11": 16.45
+    },
+    "test": {
+      "total": 70164,
+      "recon_or_attack": 23388,
+      "benign": 46776,
+      "prevalence": 0.3333,
+      "dup_pct_11": 19.56,
+      "cluster_stats": {
+        "n_clusters": 560,
+        "n_flows": 70164,
+        "kish_n_eff": 2.74,
+        "herfindahl_index": 0.3654,
+        "top_cluster_share": 0.5376
+      }
+    }
+  },
+  "cic18_to_hikari21": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 5000,
+      "benign": 5000,
+      "prevalence": 0.5,
+      "dup_pct_11": 21.4
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 1000,
+      "benign": 1000,
+      "prevalence": 0.5,
+      "dup_pct_11": 14.75
+    },
+    "test": {
+      "total": 70164,
+      "recon_or_attack": 23388,
+      "benign": 46776,
+      "prevalence": 0.3333,
+      "dup_pct_11": 19.56,
+      "cluster_stats": {
+        "n_clusters": 560,
+        "n_flows": 70164,
+        "kish_n_eff": 2.74,
+        "herfindahl_index": 0.3654,
+        "top_cluster_share": 0.5376
+      }
+    }
+  },
+  "hikari21_to_cic17": {
+    "train": {
+      "total": 10000,
+      "recon_or_attack": 3333,
+      "benign": 6667,
+      "prevalence": 0.3333,
+      "dup_pct_11": 13.83,
+      "cluster_stats": {
+        "n_clusters": 152,
+        "n_flows": 10000,
+        "kish_n_eff": 2.77,
+        "herfindahl_index": 0.3614,
+        "top_cluster_share": 0.5315
+      }
+    },
+    "val": {
+      "total": 2000,
+      "recon_or_attack": 667,
+      "benign": 1333,
+      "prevalence": 0.3335,
+      "dup_pct_11": 8.95,
+      "cluster_stats": {
+        "n_clusters": 55,
+        "n_flows": 2000,
+        "kish_n_eff": 2.68,
+        "herfindahl_index": 0.3725,
+        "top_cluster_share": 0.541
+      }
+    },
+    "test": {
+      "total": 447610,
+      "recon_or_attack": 159066,
+      "benign": 288544,
+      "prevalence": 0.3554,
+      "dup_pct_11": 39.38
+    }
+  },
+  "lodo_to_hikari21": {
+    "train": {
+      "total": 12000,
+      "recon_or_attack": 5633,
+      "benign": 6367,
+      "prevalence": 0.4694,
+      "dup_pct_11": 43.25,
+      "cluster_stats": {
+        "n_clusters": 36,
+        "n_flows": 12000,
+        "kish_n_eff": 1.73,
+        "herfindahl_index": 0.577,
+        "top_cluster_share": 0.75
+      }
+    },
+    "val": {
+      "total": 3000,
+      "recon_or_attack": 1371,
+      "benign": 1629,
+      "prevalence": 0.457,
+      "dup_pct_11": 37.5,
+      "cluster_stats": {
+        "n_clusters": 19,
+        "n_flows": 3000,
+        "kish_n_eff": 1.73,
+        "herfindahl_index": 0.578,
+        "top_cluster_share": 0.75
+      }
+    },
+    "test": {
+      "total": 70164,
+      "recon_or_attack": 23388,
+      "benign": 46776,
+      "prevalence": 0.3333,
+      "dup_pct_11": 19.56,
+      "cluster_stats": {
+        "n_clusters": 560,
+        "n_flows": 70164,
+        "kish_n_eff": 2.74,
+        "herfindahl_index": 0.3654,
+        "top_cluster_share": 0.5376
+      }
+    }
+  }
+}

@@ -4,9 +4,11 @@ __pycache__/
 *.pyc
 scratch/
 data/raw/
+data/external/
 dataset/public/
 .DS_Store
 logs/
 catboost_info/
 *.docx
 *.pdf
+results/predictions/

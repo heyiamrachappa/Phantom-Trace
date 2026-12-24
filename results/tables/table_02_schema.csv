@@ -1,0 +1,12 @@
+Feature,5-Core,CIC-IDS-2017,CSE-CIC-IDS2018,UNSW-NB15,NF-ToN-IoT-v2,HIKARI-21 / HIKARI-22
+flow_duration,Yes,Flow Duration × 10^-6,Flow Duration × 10^-6,dur (s) [97.5%],FLOW_DURATION_MS × 10^-3 [6.9% wrap; 93.1% 0],s / Timedelta [92.3% / 87.5%]
+flow_packet_count,Yes,Tot Fwd+Bwd Pkts,Tot Fwd+Bwd Pkts,spkts + dpkts [100%],IN_PKTS + OUT_PKTS [100%],fwd+bwd_pkts [100% / 100%]
+flow_bytes,Yes,TotLen Fwd+Bwd [62.2%],TotLen Fwd+Bwd [69.4%],sbytes + dbytes [100%],IN_BYTES + OUT_BYTES [100%],fwd+bwd_len [88.0% / 41.1%]
+flow_size_mean,Yes,Pkt Len Mean [62.2%],Pkt Len Mean [69.4%],bytes / pkts [100%],bytes / pkts [100%],pkt_size_mean [88.0% / 41.1%]
+flow_interval_mean,Yes,Flow IAT Mean × 10^-6,Flow IAT Mean × 10^-6,0.5(sint+dint)×10^-3 [99.7%],Derived: dur/pkts [6.9%],flow_iat.avg×10^-6 [92.3% / 87.5%]
+flow_size_var,No,Pkt Len Var [59.9%],Pkt Len Var [68.2%],0.0 (absent),0.0 (absent),pkt_size_std^2 [80.7% / 33.9%]
+flow_interval_var,No,(IAT Std × 10^-6)^2,(IAT Std × 10^-6)^2,0.0 (absent),0.0 (absent),(flow_iat.std×10^-6)^2 [74.8% / 73.4%]
+flow_fin_ratio,No,FIN / pkts [18.6%],FIN / pkts [0.6%],0.0 (absent),0.0 (aggregate mask),FIN/pkts [54.3% / 64.7%]
+flow_syn_ratio,No,SYN / pkts [55.3%],SYN / pkts [6.5%],1[state∈{SYN..}]=0%,0.0 (aggregate mask),SYN/pkts [66.1% / 91.7%]
+flow_rst_ratio,No,RST / pkts [40.8%],RST / pkts [19.9%],1[state∈{RST..}] [0.05%],0.0 (aggregate mask),RST/pkts [54.9% / 18.1%]
+flow_ack_ratio,No,ACK / pkts [57.7%],ACK / pkts [20.7%],0.0 (absent),0.0 (aggregate mask),ACK/pkts [63.6% / 80.4%]

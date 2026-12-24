@@ -1,0 +1,55 @@
+Cohort,Unwrap Scope,Model,Raw MCC,Unwrapped MCC,ΔMCC,Raw ROC-AUC,Unwrapped ROC-AUC,ΔROC-AUC
+unsw_to_ton,Target Only,Random Forest,-0.1329,-0.1387,-0.0058,0.3987,0.4219,+0.0232
+unsw_to_ton,Target Only,XGBoost,-0.1217,-0.1326,-0.0109,0.2284,0.2549,+0.0265
+unsw_to_ton,Target Only,LightGBM,-0.0555,-0.0696,-0.0141,0.2578,0.3030,+0.0452
+unsw_to_ton,Target Only,CatBoost,-0.1597,-0.1554,+0.0043,0.2374,0.2569,+0.0195
+unsw_to_ton,Target Only,SVM (RBF+Platt),+0.1615,+0.2158,+0.0543,0.3819,0.3965,+0.0146
+unsw_to_ton,Target Only,Isolation Forest,-0.1677,-0.1940,-0.0263,0.5504,0.5215,-0.0289
+unsw_to_ton,Target Only,MLP,-0.0486,-0.0180,+0.0306,0.4969,0.5150,+0.0181
+unsw_to_ton,Target Only,Autoencoder,+0.0833,+0.1030,+0.0197,0.3175,0.3526,+0.0351
+unsw_to_ton,Target Only,FT-Transformer,-0.1100,-0.1085,+0.0015,0.6132,0.6041,-0.0091
+cic_to_ton,Target Only,Random Forest,+0.0000,+0.0000,+0.0000,0.5653,0.5650,-0.0003
+cic_to_ton,Target Only,XGBoost,-0.0059,-0.0059,+0.0000,0.5308,0.5306,-0.0002
+cic_to_ton,Target Only,LightGBM,+0.0000,+0.0000,+0.0000,0.5858,0.5859,+0.0001
+cic_to_ton,Target Only,CatBoost,-0.0003,-0.0003,+0.0000,0.4258,0.4260,+0.0002
+cic_to_ton,Target Only,SVM (RBF+Platt),+0.0000,+0.0000,+0.0000,0.3347,0.3773,+0.0426
+cic_to_ton,Target Only,Isolation Forest,+0.0078,+0.0078,+0.0000,0.6325,0.6411,+0.0086
+cic_to_ton,Target Only,MLP,-0.0071,-0.0085,-0.0014,0.3548,0.3786,+0.0238
+cic_to_ton,Target Only,Autoencoder,-0.0979,-0.1441,-0.0462,0.3176,0.3426,+0.0250
+cic_to_ton,Target Only,FT-Transformer,+0.0000,+0.0000,+0.0000,0.3591,0.3843,+0.0252
+lodo_to_ton,Target Only,Random Forest,-0.1281,-0.0533,+0.0748,0.3360,0.3512,+0.0152
+lodo_to_ton,Target Only,XGBoost,-0.1465,-0.1198,+0.0267,0.4161,0.4281,+0.0120
+lodo_to_ton,Target Only,LightGBM,-0.1008,-0.0468,+0.0540,0.3824,0.3957,+0.0133
+lodo_to_ton,Target Only,CatBoost,-0.1704,-0.1306,+0.0398,0.5818,0.5998,+0.0180
+lodo_to_ton,Target Only,SVM (RBF+Platt),+0.2372,+0.2319,-0.0053,0.4556,0.4785,+0.0229
+lodo_to_ton,Target Only,Isolation Forest,+0.0269,+0.0619,+0.0350,0.5544,0.5755,+0.0211
+lodo_to_ton,Target Only,MLP,-0.0720,+0.0242,+0.0962,0.3388,0.4042,+0.0654
+lodo_to_ton,Target Only,Autoencoder,+0.0670,+0.0729,+0.0059,0.3584,0.3894,+0.0310
+lodo_to_ton,Target Only,FT-Transformer,-0.1340,-0.1360,-0.0020,0.3847,0.3935,+0.0088
+host_wise_balanced,Both Sides,Random Forest,+0.6186,+0.6187,+0.0001,0.9001,0.9002,+0.0001
+host_wise_balanced,Both Sides,XGBoost,+0.6217,+0.6233,+0.0016,0.9052,0.9051,-0.0001
+host_wise_balanced,Both Sides,LightGBM,+0.6188,+0.6185,-0.0003,0.9046,0.9046,+0.0000
+host_wise_balanced,Both Sides,CatBoost,+0.6215,+0.6214,-0.0001,0.9037,0.9044,+0.0007
+host_wise_balanced,Both Sides,SVM (RBF+Platt),+0.2212,+0.2202,-0.0010,0.7221,0.7203,-0.0018
+host_wise_balanced,Both Sides,Isolation Forest,+0.5459,+0.5229,-0.0230,0.7635,0.7575,-0.0060
+host_wise_balanced,Both Sides,MLP,+0.4973,+0.4702,-0.0271,0.7241,0.7220,-0.0021
+host_wise_balanced,Both Sides,Autoencoder,+0.2195,+0.2317,+0.0122,0.4728,0.5370,+0.0642
+host_wise_balanced,Both Sides,FT-Transformer,+0.4911,+0.4493,-0.0418,0.7266,0.7209,-0.0057
+dos_unsw_to_ton,Target Only,Random Forest,+0.3206,+0.5662,+0.2456,0.7441,0.8031,+0.0590
+dos_unsw_to_ton,Target Only,XGBoost,+0.3041,+0.4813,+0.1772,0.8043,0.7999,-0.0044
+dos_unsw_to_ton,Target Only,LightGBM,+0.3000,+0.4988,+0.1988,0.8399,0.8234,-0.0165
+dos_unsw_to_ton,Target Only,CatBoost,-0.0066,+0.1420,+0.1486,0.4331,0.5487,+0.1156
+dos_unsw_to_ton,Target Only,SVM (RBF+Platt),-0.0506,-0.0248,+0.0258,0.8226,0.6248,-0.1978
+dos_unsw_to_ton,Target Only,Isolation Forest,-0.0616,-0.0616,+0.0000,0.4156,0.7039,+0.2883
+dos_unsw_to_ton,Target Only,MLP,+0.2944,-0.0954,-0.3898,0.6486,0.6490,+0.0004
+dos_unsw_to_ton,Target Only,Autoencoder,-0.0157,-0.0655,-0.0498,0.5846,0.1539,-0.4307
+dos_unsw_to_ton,Target Only,FT-Transformer,-0.2351,-0.2602,-0.0251,0.2746,0.2637,-0.0109
+dos_cic_to_ton,Target Only,Random Forest,+0.0457,-0.0107,-0.0564,0.5423,0.2637,-0.2786
+dos_cic_to_ton,Target Only,XGBoost,+0.1767,-0.0132,-0.1899,0.4920,0.1018,-0.3902
+dos_cic_to_ton,Target Only,LightGBM,+0.1142,-0.0146,-0.1288,0.4708,0.0877,-0.3831
+dos_cic_to_ton,Target Only,CatBoost,-0.0072,-0.0117,-0.0045,0.3991,0.0972,-0.3019
+dos_cic_to_ton,Target Only,SVM (RBF+Platt),-0.0434,-0.0426,+0.0008,0.6326,0.4782,-0.1544
+dos_cic_to_ton,Target Only,Isolation Forest,-0.5139,-0.1793,+0.3346,0.3505,0.5453,+0.1948
+dos_cic_to_ton,Target Only,MLP,+0.4382,-0.0455,-0.4837,0.7818,0.8212,+0.0394
+dos_cic_to_ton,Target Only,Autoencoder,+0.5046,-0.0367,-0.5413,0.5864,0.1662,-0.4202
+dos_cic_to_ton,Target Only,FT-Transformer,+0.1702,-0.0403,-0.2105,0.6469,0.3793,-0.2676

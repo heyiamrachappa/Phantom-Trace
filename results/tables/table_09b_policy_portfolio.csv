@@ -1,0 +1,11 @@
+Policy,n_model_cohorts,coverage_pct,n_abstained,accepted_mean_mcc,accepted_mean_fpr,accepted_mean_alerts_10k,accepted_mean_ece,overall_risk_adjusted_mcc,catastrophic_failure_events,catastrophic_failure_pct_accepted
+none,60,100.0,0,0.0854,0.1242,1480.9,0.3284,0.0854,23,38.3
+none+Q,60,100.0,0,0.0061,0.5231,5145.6,0.3284,0.0061,48,80.0
+coral,60,100.0,0,0.076,0.1608,1887.5,0.3484,0.076,15,25.0
+coral+Q,60,100.0,0,0.0714,0.5051,5234.6,0.3484,0.0714,45,75.0
+sinkhorn_ot,60,100.0,0,-0.0296,0.2417,2248.7,0.3731,-0.0296,24,40.0
+mmd_gated,60,100.0,0,0.1505,0.3457,3793.3,0.3198,0.1505,28,46.7
+psri_orig_gated,60,80.0,12,0.1492,0.4304,4831.1,0.3062,0.1194,33,68.8
+psri_pf_gated,60,90.0,6,0.1152,0.4712,5082.1,0.3181,0.1037,39,72.2
+psri_pf_coral_only,60,90.0,6,0.1111,0.1501,1902.3,0.3181,0.1,12,22.2
+psri_pf_abstain_only,60,80.0,12,0.1143,0.1271,1572.7,0.3086,0.0914,18,37.5

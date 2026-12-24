@@ -1,0 +1,850 @@
+{
+  "per_cohort": {
+    "time_wise": {
+      "xgboost": [
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.123,
+          "perm_roc_std": 0.00188,
+          "tree_gain_norm": 0.4262
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.01987,
+          "perm_roc_std": 0.00039,
+          "tree_gain_norm": 0.0341
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.00042,
+          "perm_roc_std": 6e-05,
+          "tree_gain_norm": 0.033
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": -0.00013,
+          "perm_roc_std": 2e-05,
+          "tree_gain_norm": 0.0278
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": -0.00035,
+          "perm_roc_std": 6e-05,
+          "tree_gain_norm": 0.4789
+        }
+      ],
+      "catboost": [
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.0593,
+          "perm_roc_std": 0.00096,
+          "tree_gain_norm": 0.2416
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.01611,
+          "perm_roc_std": 0.0003,
+          "tree_gain_norm": 0.227
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.002,
+          "perm_roc_std": 0.0001,
+          "tree_gain_norm": 0.175
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.00104,
+          "perm_roc_std": 4e-05,
+          "tree_gain_norm": 0.192
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.00058,
+          "perm_roc_std": 0.0001,
+          "tree_gain_norm": 0.1644
+        }
+      ],
+      "mlp": [
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.36037,
+          "perm_roc_std": 0.00291,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.09742,
+          "perm_roc_std": 0.00137,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.00116,
+          "perm_roc_std": 0.00012,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": -0.00026,
+          "perm_roc_std": 0.00012,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.00067,
+          "perm_roc_std": 7e-05,
+          "tree_gain_norm": null
+        }
+      ]
+    },
+    "host_wise_balanced": {
+      "xgboost": [
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.17817,
+          "perm_roc_std": 0.00371,
+          "tree_gain_norm": 0.6049
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.10929,
+          "perm_roc_std": 0.00638,
+          "tree_gain_norm": 0.1847
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.0117,
+          "perm_roc_std": 0.00137,
+          "tree_gain_norm": 0.0371
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.00075,
+          "perm_roc_std": 0.00165,
+          "tree_gain_norm": 0.0972
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.00022,
+          "perm_roc_std": 0.00076,
+          "tree_gain_norm": 0.0762
+        }
+      ],
+      "catboost": [
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.22951,
+          "perm_roc_std": 0.00767,
+          "tree_gain_norm": 0.4104
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.1594,
+          "perm_roc_std": 0.00423,
+          "tree_gain_norm": 0.3921
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.0132,
+          "perm_roc_std": 0.00217,
+          "tree_gain_norm": 0.0559
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.00547,
+          "perm_roc_std": 0.00212,
+          "tree_gain_norm": 0.1094
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.00098,
+          "perm_roc_std": 0.00085,
+          "tree_gain_norm": 0.0322
+        }
+      ],
+      "mlp": [
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.14531,
+          "perm_roc_std": 0.01,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.05607,
+          "perm_roc_std": 0.00546,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.00176,
+          "perm_roc_std": 0.00183,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": -2e-05,
+          "perm_roc_std": 0.00099,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.00044,
+          "perm_roc_std": 0.00333,
+          "tree_gain_norm": null
+        }
+      ]
+    },
+    "unsw_to_cic": {
+      "xgboost": [
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.06079,
+          "perm_roc_std": 0.00102,
+          "tree_gain_norm": 0.4699
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.04588,
+          "perm_roc_std": 0.00053,
+          "tree_gain_norm": 0.032
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": -0.02265,
+          "perm_roc_std": 0.00118,
+          "tree_gain_norm": 0.1953
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": -0.18323,
+          "perm_roc_std": 0.00135,
+          "tree_gain_norm": 0.0334
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": -0.20593,
+          "perm_roc_std": 0.0026,
+          "tree_gain_norm": 0.2695
+        }
+      ],
+      "catboost": [
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.04321,
+          "perm_roc_std": 0.00036,
+          "tree_gain_norm": 0.0849
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.01402,
+          "perm_roc_std": 0.00034,
+          "tree_gain_norm": 0.1699
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.02593,
+          "perm_roc_std": 0.00146,
+          "tree_gain_norm": 0.2931
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": -0.19017,
+          "perm_roc_std": 0.00059,
+          "tree_gain_norm": 0.142
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": -0.29599,
+          "perm_roc_std": 0.00317,
+          "tree_gain_norm": 0.31
+        }
+      ],
+      "mlp": [
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.41182,
+          "perm_roc_std": 0.0028,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.08461,
+          "perm_roc_std": 0.00103,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.05448,
+          "perm_roc_std": 0.00072,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.01169,
+          "perm_roc_std": 0.00064,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.00921,
+          "perm_roc_std": 0.00104,
+          "tree_gain_norm": null
+        }
+      ]
+    },
+    "cic_to_unsw": {
+      "xgboost": [
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.19869,
+          "perm_roc_std": 0.00275,
+          "tree_gain_norm": 0.3366
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.03159,
+          "perm_roc_std": 0.00062,
+          "tree_gain_norm": 0.0119
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.01194,
+          "perm_roc_std": 0.00054,
+          "tree_gain_norm": 0.621
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": -0.02723,
+          "perm_roc_std": 0.00041,
+          "tree_gain_norm": 0.0126
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": -0.07091,
+          "perm_roc_std": 0.00114,
+          "tree_gain_norm": 0.0178
+        }
+      ],
+      "catboost": [
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.04189,
+          "perm_roc_std": 0.00183,
+          "tree_gain_norm": 0.1419
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": -0.00681,
+          "perm_roc_std": 0.0008,
+          "tree_gain_norm": 0.456
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": -0.00956,
+          "perm_roc_std": 0.00027,
+          "tree_gain_norm": 0.0318
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.01836,
+          "perm_roc_std": 0.00137,
+          "tree_gain_norm": 0.1802
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": -0.07378,
+          "perm_roc_std": 0.00291,
+          "tree_gain_norm": 0.1902
+        }
+      ],
+      "mlp": [
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.16913,
+          "perm_roc_std": 0.00125,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.04437,
+          "perm_roc_std": 0.0008,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.03137,
+          "perm_roc_std": 0.00069,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": -0.0002,
+          "perm_roc_std": 0.00029,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.00439,
+          "perm_roc_std": 0.00036,
+          "tree_gain_norm": null
+        }
+      ]
+    },
+    "cic17_to_cic18": {
+      "xgboost": [
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.02981,
+          "perm_roc_std": 0.00173,
+          "tree_gain_norm": 0.621
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.01641,
+          "perm_roc_std": 0.00158,
+          "tree_gain_norm": 0.0178
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.0025,
+          "perm_roc_std": 0.00092,
+          "tree_gain_norm": 0.0126
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": -0.00443,
+          "perm_roc_std": 0.00097,
+          "tree_gain_norm": 0.0119
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": -0.00464,
+          "perm_roc_std": 0.00054,
+          "tree_gain_norm": 0.3366
+        }
+      ],
+      "catboost": [
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.02171,
+          "perm_roc_std": 0.00273,
+          "tree_gain_norm": 0.456
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.00968,
+          "perm_roc_std": 0.00143,
+          "tree_gain_norm": 0.1902
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.0001,
+          "perm_roc_std": 0.00075,
+          "tree_gain_norm": 0.1802
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": -0.00417,
+          "perm_roc_std": 0.00045,
+          "tree_gain_norm": 0.0318
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": -0.00883,
+          "perm_roc_std": 0.00176,
+          "tree_gain_norm": 0.1419
+        }
+      ],
+      "mlp": [
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.06659,
+          "perm_roc_std": 0.0026,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.00463,
+          "perm_roc_std": 0.00082,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.00353,
+          "perm_roc_std": 0.00091,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": -0.00267,
+          "perm_roc_std": 0.0004,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.01001,
+          "perm_roc_std": 0.00012,
+          "tree_gain_norm": null
+        }
+      ]
+    },
+    "unsw_to_ton": {
+      "xgboost": [
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.0195,
+          "perm_roc_std": 0.00117,
+          "tree_gain_norm": 0.4699
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.01364,
+          "perm_roc_std": 0.00039,
+          "tree_gain_norm": 0.1953
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": -0.04744,
+          "perm_roc_std": 0.0012,
+          "tree_gain_norm": 0.032
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": -0.05651,
+          "perm_roc_std": 0.00156,
+          "tree_gain_norm": 0.0334
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": -0.24391,
+          "perm_roc_std": 0.00123,
+          "tree_gain_norm": 0.2695
+        }
+      ],
+      "catboost": [
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.00418,
+          "perm_roc_std": 0.00037,
+          "tree_gain_norm": 0.1699
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.00084,
+          "perm_roc_std": 0.00147,
+          "tree_gain_norm": 0.2931
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": -0.0405,
+          "perm_roc_std": 0.00049,
+          "tree_gain_norm": 0.0849
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": -0.05979,
+          "perm_roc_std": 0.00057,
+          "tree_gain_norm": 0.142
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": -0.23327,
+          "perm_roc_std": 0.00235,
+          "tree_gain_norm": 0.31
+        }
+      ],
+      "mlp": [
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.00425,
+          "perm_roc_std": 0.00037,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": -0.01961,
+          "perm_roc_std": 0.00131,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": -0.03048,
+          "perm_roc_std": 0.00125,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": -0.03929,
+          "perm_roc_std": 0.00076,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": -0.14561,
+          "perm_roc_std": 0.00175,
+          "tree_gain_norm": null
+        }
+      ]
+    },
+    "cic17_to_hikari21": {
+      "xgboost": [
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.12439,
+          "perm_roc_std": 0.00209,
+          "tree_gain_norm": 0.0178
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.03695,
+          "perm_roc_std": 0.00199,
+          "tree_gain_norm": 0.621
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.02229,
+          "perm_roc_std": 0.00111,
+          "tree_gain_norm": 0.0126
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.00348,
+          "perm_roc_std": 0.00095,
+          "tree_gain_norm": 0.3366
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": -0.02353,
+          "perm_roc_std": 0.00093,
+          "tree_gain_norm": 0.0119
+        }
+      ],
+      "catboost": [
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.06803,
+          "perm_roc_std": 0.00236,
+          "tree_gain_norm": 0.1802
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.05525,
+          "perm_roc_std": 0.0016,
+          "tree_gain_norm": 0.456
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.04546,
+          "perm_roc_std": 0.0009,
+          "tree_gain_norm": 0.0318
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.03598,
+          "perm_roc_std": 0.00225,
+          "tree_gain_norm": 0.1419
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.03027,
+          "perm_roc_std": 0.00139,
+          "tree_gain_norm": 0.1902
+        }
+      ],
+      "mlp": [
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.01462,
+          "perm_roc_std": 0.00038,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.0047,
+          "perm_roc_std": 0.00016,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.00143,
+          "perm_roc_std": 0.00013,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": -0.03108,
+          "perm_roc_std": 0.00062,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": -0.30836,
+          "perm_roc_std": 0.00229,
+          "tree_gain_norm": null
+        }
+      ]
+    },
+    "hikari_21_to_22_longitudinal": {
+      "xgboost": [
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.07808,
+          "perm_roc_std": 0.00183,
+          "tree_gain_norm": 0.439
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.04227,
+          "perm_roc_std": 0.00149,
+          "tree_gain_norm": 0.295
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.02505,
+          "perm_roc_std": 0.00095,
+          "tree_gain_norm": 0.1802
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.00358,
+          "perm_roc_std": 0.00151,
+          "tree_gain_norm": 0.0393
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.03307,
+          "perm_roc_std": 0.00125,
+          "tree_gain_norm": 0.0465
+        }
+      ],
+      "catboost": [
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.26683,
+          "perm_roc_std": 0.00188,
+          "tree_gain_norm": 0.4612
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.07691,
+          "perm_roc_std": 0.00154,
+          "tree_gain_norm": 0.1232
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.04195,
+          "perm_roc_std": 0.00087,
+          "tree_gain_norm": 0.0856
+        },
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.03659,
+          "perm_roc_std": 0.00113,
+          "tree_gain_norm": 0.1694
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": -0.00662,
+          "perm_roc_std": 0.00067,
+          "tree_gain_norm": 0.1607
+        }
+      ],
+      "mlp": [
+        {
+          "feature": "flow_interval_mean",
+          "perm_roc_mean": 0.1197,
+          "perm_roc_std": 0.00284,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_size_mean",
+          "perm_roc_mean": 0.11059,
+          "perm_roc_std": 0.00214,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_duration",
+          "perm_roc_mean": 0.05296,
+          "perm_roc_std": 0.00356,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_packet_count",
+          "perm_roc_mean": 0.03395,
+          "perm_roc_std": 0.00104,
+          "tree_gain_norm": null
+        },
+        {
+          "feature": "flow_bytes",
+          "perm_roc_mean": 0.00103,
+          "perm_roc_std": 0.00036,
+          "tree_gain_norm": null
+        }
+      ]
+    }
+  },
+  "cross_cohort_rank_corr": {
+    "xgboost": {
+      "time_wise_vs_host_wise_balanced": {
+        "spearman_rho": 0.1,
+        "p_value": 0.8729
+      },
+      "time_wise_vs_unsw_to_cic": {
+        "spearman_rho": -0.1,
+        "p_value": 0.8729
+      },
+      "time_wise_vs_cic_to_unsw": {
+        "spearman_rho": -0.9,
+        "p_value": 0.0374
+      },
+      "time_wise_vs_cic17_to_cic18": {
+        "spearman_rho": 0.6,
+        "p_value": 0.2848
+      },
+      "time_wise_vs_unsw_to_ton": {
+        "spearman_rho": -0.3,
+        "p_value": 0.6238
+      },
+      "time_wise_vs_cic17_to_hikari21": {
+        "spearman_rho": 0.6,
+        "p_value": 0.2848
+      },
+      "time_wise_vs_hikari_21_to_22_longitudinal": {
+        "spearman_rho": -0.7,
+        "p_value": 0.1881
+      }
+    },
+    "mlp": {
+      "time_wise_vs_host_wise_balanced": {
+        "spearman_rho": 0.7,
+        "p_value": 0.1881
+      },
+      "time_wise_vs_unsw_to_cic": {
+        "spearman_rho": 0.5,
+        "p_value": 0.391
+      },
+      "time_wise_vs_cic_to_unsw": {
+        "spearman_rho": 0.9,
+        "p_value": 0.0374
+      },
+      "time_wise_vs_cic17_to_cic18": {
+        "spearman_rho": 0.9,
+        "p_value": 0.0374
+      },
+      "time_wise_vs_unsw_to_ton": {
+        "spearman_rho": -0.7,
+        "p_value": 0.1881
+      },
+      "time_wise_vs_cic17_to_hikari21": {
+        "spearman_rho": -0.1,
+        "p_value": 0.8729
+      },
+      "time_wise_vs_hikari_21_to_22_longitudinal": {
+        "spearman_rho": 0.9,
+        "p_value": 0.0374
+      }
+    }
+  }
+}

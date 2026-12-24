@@ -1,0 +1,92 @@
+# Unified PhantomTrace V5 Benchmark Configuration
+seeds: [42, 7, 13, 99, 2024, 101, 202, 303, 404, 505]
+deterministic_solvers: ["svm"]
+
+models:
+  - random_forest
+  - xgboost
+  - lightgbm
+  - catboost
+  - svm
+  - isolation_forest
+  - mlp
+  - autoencoder
+  - ft_transformer
+
+hyperparameters:
+  random_forest:
+    n_estimators: 100
+    class_weight: balanced
+  xgboost:
+    n_estimators: 150
+    max_depth: 5
+    learning_rate: 0.1
+    subsample: 0.85
+    colsample_bytree: 0.85
+  lightgbm:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.85
+    subsample_freq: 1
+    colsample_bytree: 0.85
+    class_weight: balanced
+  catboost:
+    iterations: 300
+    depth: 6
+    learning_rate: 0.05
+    rsm: 0.85
+    auto_class_weights: Balanced
+  svm:
+    C: 1.0
+    kernel: rbf
+    platt_calibration: val_logistic_lbfgs
+  isolation_forest:
+    n_estimators: 100
+    contamination: 0.1
+    orientation: train_mean_sign
+    threshold: val_best_f1
+  mlp:
+    hidden_layer_sizes: [100]
+    max_iter: 200
+    early_stopping: true
+  autoencoder:
+    latent_dim: 4
+    hidden_dim: 16
+    epochs: 20
+    lr: 0.001
+    batch_size: 512
+    train_subset: benign_only
+    threshold: val_best_f1
+  ft_transformer:
+    d_token: 24
+    n_heads: 4
+    n_layers: 2
+    dropout: 0.1
+    epochs: 15
+    lr: 0.002
+    batch_size: 512
+
+operational:
+  prevalences: [0.001, 0.01, 0.05, 0.10]
+  n_draws: 20
+  sample_size: 25000
+
+adaptation:
+  methods:
+    - none
+    - standard
+    - robust
+    - quantile
+    - coral
+    - dann
+    - sinkhorn_ot
+    - psri_gated
+    - mmd_gated
+  target_adapt_fraction: 0.5
+  psri_gate_thresholds:
+    deploy_direct_max: 0.25
+    abstain_min: 0.85
+    supp_abstain_min: 0.30
+    schema_mask_min: 0.25
+  mmd_gate_threshold: 0.35

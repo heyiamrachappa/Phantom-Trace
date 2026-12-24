@@ -23,7 +23,7 @@ FEATURES_7_COMMON = [
     "flow_syn_ratio", "flow_rst_ratio", "flow_size_mean", "flow_interval_mean",
 ]
 
-# Strict common-support features observed across ALL three corpora (CIC, UNSW, NF-ToN-IoT-v2)
+# Strict common-support features observed across ALL four corpora (CIC17, CIC18, UNSW, NF-ToN-IoT-v2)
 FEATURES_5_CORE = [
     "flow_duration", "flow_packet_count", "flow_bytes",
     "flow_size_mean", "flow_interval_mean",
@@ -44,38 +44,40 @@ def map_cic_df(
     unit_mode: str = "si",
     keep_meta_cols: list[str] | None = None,
 ) -> pd.DataFrame:
-    """Map raw or Engelen-improved CIC-IDS-2017 flows to canonical features.
+    """Map raw/cleaned CIC-IDS-2017 or CSE-CIC-IDS2018 flows to canonical features.
 
-    Args:
-        unit_mode: 'si' converts Flow Duration, Flow IAT Mean, and Flow IAT Std^2 to seconds/s^2.
-                   'raw_exported' keeps Flow IAT Mean/Std^2 in microseconds (legacy ablation).
+    Supports both CIC-2017 headers ('Total Fwd Packet', 'Packet Length Mean', 'SYN Flag Count')
+    and CSE-CIC-IDS2018 AWS headers ('Tot Fwd Pkts', 'Pkt Len Mean', 'SYN Flag Cnt').
     """
     df = df_raw.copy()
     df.columns = df.columns.str.strip()
     df["Label"] = df["Label"].astype(str).str.strip()
-    mask = df["Label"].isin(attack_labels + ["BENIGN"])
+    benign_aliases = {"BENIGN", "Benign"}
+    mask = df["Label"].isin(set(attack_labels) | benign_aliases)
     df = df.loc[mask].copy()
 
     out = pd.DataFrame(index=df.index)
-    out["flow_duration"] = _pick_col(df, "Flow Duration") / 1e6
-    fwd_pkts = _pick_col(df, "Total Fwd Packets", "Total Fwd Packet")
-    bwd_pkts = _pick_col(df, "Total Backward Packets", "Total Bwd packets")
-    fwd_bytes = _pick_col(df, "Total Length of Fwd Packets", "Total Length of Fwd Packet")
-    bwd_bytes = _pick_col(df, "Total Length of Bwd Packets", "Total Length of Bwd Packet")
+    dur_raw = _pick_col(df, "Flow Duration").clip(lower=0.0)
+    out["flow_duration"] = dur_raw / 1e6 if unit_mode == "si" else dur_raw
 
-    out["flow_packet_count"] = fwd_pkts + bwd_pkts
-    out["flow_bytes"] = fwd_bytes + bwd_bytes
+    fwd_pkts = _pick_col(df, "Total Fwd Packets", "Total Fwd Packet", "Tot Fwd Pkts")
+    bwd_pkts = _pick_col(df, "Total Backward Packets", "Total Bwd packets", "Tot Bwd Pkts")
+    fwd_bytes = _pick_col(df, "Total Length of Fwd Packets", "Total Length of Fwd Packet", "TotLen Fwd Pkts")
+    bwd_bytes = _pick_col(df, "Total Length of Bwd Packets", "Total Length of Bwd Packet", "TotLen Bwd Pkts")
+
+    out["flow_packet_count"] = (fwd_pkts + bwd_pkts).clip(lower=0.0)
+    out["flow_bytes"] = (fwd_bytes + bwd_bytes).clip(lower=0.0)
     pkt_safe = out["flow_packet_count"].replace(0, np.nan)
 
-    out["flow_syn_ratio"] = (_pick_col(df, "SYN Flag Count") / pkt_safe).fillna(0.0)
-    out["flow_ack_ratio"] = (_pick_col(df, "ACK Flag Count") / pkt_safe).fillna(0.0)
-    out["flow_rst_ratio"] = (_pick_col(df, "RST Flag Count") / pkt_safe).fillna(0.0)
-    out["flow_fin_ratio"] = (_pick_col(df, "FIN Flag Count") / pkt_safe).fillna(0.0)
-    out["flow_size_mean"] = _pick_col(df, "Packet Length Mean")
-    out["flow_size_var"] = _pick_col(df, "Packet Length Variance")
+    out["flow_syn_ratio"] = (_pick_col(df, "SYN Flag Count", "SYN Flag Cnt") / pkt_safe).fillna(0.0)
+    out["flow_ack_ratio"] = (_pick_col(df, "ACK Flag Count", "ACK Flag Cnt") / pkt_safe).fillna(0.0)
+    out["flow_rst_ratio"] = (_pick_col(df, "RST Flag Count", "RST Flag Cnt") / pkt_safe).fillna(0.0)
+    out["flow_fin_ratio"] = (_pick_col(df, "FIN Flag Count", "FIN Flag Cnt") / pkt_safe).fillna(0.0)
+    out["flow_size_mean"] = _pick_col(df, "Packet Length Mean", "Pkt Len Mean").clip(lower=0.0)
+    out["flow_size_var"] = _pick_col(df, "Packet Length Variance", "Pkt Len Var").clip(lower=0.0)
 
-    iat_mean = _pick_col(df, "Flow IAT Mean")
-    iat_var = _pick_col(df, "Flow IAT Std") ** 2
+    iat_mean = _pick_col(df, "Flow IAT Mean").clip(lower=0.0)
+    iat_var = (_pick_col(df, "Flow IAT Std").clip(lower=0.0)) ** 2
     if unit_mode == "si":
         out["flow_interval_mean"] = iat_mean / 1e6
         out["flow_interval_var"] = iat_var / 1e12
@@ -83,7 +85,7 @@ def map_cic_df(
         out["flow_interval_mean"] = iat_mean
         out["flow_interval_var"] = iat_var
 
-    out["label"] = (df["Label"] != "BENIGN").astype(int)
+    out["label"] = (~df["Label"].isin(benign_aliases)).astype(int)
     out["attack_type"] = df["Label"]
     out["dataset_source"] = dataset_source
 
@@ -93,6 +95,17 @@ def map_cic_df(
                 out[col] = df[col].values
 
     return out.fillna(0.0).replace([np.inf, -np.inf], 0.0)
+
+
+def map_cic2018_df(
+    df_raw: pd.DataFrame,
+    attack_labels: list[str],
+    dataset_source: str = "cse_cic_ids2018",
+    unit_mode: str = "si",
+    keep_meta_cols: list[str] | None = None,
+) -> pd.DataFrame:
+    """Explicit alias mapping CSE-CIC-IDS2018 CSVs into canonical SI schema."""
+    return map_cic_df(df_raw, attack_labels, dataset_source, unit_mode=unit_mode, keep_meta_cols=keep_meta_cols)
 
 
 def map_unsw_df(
@@ -113,11 +126,11 @@ def map_unsw_df(
     sub = pd.concat([df.loc[att_mask], ben_sub]).sample(frac=1.0, random_state=random_state)
 
     out = pd.DataFrame(index=sub.index)
-    out["flow_duration"] = _pick_col(sub, "dur")
-    spkts = _pick_col(sub, "spkts", "Spkts")
-    dpkts = _pick_col(sub, "dpkts", "Dpkts")
-    sbytes = _pick_col(sub, "sbytes")
-    dbytes = _pick_col(sub, "dbytes")
+    out["flow_duration"] = _pick_col(sub, "dur").clip(lower=0.0)
+    spkts = _pick_col(sub, "spkts", "Spkts").clip(lower=0.0)
+    dpkts = _pick_col(sub, "dpkts", "Dpkts").clip(lower=0.0)
+    sbytes = _pick_col(sub, "sbytes").clip(lower=0.0)
+    dbytes = _pick_col(sub, "dbytes").clip(lower=0.0)
 
     out["flow_packet_count"] = spkts + dpkts
     out["flow_bytes"] = sbytes + dbytes
@@ -131,8 +144,8 @@ def map_unsw_df(
     out["flow_size_mean"] = (out["flow_bytes"] / pkt_safe).fillna(0.0)
     out["flow_size_var"] = 0.0
 
-    sinpkt = _pick_col(sub, "sintpkt", "sinpkt", "Sintpkt")
-    dinpkt = _pick_col(sub, "dintpkt", "dinpkt", "Dintpkt")
+    sinpkt = _pick_col(sub, "sintpkt", "sinpkt", "Sintpkt").clip(lower=0.0)
+    dinpkt = _pick_col(sub, "dintpkt", "dinpkt", "Dintpkt").clip(lower=0.0)
     iat_ms = (sinpkt + dinpkt) / 2.0
     out["flow_interval_mean"] = (iat_ms / 1000.0) if unit_mode == "si" else iat_ms
     out["flow_interval_var"] = 0.0
@@ -151,14 +164,14 @@ def map_ton_iot_df(
     """Map NF-ToN-IoT-v2 flows (seconds) with optional source IP preservation."""
     df = df_raw[df_raw["Attack"].isin(attack_labels + ["Benign"])].copy()
     out = pd.DataFrame(index=df.index)
-    out["flow_duration"] = pd.to_numeric(df["FLOW_DURATION_MILLISECONDS"], errors="coerce").fillna(0.0) / 1000.0
+    out["flow_duration"] = pd.to_numeric(df["FLOW_DURATION_MILLISECONDS"], errors="coerce").fillna(0.0).clip(lower=0.0) / 1000.0
     out["flow_packet_count"] = (
-        pd.to_numeric(df["IN_PKTS"], errors="coerce").fillna(0.0)
-        + pd.to_numeric(df["OUT_PKTS"], errors="coerce").fillna(0.0)
+        pd.to_numeric(df["IN_PKTS"], errors="coerce").fillna(0.0).clip(lower=0.0)
+        + pd.to_numeric(df["OUT_PKTS"], errors="coerce").fillna(0.0).clip(lower=0.0)
     )
     out["flow_bytes"] = (
-        pd.to_numeric(df["IN_BYTES"], errors="coerce").fillna(0.0)
-        + pd.to_numeric(df["OUT_BYTES"], errors="coerce").fillna(0.0)
+        pd.to_numeric(df["IN_BYTES"], errors="coerce").fillna(0.0).clip(lower=0.0)
+        + pd.to_numeric(df["OUT_BYTES"], errors="coerce").fillna(0.0).clip(lower=0.0)
     )
     pkt_safe = out["flow_packet_count"].replace(0, np.nan)
     out["flow_syn_ratio"] = 0.0
@@ -191,7 +204,7 @@ def standardize_units(df: pd.DataFrame, source_hint: str | None = None) -> pd.Da
     if source_hint == "unsw":
         out["flow_interval_mean"] = out["flow_interval_mean"] / 1000.0
         return out
-    if source_hint in ("ton", "synthetic"):
+    if source_hint in ("ton", "synthetic", "hikari"):
         return out
     src = out["dataset_source"].astype(str).str.lower()
     cic_mask = src.str.contains("cic", na=False)
@@ -201,6 +214,61 @@ def standardize_units(df: pd.DataFrame, source_hint: str | None = None) -> pd.Da
         out.loc[cic_mask, "flow_interval_var"] = out.loc[cic_mask, "flow_interval_var"] / 1e12
     out.loc[unsw_mask, "flow_interval_mean"] = out.loc[unsw_mask, "flow_interval_mean"] / 1000.0
     return out
+
+
+def map_hikari_df(
+    df_raw: pd.DataFrame,
+    attack_labels: list[str],
+    benign_labels: list[str],
+    cat_col: str = "traffic_category",
+    dataset_source: str = "hikari_2021",
+    keep_meta_cols: list[str] | None = None,
+) -> pd.DataFrame:
+    """Map Keio University HIKARI-2021 / HIKARI-2022 Zeek ALLFLOWMETER CSVs into SI units.
+
+    Note verified internal exporter asymmetry:
+      - flow_duration is in seconds (float in 2021; timedelta strings in 2022 -> parsed to seconds)
+      - flow_iat.avg & flow_iat.std are in microseconds (10^-6 s -> converted to s and s^2)
+    """
+    df = df_raw[df_raw[cat_col].isin(set(attack_labels) | set(benign_labels))].copy()
+    out = pd.DataFrame(index=df.index)
+
+    if df["flow_duration"].dtype == object:
+        dur_num = pd.to_numeric(df["flow_duration"], errors="coerce")
+        if dur_num.isna().mean() > 0.1:
+            dur_num = pd.to_timedelta(df["flow_duration"], errors="coerce").dt.total_seconds()
+        out["flow_duration"] = dur_num.fillna(0.0).clip(lower=0.0)
+    else:
+        out["flow_duration"] = pd.to_numeric(df["flow_duration"], errors="coerce").fillna(0.0).clip(lower=0.0)
+
+    fwd_p = pd.to_numeric(df["fwd_pkts_tot"], errors="coerce").fillna(0.0).clip(lower=0.0)
+    bwd_p = pd.to_numeric(df["bwd_pkts_tot"], errors="coerce").fillna(0.0).clip(lower=0.0)
+    out["flow_packet_count"] = fwd_p + bwd_p
+    pkt_safe = out["flow_packet_count"].replace(0, np.nan)
+
+    out["flow_bytes"] = pd.to_numeric(df["flow_pkts_payload.tot"], errors="coerce").fillna(0.0).clip(lower=0.0)
+    out["flow_size_mean"] = pd.to_numeric(df["flow_pkts_payload.avg"], errors="coerce").fillna(0.0).clip(lower=0.0)
+    size_std = pd.to_numeric(df["flow_pkts_payload.std"], errors="coerce").fillna(0.0).clip(lower=0.0)
+    out["flow_size_var"] = size_std ** 2
+
+    out["flow_interval_mean"] = pd.to_numeric(df["flow_iat.avg"], errors="coerce").fillna(0.0).clip(lower=0.0) / 1e6
+    iat_std = pd.to_numeric(df["flow_iat.std"], errors="coerce").fillna(0.0).clip(lower=0.0)
+    out["flow_interval_var"] = (iat_std / 1e6) ** 2
+
+    out["flow_syn_ratio"] = (pd.to_numeric(df["flow_SYN_flag_count"], errors="coerce").fillna(0.0).clip(lower=0.0) / pkt_safe).fillna(0.0)
+    out["flow_ack_ratio"] = (pd.to_numeric(df["flow_ACK_flag_count"], errors="coerce").fillna(0.0).clip(lower=0.0) / pkt_safe).fillna(0.0)
+    out["flow_rst_ratio"] = (pd.to_numeric(df["flow_RST_flag_count"], errors="coerce").fillna(0.0).clip(lower=0.0) / pkt_safe).fillna(0.0)
+    out["flow_fin_ratio"] = (pd.to_numeric(df["flow_FIN_flag_count"], errors="coerce").fillna(0.0).clip(lower=0.0) / pkt_safe).fillna(0.0)
+
+    out["label"] = df[cat_col].isin(set(attack_labels)).astype(int)
+    out["attack_type"] = df[cat_col].astype(str)
+    out["dataset_source"] = dataset_source
+
+    if keep_meta_cols:
+        for col in keep_meta_cols:
+            if col in df.columns:
+                out[col] = df[col].values
+    return out.fillna(0.0).replace([np.inf, -np.inf], 0.0)
 
 
 def align_unlabeled_quantile(

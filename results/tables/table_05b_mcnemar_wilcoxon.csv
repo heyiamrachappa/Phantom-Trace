@@ -1,0 +1,79 @@
+Cohort,Model Pair,Uniq 5-Core,Dedup χ²,p_Holm,Sig (0.05),Cluster Wilcoxon,Benign-IP FPR Wilc,Attack-IP Rec Wilc
+time_wise,random_forest_vs_xgboost,241008,266.60,1.87e-59,True,W=0.0 (p=3.93e-03),n=15 (p=1.47e-03),n=1
+time_wise,xgboost_vs_catboost,241008,16.17,5.80e-05,True,W=2.0 (p=1.18e-02),n=15 (p=3.70e-03),n=1
+time_wise,catboost_vs_svm,241008,1878.04,0.00e+00,True,W=43.5 (p=2.36e-01),n=15 (p=9.82e-04),n=1
+time_wise,catboost_vs_ft_transformer,241008,591.81,4.06e-130,True,W=45.5 (p=2.36e-01),n=15 (p=2.37e-03),n=1
+time_wise,xgboost_vs_isolation_forest,241008,38.33,1.19e-09,True,W=14.0 (p=1.23e-02),n=15 (p=9.82e-04),n=1
+time_wise,catboost_vs_mlp,241008,1928.19,0.00e+00,True,W=26.5 (p=9.56e-02),n=15 (p=9.82e-04),n=1
+time_wise_ip_disjoint,random_forest_vs_xgboost,95194,422.93,1.69e-93,True,W=5.0 (p=6.25e-01),n=7 (p=1.00e+00),n=1
+time_wise_ip_disjoint,xgboost_vs_catboost,95194,273.68,3.59e-61,True,W=10.0 (p=1.00e+00),n=7 (p=3.12e-01),n=1
+time_wise_ip_disjoint,catboost_vs_svm,95194,1395.88,8.27e-305,True,W=9.5 (p=5.31e-01),n=7 (p=1.56e-02),n=1
+time_wise_ip_disjoint,catboost_vs_ft_transformer,95194,1313.96,4.18e-287,True,W=1.0 (p=4.69e-02),n=7 (p=1.56e-02),n=1
+time_wise_ip_disjoint,xgboost_vs_isolation_forest,95194,37.26,1.04e-09,True,W=7.0 (p=3.71e-01),n=7 (p=3.12e-02),n=1
+time_wise_ip_disjoint,catboost_vs_mlp,95194,1836.24,0.00e+00,True,W=9.5 (p=5.31e-01),n=7 (p=1.56e-02),n=1
+host_wise,random_forest_vs_xgboost,1169,0.29,1.00e+00,False,W=10.0 (p=4.98e-01),n=8 (p=6.25e-01),n=3
+host_wise,xgboost_vs_catboost,1169,0.01,1.00e+00,False,W=0.0 (p=2.51e-01),n=8 (p=2.50e-01),n=3
+host_wise,catboost_vs_svm,1169,0.22,1.00e+00,False,W=61.0 (p=2.51e-01),n=8 (p=6.25e-01),n=3
+host_wise,catboost_vs_ft_transformer,1169,1.20,1.00e+00,False,W=6.0 (p=1.06e-01),n=8 (p=6.25e-01),n=3
+host_wise,xgboost_vs_isolation_forest,1169,22.98,9.83e-06,True,W=68.0 (p=1.92e-03),n=8 (p=1.00e+00),n=3
+host_wise,catboost_vs_mlp,1169,0.01,1.00e+00,False,W=13.0 (p=8.26e-20),n=8 (p=1.00e+00),n=3
+host_wise_balanced,random_forest_vs_xgboost,775,0.00,1.00e+00,False,W=1.0 (p=6.55e-01),n=11 (p=1.00e+00),n=6 (p=1.00e+00)
+host_wise_balanced,xgboost_vs_catboost,775,1.33,9.93e-01,False,W=0.0 (p=1.67e-01),n=11 (p=1.00e+00),n=6 (p=1.00e+00)
+host_wise_balanced,catboost_vs_svm,775,1.25,9.93e-01,False,W=133.0 (p=2.05e-08),n=11 (p=4.69e-01),n=6 (p=5.00e-01)
+host_wise_balanced,catboost_vs_ft_transformer,775,7.03,4.81e-02,True,W=353.0 (p=3.47e-32),n=11 (p=1.56e-02),n=6 (p=2.50e-01)
+host_wise_balanced,xgboost_vs_isolation_forest,775,0.75,9.93e-01,False,W=31.0 (p=8.81e-09),n=11 (p=1.88e-01),n=6 (p=5.00e-01)
+host_wise_balanced,catboost_vs_mlp,775,3.70,2.71e-01,False,W=363.0 (p=3.47e-32),n=11 (p=9.38e-02),n=6 (p=2.50e-01)
+unsw_to_cic,random_forest_vs_xgboost,241008,2548.82,0.00e+00,True,W=36.0 (p=1.96e-01),n=15 (p=2.15e-02),n=1
+unsw_to_cic,xgboost_vs_catboost,241008,25.36,4.75e-07,True,W=21.0 (p=1.44e-01),n=15 (p=4.80e-02),n=1
+unsw_to_cic,catboost_vs_svm,241008,24056.91,0.00e+00,True,W=30.0 (p=8.44e-03),n=15 (p=1.03e-02),n=1
+unsw_to_cic,catboost_vs_ft_transformer,241008,8513.63,0.00e+00,True,W=56.0 (p=5.35e-01),n=15 (p=2.52e-01),n=1
+unsw_to_cic,xgboost_vs_isolation_forest,241008,3440.01,0.00e+00,True,W=18.0 (p=6.82e-02),n=15 (p=1.81e-02),n=1
+unsw_to_cic,catboost_vs_mlp,241008,31593.07,0.00e+00,True,W=17.0 (p=1.78e-04),n=15 (p=1.83e-04),n=1
+cic_to_unsw,random_forest_vs_xgboost,31483,0.50,1.00e+00,False,N/A,n=0,n=0
+cic_to_unsw,xgboost_vs_catboost,31483,0.50,1.00e+00,False,N/A,n=0,n=0
+cic_to_unsw,catboost_vs_svm,31483,0.00,1.00e+00,False,N/A,n=0,n=0
+cic_to_unsw,catboost_vs_ft_transformer,31483,0.00,1.00e+00,False,N/A,n=0,n=0
+cic_to_unsw,xgboost_vs_isolation_forest,31483,0.50,1.00e+00,False,N/A,n=0,n=0
+cic_to_unsw,catboost_vs_mlp,31483,0.50,1.00e+00,False,N/A,n=0,n=0
+cic17_to_cic18,random_forest_vs_xgboost,215731,31.61,1.89e-08,True,N/A,n=0,n=0
+cic17_to_cic18,xgboost_vs_catboost,215731,75.20,1.28e-17,True,N/A,n=0,n=0
+cic17_to_cic18,catboost_vs_svm,215731,5088.53,0.00e+00,True,N/A,n=0,n=0
+cic17_to_cic18,catboost_vs_ft_transformer,215731,4016.94,0.00e+00,True,N/A,n=0,n=0
+cic17_to_cic18,xgboost_vs_isolation_forest,215731,60.59,1.40e-14,True,N/A,n=0,n=0
+cic17_to_cic18,catboost_vs_mlp,215731,5277.73,0.00e+00,True,N/A,n=0,n=0
+unsw_to_ton,random_forest_vs_xgboost,7089,54.00,4.01e-13,True,W=235.0 (p=5.88e-01),n=33 (p=5.32e-01),n=16 (p=6.79e-02)
+unsw_to_ton,xgboost_vs_catboost,7089,639.52,1.70e-140,True,W=197.0 (p=3.94e-02),n=33 (p=5.83e-03),n=16 (p=1.09e-01)
+unsw_to_ton,catboost_vs_svm,7089,683.27,7.81e-150,True,W=1208.0 (p=2.57e-66),n=33 (p=1.50e-02),n=16 (p=3.62e-04)
+unsw_to_ton,catboost_vs_ft_transformer,7089,678.01,9.03e-149,True,W=182.5 (p=1.13e-02),n=33 (p=1.17e-02),n=16 (p=1.44e-01)
+unsw_to_ton,xgboost_vs_isolation_forest,7089,21.04,4.49e-06,True,W=192.5 (p=2.79e-03),n=33 (p=9.63e-05),n=16 (p=2.77e-02)
+unsw_to_ton,catboost_vs_mlp,7089,116.15,1.32e-26,True,W=1030.5 (p=1.01e-68),n=33 (p=1.31e-03),n=16 (p=3.62e-04)
+hikari_21_to_22_longitudinal,random_forest_vs_xgboost,160766,230.70,8.39e-52,True,W=12992.0 (p=6.07e-09),n=1628 (p=7.08e-12),n=11 (p=6.25e-02)
+hikari_21_to_22_longitudinal,xgboost_vs_catboost,160766,0.37,5.41e-01,False,W=5322.5 (p=9.81e-20),n=1628 (p=7.82e-23),n=11 (p=1.56e-02)
+hikari_21_to_22_longitudinal,catboost_vs_svm,160766,13547.24,0.00e+00,True,W=13296.0 (p=6.40e-239),n=1628 (p=7.33e-203),n=11 (p=8.12e-01)
+hikari_21_to_22_longitudinal,catboost_vs_ft_transformer,160766,6659.89,0.00e+00,True,W=1964.5 (p=2.97e-224),n=1628 (p=1.10e-184),n=11 (p=5.78e-01)
+hikari_21_to_22_longitudinal,xgboost_vs_isolation_forest,160766,137352.35,0.00e+00,True,W=5827.0 (p=0.00e+00),n=1628 (p=1.14e-280),n=11 (p=9.77e-04)
+hikari_21_to_22_longitudinal,catboost_vs_mlp,160766,6890.68,0.00e+00,True,W=4031.5 (p=1.79e-208),n=1628 (p=2.09e-182),n=11 (p=5.78e-01)
+cic17_to_hikari21,random_forest_vs_xgboost,54618,4.50,6.78e-02,False,W=0.0 (p=1.76e-03),n=78 (p=3.17e-01),n=1
+cic17_to_hikari21,xgboost_vs_catboost,54618,3.37,6.78e-02,False,W=2.0 (p=1.76e-03),n=78 (p=6.55e-01),n=1
+cic17_to_hikari21,catboost_vs_svm,54618,336.00,2.37e-74,True,W=0.0 (p=5.59e-11),n=78 (p=1.32e-04),n=1
+cic17_to_hikari21,catboost_vs_ft_transformer,54618,312.00,3.20e-69,True,W=0.0 (p=9.02e-10),n=78 (p=1.32e-04),n=1
+cic17_to_hikari21,xgboost_vs_isolation_forest,54618,11.08,2.62e-03,True,W=0.0 (p=1.76e-03),n=78 (p=3.17e-01),n=1
+cic17_to_hikari21,catboost_vs_mlp,54618,593.00,3.34e-130,True,W=0.0 (p=4.74e-13),n=78 (p=1.82e-05),n=1
+unsw_to_hikari21,random_forest_vs_xgboost,54618,2850.78,0.00e+00,True,W=129.0 (p=7.84e-01),n=78 (p=1.35e-01),n=1
+unsw_to_hikari21,xgboost_vs_catboost,54618,24.90,6.04e-07,True,W=68.0 (p=2.34e-04),n=78 (p=2.01e-04),n=1
+unsw_to_hikari21,catboost_vs_svm,54618,2947.98,0.00e+00,True,W=3305.5 (p=5.38e-97),n=78 (p=1.07e-08),n=1
+unsw_to_hikari21,catboost_vs_ft_transformer,54618,2636.10,0.00e+00,True,W=9.0 (p=5.12e-07),n=78 (p=7.69e-05),n=1
+unsw_to_hikari21,xgboost_vs_isolation_forest,54618,535.96,2.85e-118,True,W=88.5 (p=6.90e-01),n=78 (p=8.69e-02),n=1
+unsw_to_hikari21,catboost_vs_mlp,54618,3519.96,0.00e+00,True,W=4213.0 (p=9.12e-103),n=78 (p=1.12e-10),n=1
+hikari21_to_cic17,random_forest_vs_xgboost,241008,12.04,5.20e-04,True,N/A,n=0,n=0
+hikari21_to_cic17,xgboost_vs_catboost,241008,319.75,3.28e-71,True,N/A,n=0,n=0
+hikari21_to_cic17,catboost_vs_svm,241008,2293.09,0.00e+00,True,N/A,n=0,n=0
+hikari21_to_cic17,catboost_vs_ft_transformer,241008,11946.51,0.00e+00,True,N/A,n=0,n=0
+hikari21_to_cic17,xgboost_vs_isolation_forest,241008,4172.58,0.00e+00,True,N/A,n=0,n=0
+hikari21_to_cic17,catboost_vs_mlp,241008,6160.36,0.00e+00,True,N/A,n=0,n=0
+lodo_to_hikari21,random_forest_vs_xgboost,54618,58.58,1.95e-14,True,W=269.5 (p=1.27e-03),n=78 (p=7.41e-01),n=1
+lodo_to_hikari21,xgboost_vs_catboost,54618,205.93,2.12e-46,True,W=55.5 (p=9.14e-01),n=78 (p=7.53e-01),n=1
+lodo_to_hikari21,catboost_vs_svm,54618,535.69,6.53e-118,True,W=51.5 (p=4.04e-10),n=78 (p=3.02e-05),n=1
+lodo_to_hikari21,catboost_vs_ft_transformer,54618,380.92,2.35e-84,True,W=926.0 (p=3.38e-03),n=78 (p=3.51e-03),n=1
+lodo_to_hikari21,xgboost_vs_isolation_forest,54618,14765.15,0.00e+00,True,W=5203.0 (p=9.14e-01),n=78 (p=3.71e-01),n=1
+lodo_to_hikari21,catboost_vs_mlp,54618,2783.98,0.00e+00,True,W=0.0 (p=2.61e-11),n=78 (p=1.23e-05),n=1
