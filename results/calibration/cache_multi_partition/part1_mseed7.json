@@ -1,0 +1,2828 @@
+{
+  "partition_seed": 1,
+  "model_seed": 7,
+  "n_cells": 60,
+  "runtime_s": 110.4,
+  "cells": [
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "time_wise",
+      "model": "random_forest",
+      "psri_pf": 0.0798,
+      "r_ood": 0.01,
+      "mmd": 0.157,
+      "psri_pf_action": "deploy_direct",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.9454,
+          "fpr": 0.0035,
+          "alerts_10k": 3347.87,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.4571,
+          "fpr": 0.5728,
+          "alerts_10k": 7244.39,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.9454,
+          "fpr": 0.0035,
+          "alerts_10k": 3347.87,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.9454,
+          "fpr": 0.0035,
+          "alerts_10k": 3347.87,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.9454,
+          "fpr": 0.0035,
+          "alerts_10k": 3347.87,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "time_wise",
+      "model": "xgboost",
+      "psri_pf": 0.0798,
+      "r_ood": 0.01,
+      "mmd": 0.157,
+      "psri_pf_action": "deploy_direct",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.9758,
+          "fpr": 0.0043,
+          "alerts_10k": 3498.89,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.902,
+          "fpr": 0.0746,
+          "alerts_10k": 4031.23,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.9758,
+          "fpr": 0.0043,
+          "alerts_10k": 3498.89,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.9758,
+          "fpr": 0.0043,
+          "alerts_10k": 3498.89,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.9758,
+          "fpr": 0.0043,
+          "alerts_10k": 3498.89,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "time_wise",
+      "model": "lightgbm",
+      "psri_pf": 0.0798,
+      "r_ood": 0.01,
+      "mmd": 0.157,
+      "psri_pf_action": "deploy_direct",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.972,
+          "fpr": 0.004,
+          "alerts_10k": 3477.71,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.4658,
+          "fpr": 0.5603,
+          "alerts_10k": 7161.9,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.972,
+          "fpr": 0.004,
+          "alerts_10k": 3477.71,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.972,
+          "fpr": 0.004,
+          "alerts_10k": 3477.71,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.972,
+          "fpr": 0.004,
+          "alerts_10k": 3477.71,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "time_wise",
+      "model": "catboost",
+      "psri_pf": 0.0798,
+      "r_ood": 0.01,
+      "mmd": 0.157,
+      "psri_pf_action": "deploy_direct",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.9864,
+          "fpr": 0.0038,
+          "alerts_10k": 3540.05,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.8417,
+          "fpr": 0.1272,
+          "alerts_10k": 4371.62,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.9864,
+          "fpr": 0.0038,
+          "alerts_10k": 3540.05,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.9864,
+          "fpr": 0.0038,
+          "alerts_10k": 3540.05,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.9864,
+          "fpr": 0.0038,
+          "alerts_10k": 3540.05,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "time_wise",
+      "model": "svm",
+      "psri_pf": 0.0798,
+      "r_ood": 0.01,
+      "mmd": 0.157,
+      "psri_pf_action": "deploy_direct",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.9783,
+          "fpr": 0.0151,
+          "alerts_10k": 3646.92,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.9632,
+          "fpr": 0.0264,
+          "alerts_10k": 3720.65,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.9783,
+          "fpr": 0.0151,
+          "alerts_10k": 3646.92,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.9783,
+          "fpr": 0.0151,
+          "alerts_10k": 3646.92,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.9783,
+          "fpr": 0.0151,
+          "alerts_10k": 3646.92,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "time_wise",
+      "model": "mlp",
+      "psri_pf": 0.0798,
+      "r_ood": 0.01,
+      "mmd": 0.157,
+      "psri_pf_action": "deploy_direct",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.9857,
+          "fpr": 0.0096,
+          "alerts_10k": 3611.98,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.9809,
+          "fpr": 0.0131,
+          "alerts_10k": 3634.59,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.9857,
+          "fpr": 0.0096,
+          "alerts_10k": 3611.98,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.9857,
+          "fpr": 0.0096,
+          "alerts_10k": 3611.98,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.9857,
+          "fpr": 0.0096,
+          "alerts_10k": 3611.98,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_unsw",
+      "model": "random_forest",
+      "psri_pf": 0.3892,
+      "r_ood": 0.1082,
+      "mmd": 0.5186,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_unsw",
+      "model": "xgboost",
+      "psri_pf": 0.3892,
+      "r_ood": 0.1082,
+      "mmd": 0.5186,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.0035,
+          "fpr": 0.0001,
+          "alerts_10k": 0.95,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.4881,
+          "fpr": 0.2966,
+          "alerts_10k": 4688.05,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.4881,
+          "fpr": 0.2966,
+          "alerts_10k": 4688.05,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.4881,
+          "fpr": 0.2966,
+          "alerts_10k": 4688.05,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.0035,
+          "fpr": 0.0001,
+          "alerts_10k": 0.95,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_unsw",
+      "model": "lightgbm",
+      "psri_pf": 0.3892,
+      "r_ood": 0.1082,
+      "mmd": 0.5186,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.0049,
+          "fpr": 0.0001,
+          "alerts_10k": 0.48,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.006,
+          "fpr": 0.0004,
+          "alerts_10k": 2.86,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.006,
+          "fpr": 0.0004,
+          "alerts_10k": 2.86,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.006,
+          "fpr": 0.0004,
+          "alerts_10k": 2.86,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.0049,
+          "fpr": 0.0001,
+          "alerts_10k": 0.48,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_unsw",
+      "model": "catboost",
+      "psri_pf": 0.3892,
+      "r_ood": 0.1082,
+      "mmd": 0.5186,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.3344,
+          "fpr": 0.6344,
+          "alerts_10k": 7383.82,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.3344,
+          "fpr": 0.6344,
+          "alerts_10k": 7383.82,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.3344,
+          "fpr": 0.6344,
+          "alerts_10k": 7383.82,
+          "cat_fail": true
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_unsw",
+      "model": "svm",
+      "psri_pf": 0.3892,
+      "r_ood": 0.1082,
+      "mmd": 0.5186,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.5297,
+          "fpr": 0.4229,
+          "alerts_10k": 6059.29,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.5297,
+          "fpr": 0.4229,
+          "alerts_10k": 6059.29,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.5297,
+          "fpr": 0.4229,
+          "alerts_10k": 6059.29,
+          "cat_fail": true
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_unsw",
+      "model": "mlp",
+      "psri_pf": 0.3892,
+      "r_ood": 0.1082,
+      "mmd": 0.5186,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.0,
+          "fpr": 0.0001,
+          "alerts_10k": 1.43,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.48,
+          "fpr": 0.4446,
+          "alerts_10k": 6101.71,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.48,
+          "fpr": 0.4446,
+          "alerts_10k": 6101.71,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.48,
+          "fpr": 0.4446,
+          "alerts_10k": 6101.71,
+          "cat_fail": true
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.0,
+          "fpr": 0.0001,
+          "alerts_10k": 1.43,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_cic",
+      "model": "random_forest",
+      "psri_pf": 0.5065,
+      "r_ood": 0.1889,
+      "mmd": 0.4794,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.2979,
+          "fpr": 0.2151,
+          "alerts_10k": 1386.74,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.2979,
+          "fpr": 0.2151,
+          "alerts_10k": 1386.74,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_cic",
+      "model": "xgboost",
+      "psri_pf": 0.5065,
+      "r_ood": 0.1889,
+      "mmd": 0.4794,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.311,
+          "fpr": 0.2315,
+          "alerts_10k": 1492.5,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.311,
+          "fpr": 0.2315,
+          "alerts_10k": 1492.5,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_cic",
+      "model": "lightgbm",
+      "psri_pf": 0.5065,
+      "r_ood": 0.1889,
+      "mmd": 0.4794,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.3376,
+          "fpr": 0.2658,
+          "alerts_10k": 1713.23,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.3376,
+          "fpr": 0.2658,
+          "alerts_10k": 1713.23,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_cic",
+      "model": "catboost",
+      "psri_pf": 0.5065,
+      "r_ood": 0.1889,
+      "mmd": 0.4794,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.3405,
+          "fpr": 0.2696,
+          "alerts_10k": 1737.81,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.3405,
+          "fpr": 0.2696,
+          "alerts_10k": 1737.81,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_cic",
+      "model": "svm",
+      "psri_pf": 0.5065,
+      "r_ood": 0.1889,
+      "mmd": 0.4794,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.4734,
+          "fpr": 0.5506,
+          "alerts_10k": 7101.14,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.4734,
+          "fpr": 0.5506,
+          "alerts_10k": 7101.14,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_cic",
+      "model": "mlp",
+      "psri_pf": 0.5065,
+      "r_ood": 0.1889,
+      "mmd": 0.4794,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.4209,
+          "fpr": 0.3775,
+          "alerts_10k": 2433.46,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0169,
+          "fpr": 0.0008,
+          "alerts_10k": 5.18,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0169,
+          "fpr": 0.0008,
+          "alerts_10k": 5.18,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0169,
+          "fpr": 0.0008,
+          "alerts_10k": 5.18,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.4209,
+          "fpr": 0.3775,
+          "alerts_10k": 2433.46,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_cic18",
+      "model": "random_forest",
+      "psri_pf": 0.1831,
+      "r_ood": 0.0412,
+      "mmd": 0.34,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.1993,
+          "fpr": 0.1591,
+          "alerts_10k": 2098.4,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.1605,
+          "fpr": 0.2377,
+          "alerts_10k": 2828.99,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.1993,
+          "fpr": 0.1591,
+          "alerts_10k": 2098.4,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.1605,
+          "fpr": 0.2377,
+          "alerts_10k": 2828.99,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.1993,
+          "fpr": 0.1591,
+          "alerts_10k": 2098.4,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_cic18",
+      "model": "xgboost",
+      "psri_pf": 0.1831,
+      "r_ood": 0.0412,
+      "mmd": 0.34,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.1995,
+          "fpr": 0.1581,
+          "alerts_10k": 2088.43,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.167,
+          "fpr": 0.2448,
+          "alerts_10k": 2922.92,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.1995,
+          "fpr": 0.1581,
+          "alerts_10k": 2088.43,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.167,
+          "fpr": 0.2448,
+          "alerts_10k": 2922.92,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.1995,
+          "fpr": 0.1581,
+          "alerts_10k": 2088.43,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_cic18",
+      "model": "lightgbm",
+      "psri_pf": 0.1831,
+      "r_ood": 0.0412,
+      "mmd": 0.34,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.1991,
+          "fpr": 0.1597,
+          "alerts_10k": 2104.26,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.1677,
+          "fpr": 0.2465,
+          "alerts_10k": 2942.62,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.1991,
+          "fpr": 0.1597,
+          "alerts_10k": 2104.26,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.1677,
+          "fpr": 0.2465,
+          "alerts_10k": 2942.62,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.1991,
+          "fpr": 0.1597,
+          "alerts_10k": 2104.26,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_cic18",
+      "model": "catboost",
+      "psri_pf": 0.1831,
+      "r_ood": 0.0412,
+      "mmd": 0.34,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.1992,
+          "fpr": 0.1594,
+          "alerts_10k": 2101.0,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.1666,
+          "fpr": 0.2443,
+          "alerts_10k": 2916.04,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.1992,
+          "fpr": 0.1594,
+          "alerts_10k": 2101.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.1666,
+          "fpr": 0.2443,
+          "alerts_10k": 2916.04,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.1992,
+          "fpr": 0.1594,
+          "alerts_10k": 2101.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_cic18",
+      "model": "svm",
+      "psri_pf": 0.1831,
+      "r_ood": 0.0412,
+      "mmd": 0.34,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.1685,
+          "fpr": 0.2267,
+          "alerts_10k": 2736.51,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.149,
+          "fpr": 0.3395,
+          "alerts_10k": 3848.14,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.1685,
+          "fpr": 0.2267,
+          "alerts_10k": 2736.51,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.149,
+          "fpr": 0.3395,
+          "alerts_10k": 3848.14,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.1685,
+          "fpr": 0.2267,
+          "alerts_10k": 2736.51,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_cic18",
+      "model": "mlp",
+      "psri_pf": 0.1831,
+      "r_ood": 0.0412,
+      "mmd": 0.34,
+      "psri_pf_action": "deploy_direct",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.1568,
+          "fpr": 0.2859,
+          "alerts_10k": 3320.63,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.1266,
+          "fpr": 0.4337,
+          "alerts_10k": 4732.17,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.1568,
+          "fpr": 0.2859,
+          "alerts_10k": 3320.63,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.1568,
+          "fpr": 0.2859,
+          "alerts_10k": 3320.63,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.1568,
+          "fpr": 0.2859,
+          "alerts_10k": 3320.63,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_ton",
+      "model": "random_forest",
+      "psri_pf": 0.926,
+      "r_ood": 0.4196,
+      "mmd": 0.852,
+      "psri_pf_action": "abstain",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.1432,
+          "fpr": 0.0425,
+          "alerts_10k": 216.6,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_ton",
+      "model": "xgboost",
+      "psri_pf": 0.926,
+      "r_ood": 0.4196,
+      "mmd": 0.852,
+      "psri_pf_action": "abstain",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.0976,
+          "fpr": 0.0245,
+          "alerts_10k": 133.4,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_ton",
+      "model": "lightgbm",
+      "psri_pf": 0.926,
+      "r_ood": 0.4196,
+      "mmd": 0.852,
+      "psri_pf_action": "abstain",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.0927,
+          "fpr": 0.0234,
+          "alerts_10k": 129.6,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_ton",
+      "model": "catboost",
+      "psri_pf": 0.926,
+      "r_ood": 0.4196,
+      "mmd": 0.852,
+      "psri_pf_action": "abstain",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.1449,
+          "fpr": 0.0447,
+          "alerts_10k": 229.9,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0084,
+          "fpr": 0.0001,
+          "alerts_10k": 0.7,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0084,
+          "fpr": 0.0001,
+          "alerts_10k": 0.7,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_ton",
+      "model": "svm",
+      "psri_pf": 0.926,
+      "r_ood": 0.4196,
+      "mmd": 0.852,
+      "psri_pf_action": "abstain",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.1608,
+          "fpr": 0.8287,
+          "alerts_10k": 8807.8,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_ton",
+      "model": "mlp",
+      "psri_pf": 0.926,
+      "r_ood": 0.4196,
+      "mmd": 0.852,
+      "psri_pf_action": "abstain",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.1669,
+          "fpr": 0.0562,
+          "alerts_10k": 284.5,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0467,
+          "fpr": 0.005,
+          "alerts_10k": 26.3,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0467,
+          "fpr": 0.005,
+          "alerts_10k": 26.3,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_ton",
+      "model": "random_forest",
+      "psri_pf": 0.8116,
+      "r_ood": 0.5264,
+      "mmd": 0.8144,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_ton",
+      "model": "xgboost",
+      "psri_pf": 0.8116,
+      "r_ood": 0.5264,
+      "mmd": 0.8144,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.0045,
+          "fpr": 0.0,
+          "alerts_10k": 0.2,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0045,
+          "fpr": 0.0,
+          "alerts_10k": 0.2,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0045,
+          "fpr": 0.0,
+          "alerts_10k": 0.2,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0045,
+          "fpr": 0.0,
+          "alerts_10k": 0.2,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_ton",
+      "model": "lightgbm",
+      "psri_pf": 0.8116,
+      "r_ood": 0.5264,
+      "mmd": 0.8144,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0045,
+          "fpr": 0.0,
+          "alerts_10k": 0.2,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0045,
+          "fpr": 0.0,
+          "alerts_10k": 0.2,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0045,
+          "fpr": 0.0,
+          "alerts_10k": 0.2,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_ton",
+      "model": "catboost",
+      "psri_pf": 0.8116,
+      "r_ood": 0.5264,
+      "mmd": 0.8144,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0045,
+          "fpr": 0.0,
+          "alerts_10k": 0.2,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0045,
+          "fpr": 0.0,
+          "alerts_10k": 0.2,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0045,
+          "fpr": 0.0,
+          "alerts_10k": 0.2,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_ton",
+      "model": "svm",
+      "psri_pf": 0.8116,
+      "r_ood": 0.5264,
+      "mmd": 0.8144,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0063,
+          "fpr": 0.0001,
+          "alerts_10k": 0.4,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0063,
+          "fpr": 0.0001,
+          "alerts_10k": 0.4,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0063,
+          "fpr": 0.0001,
+          "alerts_10k": 0.4,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic_to_ton",
+      "model": "mlp",
+      "psri_pf": 0.8116,
+      "r_ood": 0.5264,
+      "mmd": 0.8144,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.0063,
+          "fpr": 0.0001,
+          "alerts_10k": 0.4,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.2374,
+          "fpr": 0.0046,
+          "alerts_10k": 617.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.2374,
+          "fpr": 0.0046,
+          "alerts_10k": 617.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.2374,
+          "fpr": 0.0046,
+          "alerts_10k": 617.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": true,
+          "mcc": null,
+          "fpr": null,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "dos_cic_to_unsw",
+      "model": "random_forest",
+      "psri_pf": 0.4318,
+      "r_ood": 0.1808,
+      "mmd": 0.347,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.0181,
+          "fpr": 0.001,
+          "alerts_10k": 6.52,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0469,
+          "fpr": 0.0107,
+          "alerts_10k": 77.86,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0181,
+          "fpr": 0.001,
+          "alerts_10k": 6.52,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0469,
+          "fpr": 0.0107,
+          "alerts_10k": 77.86,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.0181,
+          "fpr": 0.001,
+          "alerts_10k": 6.52,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "dos_cic_to_unsw",
+      "model": "xgboost",
+      "psri_pf": 0.4318,
+      "r_ood": 0.1808,
+      "mmd": 0.347,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.1068,
+          "fpr": 0.0346,
+          "alerts_10k": 232.37,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0848,
+          "fpr": 0.0582,
+          "alerts_10k": 456.99,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.1068,
+          "fpr": 0.0346,
+          "alerts_10k": 232.37,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0848,
+          "fpr": 0.0582,
+          "alerts_10k": 456.99,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.1068,
+          "fpr": 0.0346,
+          "alerts_10k": 232.37,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "dos_cic_to_unsw",
+      "model": "lightgbm",
+      "psri_pf": 0.4318,
+      "r_ood": 0.1808,
+      "mmd": 0.347,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.0013,
+          "fpr": 0.0006,
+          "alerts_10k": 5.3,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0063,
+          "fpr": 0.0064,
+          "alerts_10k": 60.74,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0013,
+          "fpr": 0.0006,
+          "alerts_10k": 5.3,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0063,
+          "fpr": 0.0064,
+          "alerts_10k": 60.74,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.0013,
+          "fpr": 0.0006,
+          "alerts_10k": 5.3,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "dos_cic_to_unsw",
+      "model": "catboost",
+      "psri_pf": 0.4318,
+      "r_ood": 0.1808,
+      "mmd": 0.347,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.0016,
+          "fpr": 0.0003,
+          "alerts_10k": 3.26,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0221,
+          "fpr": 0.0096,
+          "alerts_10k": 81.94,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0016,
+          "fpr": 0.0003,
+          "alerts_10k": 3.26,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0221,
+          "fpr": 0.0096,
+          "alerts_10k": 81.94,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.0016,
+          "fpr": 0.0003,
+          "alerts_10k": 3.26,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "dos_cic_to_unsw",
+      "model": "svm",
+      "psri_pf": 0.4318,
+      "r_ood": 0.1808,
+      "mmd": 0.347,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.057,
+          "fpr": 0.0662,
+          "alerts_10k": 568.28,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.2738,
+          "fpr": 0.2807,
+          "alerts_10k": 2028.94,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.057,
+          "fpr": 0.0662,
+          "alerts_10k": 568.28,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.2738,
+          "fpr": 0.2807,
+          "alerts_10k": 2028.94,
+          "cat_fail": true
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.057,
+          "fpr": 0.0662,
+          "alerts_10k": 568.28,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "dos_cic_to_unsw",
+      "model": "mlp",
+      "psri_pf": 0.4318,
+      "r_ood": 0.1808,
+      "mmd": 0.347,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.0353,
+          "fpr": 0.0538,
+          "alerts_10k": 483.9,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.2709,
+          "fpr": 0.3217,
+          "alerts_10k": 2398.7,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0353,
+          "fpr": 0.0538,
+          "alerts_10k": 483.9,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.2709,
+          "fpr": 0.3217,
+          "alerts_10k": 2398.7,
+          "cat_fail": true
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.0353,
+          "fpr": 0.0538,
+          "alerts_10k": 483.9,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_hikari21",
+      "model": "random_forest",
+      "psri_pf": 0.4029,
+      "r_ood": 0.077,
+      "mmd": 0.5151,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.2412,
+          "fpr": 0.1563,
+          "alerts_10k": 1042.13,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.2412,
+          "fpr": 0.1563,
+          "alerts_10k": 1042.13,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_hikari21",
+      "model": "xgboost",
+      "psri_pf": 0.4029,
+      "r_ood": 0.077,
+      "mmd": 0.5151,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.2417,
+          "fpr": 0.157,
+          "alerts_10k": 1046.41,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.2417,
+          "fpr": 0.157,
+          "alerts_10k": 1046.41,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_hikari21",
+      "model": "lightgbm",
+      "psri_pf": 0.4029,
+      "r_ood": 0.077,
+      "mmd": 0.5151,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.2411,
+          "fpr": 0.1563,
+          "alerts_10k": 1041.84,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.2411,
+          "fpr": 0.1563,
+          "alerts_10k": 1041.84,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_hikari21",
+      "model": "catboost",
+      "psri_pf": 0.4029,
+      "r_ood": 0.077,
+      "mmd": 0.5151,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.2412,
+          "fpr": 0.1563,
+          "alerts_10k": 1042.13,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.2412,
+          "fpr": 0.1563,
+          "alerts_10k": 1042.13,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_hikari21",
+      "model": "svm",
+      "psri_pf": 0.4029,
+      "r_ood": 0.077,
+      "mmd": 0.5151,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.2475,
+          "fpr": 0.1637,
+          "alerts_10k": 1091.44,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.627,
+          "fpr": 0.6602,
+          "alerts_10k": 4401.4,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.627,
+          "fpr": 0.6602,
+          "alerts_10k": 4401.4,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.627,
+          "fpr": 0.6602,
+          "alerts_10k": 4401.4,
+          "cat_fail": true
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.2475,
+          "fpr": 0.1637,
+          "alerts_10k": 1091.44,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "cic17_to_hikari21",
+      "model": "mlp",
+      "psri_pf": 0.4029,
+      "r_ood": 0.077,
+      "mmd": 0.5151,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.251,
+          "fpr": 0.1679,
+          "alerts_10k": 1119.09,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.6309,
+          "fpr": 0.6648,
+          "alerts_10k": 4432.19,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.6309,
+          "fpr": 0.6648,
+          "alerts_10k": 4432.19,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.6309,
+          "fpr": 0.6648,
+          "alerts_10k": 4432.19,
+          "cat_fail": true
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.251,
+          "fpr": 0.1679,
+          "alerts_10k": 1119.09,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_hikari21",
+      "model": "random_forest",
+      "psri_pf": 0.2961,
+      "r_ood": 0.1065,
+      "mmd": 0.2541,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.1353,
+          "fpr": 0.1054,
+          "alerts_10k": 794.71,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0092,
+          "fpr": 0.0003,
+          "alerts_10k": 1.71,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.1353,
+          "fpr": 0.1054,
+          "alerts_10k": 794.71,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0092,
+          "fpr": 0.0003,
+          "alerts_10k": 1.71,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.1353,
+          "fpr": 0.1054,
+          "alerts_10k": 794.71,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_hikari21",
+      "model": "xgboost",
+      "psri_pf": 0.2961,
+      "r_ood": 0.1065,
+      "mmd": 0.2541,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.2739,
+          "fpr": 0.1965,
+          "alerts_10k": 1310.93,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.2739,
+          "fpr": 0.1965,
+          "alerts_10k": 1310.93,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0,
+          "fpr": 0.0,
+          "alerts_10k": 0.0,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.2739,
+          "fpr": 0.1965,
+          "alerts_10k": 1310.93,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_hikari21",
+      "model": "lightgbm",
+      "psri_pf": 0.2961,
+      "r_ood": 0.1065,
+      "mmd": 0.2541,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.2924,
+          "fpr": 0.2218,
+          "alerts_10k": 1483.38,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0053,
+          "fpr": 0.0001,
+          "alerts_10k": 0.57,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.2924,
+          "fpr": 0.2218,
+          "alerts_10k": 1483.38,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0053,
+          "fpr": 0.0001,
+          "alerts_10k": 0.57,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.2924,
+          "fpr": 0.2218,
+          "alerts_10k": 1483.38,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_hikari21",
+      "model": "catboost",
+      "psri_pf": 0.2961,
+      "r_ood": 0.1065,
+      "mmd": 0.2541,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.2983,
+          "fpr": 0.2317,
+          "alerts_10k": 1552.93,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0038,
+          "fpr": 0.0,
+          "alerts_10k": 0.29,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.2983,
+          "fpr": 0.2317,
+          "alerts_10k": 1552.93,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0038,
+          "fpr": 0.0,
+          "alerts_10k": 0.29,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.2983,
+          "fpr": 0.2317,
+          "alerts_10k": 1552.93,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_hikari21",
+      "model": "svm",
+      "psri_pf": 0.2961,
+      "r_ood": 0.1065,
+      "mmd": 0.2541,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.552,
+          "fpr": 0.5723,
+          "alerts_10k": 3826.46,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.4776,
+          "fpr": 0.4699,
+          "alerts_10k": 3132.66,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.552,
+          "fpr": 0.5723,
+          "alerts_10k": 3826.46,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.4776,
+          "fpr": 0.4699,
+          "alerts_10k": 3132.66,
+          "cat_fail": true
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.552,
+          "fpr": 0.5723,
+          "alerts_10k": 3826.46,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "unsw_to_hikari21",
+      "model": "mlp",
+      "psri_pf": 0.2961,
+      "r_ood": 0.1065,
+      "mmd": 0.2541,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": -0.2325,
+          "fpr": 0.1549,
+          "alerts_10k": 1045.55,
+          "cat_fail": true
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.4702,
+          "fpr": 0.4599,
+          "alerts_10k": 3065.67,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.2325,
+          "fpr": 0.1549,
+          "alerts_10k": 1045.55,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.4702,
+          "fpr": 0.4599,
+          "alerts_10k": 3065.67,
+          "cat_fail": true
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": -0.2325,
+          "fpr": 0.1549,
+          "alerts_10k": 1045.55,
+          "cat_fail": true
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "hikari_21_to_22_longitudinal",
+      "model": "random_forest",
+      "psri_pf": 0.3209,
+      "r_ood": 0.0015,
+      "mmd": 0.352,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.4904,
+          "fpr": 0.0065,
+          "alerts_10k": 261.3,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0132,
+          "fpr": 0.0453,
+          "alerts_10k": 460.04,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0132,
+          "fpr": 0.0453,
+          "alerts_10k": 460.04,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0132,
+          "fpr": 0.0453,
+          "alerts_10k": 460.04,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.4904,
+          "fpr": 0.0065,
+          "alerts_10k": 261.3,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "hikari_21_to_22_longitudinal",
+      "model": "xgboost",
+      "psri_pf": 0.3209,
+      "r_ood": 0.0015,
+      "mmd": 0.352,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.5507,
+          "fpr": 0.0081,
+          "alerts_10k": 325.55,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0062,
+          "fpr": 0.0696,
+          "alerts_10k": 692.27,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0062,
+          "fpr": 0.0696,
+          "alerts_10k": 692.27,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0062,
+          "fpr": 0.0696,
+          "alerts_10k": 692.27,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.5507,
+          "fpr": 0.0081,
+          "alerts_10k": 325.55,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "hikari_21_to_22_longitudinal",
+      "model": "lightgbm",
+      "psri_pf": 0.3209,
+      "r_ood": 0.0015,
+      "mmd": 0.352,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.5319,
+          "fpr": 0.0086,
+          "alerts_10k": 320.77,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.0112,
+          "fpr": 0.0762,
+          "alerts_10k": 754.39,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.0112,
+          "fpr": 0.0762,
+          "alerts_10k": 754.39,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.0112,
+          "fpr": 0.0762,
+          "alerts_10k": 754.39,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.5319,
+          "fpr": 0.0086,
+          "alerts_10k": 320.77,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "hikari_21_to_22_longitudinal",
+      "model": "catboost",
+      "psri_pf": 0.3209,
+      "r_ood": 0.0015,
+      "mmd": 0.352,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.4431,
+          "fpr": 0.01,
+          "alerts_10k": 284.72,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": -0.022,
+          "fpr": 0.0902,
+          "alerts_10k": 886.24,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": -0.022,
+          "fpr": 0.0902,
+          "alerts_10k": 886.24,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": -0.022,
+          "fpr": 0.0902,
+          "alerts_10k": 886.24,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.4431,
+          "fpr": 0.01,
+          "alerts_10k": 284.72,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "hikari_21_to_22_longitudinal",
+      "model": "svm",
+      "psri_pf": 0.3209,
+      "r_ood": 0.0015,
+      "mmd": 0.352,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.3484,
+          "fpr": 0.1159,
+          "alerts_10k": 1467.6,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0645,
+          "fpr": 0.3853,
+          "alerts_10k": 3932.17,
+          "cat_fail": true
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0645,
+          "fpr": 0.3853,
+          "alerts_10k": 3932.17,
+          "cat_fail": true
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0645,
+          "fpr": 0.3853,
+          "alerts_10k": 3932.17,
+          "cat_fail": true
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.3484,
+          "fpr": 0.1159,
+          "alerts_10k": 1467.6,
+          "cat_fail": false
+        }
+      }
+    },
+    {
+      "partition_seed": 1,
+      "model_seed": 7,
+      "cohort": "hikari_21_to_22_longitudinal",
+      "model": "mlp",
+      "psri_pf": 0.3209,
+      "r_ood": 0.0015,
+      "mmd": 0.352,
+      "psri_pf_action": "adapt_coral_q",
+      "policies": {
+        "none": {
+          "abstained": false,
+          "mcc": 0.4625,
+          "fpr": 0.0567,
+          "alerts_10k": 898.52,
+          "cat_fail": false
+        },
+        "coral": {
+          "abstained": false,
+          "mcc": 0.0467,
+          "fpr": 0.2969,
+          "alerts_10k": 3022.69,
+          "cat_fail": false
+        },
+        "mmd_gated": {
+          "abstained": false,
+          "mcc": 0.0467,
+          "fpr": 0.2969,
+          "alerts_10k": 3022.69,
+          "cat_fail": false
+        },
+        "psri_pf_coral": {
+          "abstained": false,
+          "mcc": 0.0467,
+          "fpr": 0.2969,
+          "alerts_10k": 3022.69,
+          "cat_fail": false
+        },
+        "psri_pf_abstain": {
+          "abstained": false,
+          "mcc": 0.4625,
+          "fpr": 0.0567,
+          "alerts_10k": 898.52,
+          "cat_fail": false
+        }
+      }
+    }
+  ]
+}
