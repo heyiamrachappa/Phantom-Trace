@@ -1,0 +1,191 @@
+{
+  "CTU-IoT-Malware-Capture-1-1": {
+    "pcap_flows_total": 625468,
+    "zeek_rows_total": 1008748,
+    "matched_flows": 608524,
+    "match_rate_vs_pcap_pct": 97.29,
+    "label_counts": {
+      "Benign|-": 417355,
+      "Malicious|C&C": 8,
+      "Malicious|PartOfAHorizontalPortScan": 191161
+    },
+    "unique_src_ips": 2,
+    "verify_duration_s": {
+      "spearman_rho": 0.9734,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 67.97
+    },
+    "verify_packet_count": {
+      "spearman_rho": 0.9979,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 68.88
+    },
+    "verify_payload_bytes": {
+      "spearman_rho": 0.2744,
+      "median_abs_err": 12.0,
+      "exact_match_pct": 34.09
+    },
+    "verify_ip_bytes": {
+      "spearman_rho": 0.9988,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 68.88
+    },
+    "verify_iat_vs_dur_over_pkts": {
+      "spearman_rho": 1.0,
+      "median_abs_err_s": 0.0,
+      "pct_zero_pcap_iat": 66.09,
+      "pct_zero_zeek_dur": 66.17
+    }
+  },
+  "CTU-IoT-Malware-Capture-3-1": {
+    "pcap_flows_total": 83577,
+    "zeek_rows_total": 156103,
+    "matched_flows": 82398,
+    "match_rate_vs_pcap_pct": 98.59,
+    "label_counts": {
+      "Benign|-": 3019,
+      "Malicious|Attack": 5961,
+      "Malicious|C&C": 8,
+      "Malicious|PartOfAHorizontalPortScan": 73410
+    },
+    "unique_src_ips": 2,
+    "verify_duration_s": {
+      "spearman_rho": 0.7555,
+      "median_abs_err": 4.0101,
+      "exact_match_pct": 11.76
+    },
+    "verify_packet_count": {
+      "spearman_rho": 0.9567,
+      "median_abs_err": 1.0,
+      "exact_match_pct": 12.29
+    },
+    "verify_payload_bytes": {
+      "spearman_rho": 0.9982,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 99.23
+    },
+    "verify_ip_bytes": {
+      "spearman_rho": 0.9584,
+      "median_abs_err": 60.0,
+      "exact_match_pct": 12.29
+    },
+    "verify_iat_vs_dur_over_pkts": {
+      "spearman_rho": 0.9953,
+      "median_abs_err_s": 0.583736,
+      "pct_zero_pcap_iat": 0.95,
+      "pct_zero_zeek_dur": 0.95
+    }
+  },
+  "CTU-IoT-Malware-Capture-34-1": {
+    "pcap_flows_total": 5306,
+    "zeek_rows_total": 23145,
+    "matched_flows": 5277,
+    "match_rate_vs_pcap_pct": 99.45,
+    "label_counts": {
+      "Benign|-": 905,
+      "Malicious|C&C": 4055,
+      "Malicious|DDoS": 211,
+      "Malicious|PartOfAHorizontalPortScan": 106
+    },
+    "unique_src_ips": 2,
+    "verify_duration_s": {
+      "spearman_rho": 0.7127,
+      "median_abs_err": 4.0799,
+      "exact_match_pct": 47.03
+    },
+    "verify_packet_count": {
+      "spearman_rho": 0.9059,
+      "median_abs_err": 1.0,
+      "exact_match_pct": 45.29
+    },
+    "verify_payload_bytes": {
+      "spearman_rho": 0.76,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 81.49
+    },
+    "verify_ip_bytes": {
+      "spearman_rho": 0.8266,
+      "median_abs_err": 60.0,
+      "exact_match_pct": 45.25
+    },
+    "verify_iat_vs_dur_over_pkts": {
+      "spearman_rho": 0.9802,
+      "median_abs_err_s": 0.596763,
+      "pct_zero_pcap_iat": 15.75,
+      "pct_zero_zeek_dur": 17.87
+    }
+  },
+  "CTU-IoT-Malware-Capture-20-1": {
+    "pcap_flows_total": 1453,
+    "zeek_rows_total": 3209,
+    "matched_flows": 1453,
+    "match_rate_vs_pcap_pct": 100.0,
+    "label_counts": {
+      "Benign|-": 1446,
+      "Malicious|C&C-Torii": 7
+    },
+    "unique_src_ips": 1,
+    "verify_duration_s": {
+      "spearman_rho": 0.719,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 91.26
+    },
+    "verify_packet_count": {
+      "spearman_rho": 0.7028,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 91.19
+    },
+    "verify_payload_bytes": {
+      "spearman_rho": 0.7325,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 54.37
+    },
+    "verify_ip_bytes": {
+      "spearman_rho": 0.7623,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 91.19
+    },
+    "verify_iat_vs_dur_over_pkts": {
+      "spearman_rho": 0.9996,
+      "median_abs_err_s": 0.000375,
+      "pct_zero_pcap_iat": 37.1,
+      "pct_zero_zeek_dur": 44.53
+    }
+  },
+  "CTU-Honeypot-Capture-4-1": {
+    "pcap_flows_total": 440,
+    "zeek_rows_total": 452,
+    "matched_flows": 440,
+    "match_rate_vs_pcap_pct": 100.0,
+    "label_counts": {
+      "benign|-": 440
+    },
+    "unique_src_ips": 1,
+    "verify_duration_s": {
+      "spearman_rho": 0.9838,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 88.64
+    },
+    "verify_packet_count": {
+      "spearman_rho": 0.9999,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 98.18
+    },
+    "verify_payload_bytes": {
+      "spearman_rho": 0.9998,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 99.09
+    },
+    "verify_ip_bytes": {
+      "spearman_rho": 0.9995,
+      "median_abs_err": 0.0,
+      "exact_match_pct": 98.18
+    },
+    "verify_iat_vs_dur_over_pkts": {
+      "spearman_rho": 0.9936,
+      "median_abs_err_s": 0.006492,
+      "pct_zero_pcap_iat": 0.23,
+      "pct_zero_zeek_dur": 0.23
+    }
+  }
+}
