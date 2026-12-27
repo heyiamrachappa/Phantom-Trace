@@ -1,0 +1,198 @@
+{
+  "task": "Task 2: Multi-partition inductive adaptation (5 partitions x 5 model seeds)",
+  "note": "Clean re-implementation (09_multi_partition_adaptation.py from external zip was absent locally); cached per (partition_seed, model_seed).",
+  "partitions": [
+    42,
+    1,
+    2,
+    3,
+    4
+  ],
+  "model_seeds": [
+    42,
+    7,
+    13,
+    99,
+    2024
+  ],
+  "n_total_cells": 1500,
+  "runtime_s": 2595.2,
+  "policy_summary": {
+    "none": {
+      "n_total_cells": 1500,
+      "n_accepted_cells": 1500,
+      "n_abstained_cells": 0,
+      "coverage_pct": 100.0,
+      "accepted_mean_mcc": 0.0849,
+      "accepted_mcc_cohort_ci95": [
+        -0.1145,
+        0.3328
+      ],
+      "risk_adjusted_mcc": 0.0849,
+      "accepted_mean_fpr": 0.124,
+      "accepted_fpr_cohort_ci95": [
+        0.0498,
+        0.1984
+      ],
+      "accepted_mean_alerts_10k": 1479.1,
+      "catastrophic_failures": 580,
+      "catastrophic_failure_pct_accepted": 38.67,
+      "cat_fail_pct_cohort_ci95": [
+        10.65,
+        68.0
+      ]
+    },
+    "coral": {
+      "n_total_cells": 1500,
+      "n_accepted_cells": 1500,
+      "n_abstained_cells": 0,
+      "coverage_pct": 100.0,
+      "accepted_mean_mcc": 0.0706,
+      "accepted_mcc_cohort_ci95": [
+        -0.0686,
+        0.2547
+      ],
+      "risk_adjusted_mcc": 0.0706,
+      "accepted_mean_fpr": 0.1474,
+      "accepted_fpr_cohort_ci95": [
+        0.079,
+        0.2164
+      ],
+      "accepted_mean_alerts_10k": 1735.3,
+      "catastrophic_failures": 350,
+      "catastrophic_failure_pct_accepted": 23.33,
+      "cat_fail_pct_cohort_ci95": [
+        12.27,
+        34.74
+      ]
+    },
+    "mmd_gated": {
+      "n_total_cells": 1500,
+      "n_accepted_cells": 1500,
+      "n_abstained_cells": 0,
+      "coverage_pct": 100.0,
+      "accepted_mean_mcc": 0.1027,
+      "accepted_mcc_cohort_ci95": [
+        -0.088,
+        0.3436
+      ],
+      "risk_adjusted_mcc": 0.1027,
+      "accepted_mean_fpr": 0.1205,
+      "accepted_fpr_cohort_ci95": [
+        0.0448,
+        0.1979
+      ],
+      "accepted_mean_alerts_10k": 1551.8,
+      "catastrophic_failures": 321,
+      "catastrophic_failure_pct_accepted": 21.4,
+      "cat_fail_pct_cohort_ci95": [
+        4.0,
+        43.22
+      ]
+    },
+    "psri_pf_coral": {
+      "n_total_cells": 1500,
+      "n_accepted_cells": 1350,
+      "n_abstained_cells": 150,
+      "coverage_pct": 90.0,
+      "accepted_mean_mcc": 0.107,
+      "accepted_mcc_cohort_ci95": [
+        -0.0772,
+        0.3584
+      ],
+      "risk_adjusted_mcc": 0.0963,
+      "accepted_mean_fpr": 0.1388,
+      "accepted_fpr_cohort_ci95": [
+        0.0641,
+        0.2134
+      ],
+      "accepted_mean_alerts_10k": 1774.9,
+      "catastrophic_failures": 286,
+      "catastrophic_failure_pct_accepted": 21.19,
+      "cat_fail_pct_cohort_ci95": [
+        8.81,
+        34.08
+      ]
+    },
+    "psri_pf_abstain": {
+      "n_total_cells": 1500,
+      "n_accepted_cells": 1200,
+      "n_abstained_cells": 300,
+      "coverage_pct": 80.0,
+      "accepted_mean_mcc": 0.1138,
+      "accepted_mcc_cohort_ci95": [
+        -0.1388,
+        0.4153
+      ],
+      "risk_adjusted_mcc": 0.091,
+      "accepted_mean_fpr": 0.1268,
+      "accepted_fpr_cohort_ci95": [
+        0.0454,
+        0.2139
+      ],
+      "accepted_mean_alerts_10k": 1570.3,
+      "catastrophic_failures": 460,
+      "catastrophic_failure_pct_accepted": 38.33,
+      "cat_fail_pct_cohort_ci95": [
+        2.5,
+        75.0
+      ]
+    }
+  },
+  "matched_accepted_comparisons": {
+    "psri_pf_coral_minus_none": {
+      "n_matched_cells": 1350,
+      "delta_mcc": 0.0061,
+      "delta_mcc_cohort_ci95": [
+        -0.1489,
+        0.1358
+      ],
+      "delta_fpr": 0.026,
+      "delta_fpr_cohort_ci95": [
+        -0.0956,
+        0.1399
+      ],
+      "delta_cat_fail_pp": -12.89,
+      "delta_cat_fail_pp_cohort_ci95": [
+        -48.15,
+        18.52
+      ]
+    },
+    "psri_pf_coral_minus_coral": {
+      "n_matched_cells": 1350,
+      "delta_mcc": 0.0279,
+      "delta_mcc_cohort_ci95": [
+        0.0,
+        0.0833
+      ],
+      "delta_fpr": -0.0249,
+      "delta_fpr_cohort_ci95": [
+        -0.0728,
+        0.0
+      ],
+      "delta_cat_fail_pp": -4.74,
+      "delta_cat_fail_pp_cohort_ci95": [
+        -12.74,
+        0.0
+      ]
+    },
+    "psri_pf_coral_minus_mmd_gated": {
+      "n_matched_cells": 1350,
+      "delta_mcc": -0.0079,
+      "delta_mcc_cohort_ci95": [
+        -0.0498,
+        0.0465
+      ],
+      "delta_fpr": 0.005,
+      "delta_fpr_cohort_ci95": [
+        -0.0357,
+        0.0373
+      ],
+      "delta_cat_fail_pp": -2.59,
+      "delta_cat_fail_pp_cohort_ci95": [
+        -21.11,
+        10.22
+      ]
+    }
+  }
+}
