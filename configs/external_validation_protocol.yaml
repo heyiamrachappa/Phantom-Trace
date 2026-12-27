@@ -1,0 +1,100 @@
+# Frozen External Validation Protocol (Pre-Registration)
+# Committed BEFORE loading or inspecting any new external dataset.
+# Do NOT modify any formula, threshold, model, seed, or criterion after inspecting external data.
+
+protocol_version: "1.0-frozen"
+date_frozen: "2026-12-27"
+branch: "journal-strengthening-v9"
+
+psri_pf:
+  formula: "1 - (1 - r_schema) * (1 - r_w1) * (1 - r_ood)"
+  components:
+    r_schema: "sum_j w_j * 1[(std_s_j < 1e-9 and std_t_j >= 1e-9) or (std_s_j >= 1e-9 and std_t_j < 1e-9)]"
+    r_w1: "sum_j w_j * min(1.0, 2.0 * W1(F_s_j(X_s_j), F_s_j(X_t_j)))"
+    r_ood: "sum_j w_j * mean((X_t_j < Q_0.01(X_s_j)) or (X_t_j > Q_0.99(X_s_j)))"
+  weights: "uniform w_j = 1 / d"
+  subsample_source_max: 15000
+  subsample_target_max: 25000
+  target_labels_used: false
+  implementation_ref: "src/psri.py:compute_psri_data_profile (key: r_data_nor_pf)"
+
+baselines:
+  - name: "baseline_mmd"
+    description: "Unbiased squared RBF MMD root in source-ECDF rank space (max_n=1200, seed=42)"
+  - name: "r_w1"
+    description: "Bounded rank-ECDF 1D Wasserstein distance"
+  - name: "baseline_ks"
+    description: "Mean per-feature two-sample Kolmogorov-Smirnov statistic"
+  - name: "baseline_c2st"
+    description: "2 * max(0, C2ST LogisticRegression AUC - 0.5) in rank-ECDF space"
+  - name: "psri_orig"
+    description: "Original support-gap PSRI: 1 - (1 - max(r_schema, r_supp)) * (1 - r_w1) * (1 - r_ood)"
+
+gate_thresholds:
+  deploy_direct_max: 0.25
+  abstain_min: 0.85
+  supp_abstain_min: 0.30
+  schema_mask_min: 0.25
+  ood_abstain_min: 0.35
+  delta_ppr_direct_max: 0.20
+  mmd_gate_threshold: 0.35
+
+models:
+  - random_forest
+  - xgboost
+  - lightgbm
+  - catboost
+  - svm
+  - isolation_forest
+  - mlp
+  - autoencoder
+  - ft_transformer
+
+seeds: [42, 7, 13, 99, 2024, 101, 202, 303, 404, 505]
+deterministic_solvers: ["svm"]
+
+failure_definitions:
+  prediction_failure: "target_mcc < 0.20"
+  deployment_catastrophic_failure: "target_mcc < -0.10 or target_fpr > 0.35"
+
+feature_schema:
+  5_core:
+    - flow_duration_s
+    - flow_pkt_count
+    - flow_bytes
+    - flow_size_mean
+    - flow_iat_mean_s
+  units: "SI seconds (s) for duration and IAT mean; count for packets; bytes for volume and mean packet size"
+
+statistical_test:
+  method: "paired_bootstrap"
+  n_resamples: 2000
+  seed: 42
+  alpha: 0.05
+  primary_comparison: "AUROC(PSRI_PF) - AUROC(baseline_mmd)"
+  secondary_comparisons:
+    - "AUROC(PSRI_PF) - AUROC(r_w1)"
+    - "AUROC(PSRI_PF) - AUROC(baseline_ks)"
+    - "AUROC(PSRI_PF) - AUROC(baseline_c2st)"
+
+success_criterion:
+  psri_pf_superior: >-
+    PSRI_PF is claimed superior to a baseline on external validation ONLY IF
+    (a) its point AUROC on the unseen external lab dataset exceeds the baseline's AUROC, AND
+    (b) the 95% paired bootstrap confidence interval for delta_AUROC = AUROC(PSRI_PF) - AUROC(baseline)
+    lies strictly above 0.0.
+  psri_pf_non_inferior_tie: >-
+    If the 95% paired bootstrap CI contains 0.0, report no statistically significant difference
+    (do NOT claim superiority).
+  psri_pf_inferior: >-
+    If the 95% paired bootstrap CI lies strictly below 0.0, report PSRI_PF as inferior.
+
+candidate_external_lab_constraints:
+  excluded_labs:
+    - "Canadian Institute for Cybersecurity (CIC-IDS-2017, CSE-CIC-IDS2018, CIC-IoT-2023)"
+    - "UNSW Canberra (UNSW-NB15)"
+    - "University of Queensland (NF-ToN-IoT-v2, NF-BoT-IoT)"
+    - "Keio University (HIKARI-2021, HIKARI-2022)"
+  note: >-
+    CIC-IoT-2023 originates from the Canadian Institute for Cybersecurity (already present in the paper)
+    and must be labeled a new dataset, NOT a new capture lab.
