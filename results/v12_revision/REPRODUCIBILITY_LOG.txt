@@ -1,0 +1,52 @@
+=== PhantomTrace V12 Revision — Reproducibility Log ===
+Generated (UTC): 2026-12-28T13:43:56Z
+Branch: v11-fixes-and-real-tools
+Parent Commit: 19a9c846fd33164fc55d6e9dc15d3a9bb8b9f80e
+Host OS: Linux 7.0.0-56-generic x86_64 GNU/Linux
+CPU cores: 16
+
+=== Pinned Software & Container Versions ===
+venv Python: Python 3.14.4
+venv: numpy=2.3.5, pandas=2.3.3, scipy=1.16.3, sklearn=1.7.2, xgboost=3.0.4, matplotlib=3.10.7+dfsg1, pyarrow=26.0.0
+venv_tools Python: Python 3.14.4
+venv_tools: nfstream=6.6.0, cicflowmeter=0.5.0, scapy=2.8.0, pandas=2.3.3, numpy=2.3.5, scipy=1.18.1, pyarrow=26.0.0
+Docker Zeek: zeek/zeek:7.0.5 e91c03763aaa 713MB
+
+=== Exact Extraction Scope Notes (Transparent Provenance) ===
+- lab1_ctu_iot23 (CTU Prague, Czechia): full Capture-1-1 & Capture-3-1 PCAPs (CFM empty_fwd_hits=5 caught by safe_min)
+- lab2_farmflow (Polytechnic of Leiria, Portugal): full continuous 08_2022 & 09_2022 *_original.pcap files (empty_fwd_hits=0)
+- lab3_dapt2020_asu (Arizona State Univ., USA): full day1_edge.pcap & day2_edge.pcap (empty_fwd_hits=0)
+- lab4_cic_iot_2023 (UNB CIC IoT testbed, Canada; shared org w/ CIC-IDS-2017): deterministic libpcap slices (Recon-PortScan 250k pkts, Recon-OSScan 250k pkts, BenignTraffic3 400k pkts; CFM empty_fwd_hits=7 caught by safe_min)
+- lab5_cic_ids_2017 (UNB CIC Enterprise testbed, Canada; shared org w/ CIC-IoT-2023): Zeek & NFStream on FULL 8.3 GB Friday-WorkingHours.pcap; CICFlowMeter 0.5.0 on time-contiguous 300k-pkt window [1499449880, 1499450300] spanning tcut=1499450108 (empty_fwd_hits=0)
+- NOTE: Python cicflowmeter==0.5.0 retains its unmodified pkt-1 double-count bug and L2 frame bytes so outputs reflect the real published tool.
+- NOTE: NFStream 6.6.0 truncates bidirectional_duration_ms to integer ms (documented across all 5/5 sources in exp2_sources_inventory.csv).
+- NOTE: Zeek 7.0.5 exact TCP flag counts extracted via scripts/v12_zeek_flags.zeek (verified exact match vs NFStream 6.6.0).
+
+=== Exact V12 Run Runtime ===
+experiments/v12_run_all.py runtime: 2338.4s (~39m01s), exit code: 0
+  - Exp 1 & 2: 2,100 rows (1,050 dedup + 1,050 all_rows; 5 sources x 5 tools x 3 models x 5 seeds)
+  - Exp 3: 120 rows (matched 1:1 5-tuples, leave-one-feature-aligned RF+XGB recovery)
+  - Exp 4: 660 rows (paired 5-core vs 17 widened features, identical splits & seeds)
+  - Exp 5: k in {5,10,20,50,100}, 2,160 disjoint cells per k, 20 draws per cell, mixed-class & zero-attack regimes
+
+=== Clean-Clone Verification Test (/tmp/pt_clean_clone_check) ===
+bash -n reproduce_all_tables.sh: PASS
+clean-clone imports: PASS
+-rw-rw-r-- 1 spidey spidey 300 Dec 28 19:14 requirements-tools.txt
+-rw-rw-r-- 1 spidey spidey 295 Dec 28 19:14 requirements.txt
+Clean clone note: verified clean local git clone + bash syntax + module imports; full 39-min rerun was NOT duplicated after the just-completed 2338.4s run on identical code.
+
+=== Output File Checksums (SHA-256) ===
+64c00909a9fe609a4f48a1592a78371d4db0da3280bd846b6d10ada4c48ca842  results/v12_revision/exp1_cross_source_pairs.csv
+3053ee0a15c896e17ef9d74a721abefbb70e7fd5468aa225c39f6a833d41eab3  results/v12_revision/exp1_session_split_summary.csv
+2e0c9f7f2ec33c252b4afbc062fdbdb227d8aa7d482b5df4bc2d8dbc3640eb51  results/v12_revision/exp1_within_source_by_source.csv
+a381a87e2643c59f032e5d8d49f88f95edc12f04348846b1b88c51ea99edfe85  results/v12_revision/exp2_5source_transfer_matrix.csv
+29039ff31103aa05a6bc152609814a29794dd681d644c66927bc3fe83496f161  results/v12_revision/exp2_sources_inventory.csv
+4aee7f0ca55e9d20cbf216b301aefb77fe342241599356f3a6d237593da64678  results/v12_revision/exp3_feature_shift_mechanism.csv
+c03edee96dbbf8a852841996f0f7a5e73800d2e48ffeceb064136fa2048e3a62  results/v12_revision/exp4_5core_vs_widened_mcc.csv
+05d72d52a48f81984e2a11ecac2975abffb1cf310dd5ca8df02295ca42c115bd  results/v12_revision/exp4_widened_features_spec.md
+a515135e49fe381ec4ccd3042c5f3d6a5d4d44a7de3fbd7e0f6f76bebb4c0815  results/v12_revision/exp5_kflow_sweep.csv
+71872990e5c21c929aa02c6da3fc1e5ca7cf4f0e32508f9f8e2afb448308ac2e  results/v12_revision/exp5_zero_attack_regime.csv
+d9ff0ce26eee1dba2c9e087ba38f1d9db4107054c8450157b73e9c0c8d9eac5c  results/v12_revision/fig_exp1_mcc_summary.png
+4701b32861afe16dd52e1f43416f3fd1fd59a33d455155b853eacc02b7ffecb6  results/v12_revision/fig_exp3_mechanism.png
+4d260902be29d5a0c4da9fe00e5c6250739655d1a7c115e2c83c66846fb9d88b  results/v12_revision/fig_exp5_kflow_curves.png

@@ -1,0 +1,61 @@
+mode,source,tool,session_dir,split_rule,n_train,n_val,n_test,tr_prev,te_prev,zero_session_overlap
+dedup,lab1_ctu_iot23,zeek_7_0_5_ip,cap1_to_cap3,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,12939,0.8671,0.7514,True
+dedup,lab1_ctu_iot23,zeek_7_0_5_ip,cap3_to_cap1,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,14185,0.7668,0.862,True
+dedup,lab1_ctu_iot23,zeek_7_0_5_payload,cap1_to_cap3,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,12935,0.8672,0.7515,True
+dedup,lab1_ctu_iot23,zeek_7_0_5_payload,cap3_to_cap1,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,14173,0.7668,0.8619,True
+dedup,lab1_ctu_iot23,nfstream_6_6_0_frame,cap1_to_cap3,capture_disjoint (Capture-1-1 vs Capture-3-1),6647,1662,1424,0.9475,0.0499,True
+dedup,lab1_ctu_iot23,nfstream_6_6_0_frame,cap3_to_cap1,capture_disjoint (Capture-1-1 vs Capture-3-1),1164,291,8278,0.0498,0.9501,True
+dedup,lab1_ctu_iot23,nfstream_6_6_0_ip,cap1_to_cap3,capture_disjoint (Capture-1-1 vs Capture-3-1),6653,1664,1161,0.9475,0.0612,True
+dedup,lab1_ctu_iot23,nfstream_6_6_0_ip,cap3_to_cap1,capture_disjoint (Capture-1-1 vs Capture-3-1),1164,291,8023,0.0498,0.95,True
+dedup,lab1_ctu_iot23,cicflowmeter_0_5_0,cap1_to_cap3,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.7691,0.8549,True
+dedup,lab1_ctu_iot23,cicflowmeter_0_5_0,cap3_to_cap1,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.8556,0.7681,True
+dedup,lab2_farmflow,zeek_7_0_5_ip,08_to_09,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),1465,367,2847,0.1734,0.137,True
+dedup,lab2_farmflow,zeek_7_0_5_ip,09_to_08,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),2420,606,1653,0.1711,0.1174,True
+dedup,lab2_farmflow,zeek_7_0_5_payload,08_to_09,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),1460,365,2819,0.174,0.1305,True
+dedup,lab2_farmflow,zeek_7_0_5_payload,09_to_08,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),2396,600,1648,0.1653,0.1177,True
+dedup,lab2_farmflow,nfstream_6_6_0_frame,08_to_09,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),533,134,511,0.0563,0.2642,True
+dedup,lab2_farmflow,nfstream_6_6_0_frame,09_to_08,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),417,105,656,0.2662,0.0503,True
+dedup,lab2_farmflow,nfstream_6_6_0_ip,08_to_09,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),532,133,423,0.0526,0.3191,True
+dedup,lab2_farmflow,nfstream_6_6_0_ip,09_to_08,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),423,106,559,0.2766,0.0555,True
+dedup,lab2_farmflow,cicflowmeter_0_5_0,08_to_09,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),1902,476,4477,0.1567,0.1242,True
+dedup,lab2_farmflow,cicflowmeter_0_5_0,09_to_08,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),3591,898,2366,0.1264,0.153,True
+dedup,lab3_dapt2020_asu,zeek_7_0_5_ip,early_to_late,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),5518,1380,2690,0.2209,0.5509,True
+dedup,lab3_dapt2020_asu,zeek_7_0_5_ip,late_to_early,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),2344,586,6658,0.5149,0.2248,True
+dedup,lab3_dapt2020_asu,zeek_7_0_5_payload,early_to_late,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),5512,1379,2690,0.2212,0.5509,True
+dedup,lab3_dapt2020_asu,zeek_7_0_5_payload,late_to_early,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),2342,586,6653,0.5154,0.225,True
+dedup,lab3_dapt2020_asu,nfstream_6_6_0_frame,early_to_late,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),2972,744,1337,0.3112,0.73,True
+dedup,lab3_dapt2020_asu,nfstream_6_6_0_frame,late_to_early,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),1305,327,3421,0.6452,0.3157,True
+dedup,lab3_dapt2020_asu,nfstream_6_6_0_ip,early_to_late,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),2972,744,1337,0.3112,0.73,True
+dedup,lab3_dapt2020_asu,nfstream_6_6_0_ip,late_to_early,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),1305,327,3421,0.6452,0.3157,True
+dedup,lab3_dapt2020_asu,cicflowmeter_0_5_0,early_to_late,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),6408,1602,2998,0.1912,0.504,True
+dedup,lab3_dapt2020_asu,cicflowmeter_0_5_0,late_to_early,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),2540,635,7833,0.4807,0.1935,True
+all_rows,lab1_ctu_iot23,zeek_7_0_5_ip,cap1_to_cap3,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.5443,0.978,True
+all_rows,lab1_ctu_iot23,zeek_7_0_5_ip,cap3_to_cap1,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.978,0.5442,True
+all_rows,lab1_ctu_iot23,zeek_7_0_5_payload,cap1_to_cap3,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.5443,0.978,True
+all_rows,lab1_ctu_iot23,zeek_7_0_5_payload,cap3_to_cap1,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.978,0.5442,True
+all_rows,lab1_ctu_iot23,nfstream_6_6_0_frame,cap1_to_cap3,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.3139,0.9605,True
+all_rows,lab1_ctu_iot23,nfstream_6_6_0_frame,cap3_to_cap1,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.9605,0.3138,True
+all_rows,lab1_ctu_iot23,nfstream_6_6_0_ip,cap1_to_cap3,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.3139,0.9605,True
+all_rows,lab1_ctu_iot23,nfstream_6_6_0_ip,cap3_to_cap1,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.9605,0.3138,True
+all_rows,lab1_ctu_iot23,cicflowmeter_0_5_0,cap1_to_cap3,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.3127,0.9592,True
+all_rows,lab1_ctu_iot23,cicflowmeter_0_5_0,cap3_to_cap1,capture_disjoint (Capture-1-1 vs Capture-3-1),8000,2000,15000,0.9593,0.3127,True
+all_rows,lab2_farmflow,zeek_7_0_5_ip,08_to_09,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),5012,1254,15000,0.7508,0.9631,True
+all_rows,lab2_farmflow,zeek_7_0_5_ip,09_to_08,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),8000,2000,6266,0.9631,0.7507,True
+all_rows,lab2_farmflow,zeek_7_0_5_payload,08_to_09,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),5012,1254,15000,0.7508,0.9631,True
+all_rows,lab2_farmflow,zeek_7_0_5_payload,09_to_08,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),8000,2000,6266,0.9631,0.7507,True
+all_rows,lab2_farmflow,nfstream_6_6_0_frame,08_to_09,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),4998,1250,15000,0.7477,0.9627,True
+all_rows,lab2_farmflow,nfstream_6_6_0_frame,09_to_08,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),8000,2000,6248,0.9627,0.7478,True
+all_rows,lab2_farmflow,nfstream_6_6_0_ip,08_to_09,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),4998,1250,15000,0.7477,0.9627,True
+all_rows,lab2_farmflow,nfstream_6_6_0_ip,09_to_08,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),8000,2000,6248,0.9627,0.7478,True
+all_rows,lab2_farmflow,cicflowmeter_0_5_0,08_to_09,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),5364,1341,15000,0.6987,0.9466,True
+all_rows,lab2_farmflow,cicflowmeter_0_5_0,09_to_08,capture_month_disjoint (08_2022 vs 09_2022 *_original.pcap),8000,2000,6705,0.9466,0.6987,True
+all_rows,lab3_dapt2020_asu,zeek_7_0_5_ip,early_to_late,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),6100,1525,3033,0.201,0.5051,True
+all_rows,lab3_dapt2020_asu,zeek_7_0_5_ip,late_to_early,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),2426,607,7625,0.5049,0.2009,True
+all_rows,lab3_dapt2020_asu,zeek_7_0_5_payload,early_to_late,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),6100,1525,3033,0.201,0.5051,True
+all_rows,lab3_dapt2020_asu,zeek_7_0_5_payload,late_to_early,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),2426,607,7625,0.5049,0.2009,True
+all_rows,lab3_dapt2020_asu,nfstream_6_6_0_frame,early_to_late,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),6057,1515,3026,0.2022,0.5063,True
+all_rows,lab3_dapt2020_asu,nfstream_6_6_0_frame,late_to_early,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),2420,606,7572,0.5062,0.2023,True
+all_rows,lab3_dapt2020_asu,nfstream_6_6_0_ip,early_to_late,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),6057,1515,3026,0.2022,0.5063,True
+all_rows,lab3_dapt2020_asu,nfstream_6_6_0_ip,late_to_early,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),2420,606,7572,0.5062,0.2023,True
+all_rows,lab3_dapt2020_asu,cicflowmeter_0_5_0,early_to_late,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),6764,1691,3228,0.1813,0.4746,True
+all_rows,lab3_dapt2020_asu,cicflowmeter_0_5_0,late_to_early,chronological_time_disjoint (day1+early day2 vs late day2 at median attack ts),2582,646,8455,0.4744,0.1812,True
