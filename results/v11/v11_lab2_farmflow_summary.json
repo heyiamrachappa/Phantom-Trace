@@ -1,0 +1,60 @@
+{
+  "captures": [
+    "08_2022_Normal",
+    "08_2022_PortScan",
+    "09_2022_Normal",
+    "09_2022_PortScan"
+  ],
+  "tools": {
+    "zeek_7_0_5_ip": {
+      "parquet": "data/mapped/v11_real_tools/lab2_farmflow__zeek_7_0_5_ip.parquet",
+      "n_flows": 80435,
+      "n_benign": 4297,
+      "n_attack": 76138,
+      "prevalence": 0.94658,
+      "n_unique_5core": 4689,
+      "runtime_s": 7.7,
+      "cfm_empty_fwd_bug_hits": 0
+    },
+    "zeek_7_0_5_payload": {
+      "parquet": "data/mapped/v11_real_tools/lab2_farmflow__zeek_7_0_5_payload.parquet",
+      "n_flows": 80435,
+      "n_benign": 4297,
+      "n_attack": 76138,
+      "prevalence": 0.94658,
+      "n_unique_5core": 4655,
+      "runtime_s": 7.7,
+      "cfm_empty_fwd_bug_hits": 0
+    },
+    "nfstream_6_6_0_frame": {
+      "parquet": "data/mapped/v11_real_tools/lab2_farmflow__nfstream_6_6_0_frame.parquet",
+      "n_flows": 80445,
+      "n_benign": 4343,
+      "n_attack": 76102,
+      "prevalence": 0.94601,
+      "n_unique_5core": 1229,
+      "runtime_s": 11.73,
+      "cfm_empty_fwd_bug_hits": 0
+    },
+    "nfstream_6_6_0_ip": {
+      "parquet": "data/mapped/v11_real_tools/lab2_farmflow__nfstream_6_6_0_ip.parquet",
+      "n_flows": 80445,
+      "n_benign": 4343,
+      "n_attack": 76102,
+      "prevalence": 0.94601,
+      "n_unique_5core": 1102,
+      "runtime_s": 11.66,
+      "cfm_empty_fwd_bug_hits": 0
+    },
+    "cicflowmeter_0_5_0": {
+      "parquet": "data/mapped/v11_real_tools/lab2_farmflow__cicflowmeter_0_5_0.parquet",
+      "n_flows": 82223,
+      "n_benign": 6053,
+      "n_attack": 76170,
+      "prevalence": 0.92638,
+      "n_unique_5core": 6861,
+      "runtime_s": 1006.35,
+      "cfm_empty_fwd_bug_hits": 0
+    }
+  }
+}

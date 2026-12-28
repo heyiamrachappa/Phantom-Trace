@@ -128,3 +128,32 @@ venv/bin/python experiments/stage4_full_study.py
 venv/bin/python scripts/make_v10_figures.py
 venv/bin/python scripts/build_v10_docx.py
 ```
+
+---
+
+## 7. V11 Fixes, Real Version-Pinned Tools, Strict Dedup, Disjoint Audit & 3rd Real Lab (`v11-fixes-and-real-tools`)
+
+**Branch:** `v11-fixes-and-real-tools` (branched from `stage1-audit-and-errors`; NOT merged/pushed to `main`)  
+**Full report:** [V11_FINAL_REPORT.md](file:///home/spidey/PROJECTS/Phantom-Trace/V11_FINAL_REPORT.md)
+
+### Summary of Changes (Items 1–7)
+1. **UNSW `flow_interval_mean` ~2× bug fixed & rerun** (`c3d42b7`, `6bf4ff8`): median `iat / (dur/pkts)` `2.142× → 1.059×` (now passes `test_unsw_iat_invariant_fixed_split_passes`; legacy V8 split retained as `expectedFailure`). Across **77 cohort × model cells**, **57 changed by `|ΔMCC| ≥ 0.02`** (mean `|ΔMCC| = 0.0676`, max `0.4235`, max `|ΔROC| = 0.5650`). Saved in `results/v11/v11_unsw_iat_fix_comparison.json`.
+2. **Real, version-pinned extractors** (`Zeek 7.0.5` Docker, `NFStream 6.6.0`, `CICFlowMeter 0.5.0`) run on all 3 real labs (`15` Parquets, `675` cells). Uncovered upstream defects: `cicflowmeter==0.5.0` double-counts packet 1 (`exact=0.0%`, ratio `0.5×`), outputs L2 frame bytes, crashes on empty-forward flows, and uses wall-clock GC in offline mode; `NFStream 6.6.0` truncates `bidirectional_duration_ms` to integer ms (`ρ=0.402` vs Zeek, collapsing 42.5% of distinct DAPT-2020 flows). Python `src/pcap_extractors.py` validated (`ρ=1.0`, `100.0%` exact IP bytes vs Zeek) and restricted to single-setting ablations (`results/v11/v11_python_single_var_ablations.json`). Fixed Stage 4 Farm-Flow chunk+original duplication by using clean `*_original.pcap` files.
+3. **Strict raw vs. pre-split deduplication** (`results/v11/v11_real_tools_study_results.json`): conflicting-label 5-core tuples dropped before global dedup; `assert == 0` cross-split overlap verified on all 15 datasets.
+   - `within_lab`: `+0.8707` raw (`0.0%` CatFail) → `+0.7261` dedup (`13.3%` CatFail)
+   - `same_lab_cross_tool`: `+0.5905` raw (`13.9%` CatFail) → `+0.5286` dedup (`27.2%` CatFail)
+   - `cross_lab_same_tool`: `-0.1756` raw (`57.8%` CatFail) → `+0.0276` dedup (`51.1%` CatFail)
+   - `cross_lab_cross_tool`: `-0.1338` raw (`61.7%` CatFail) → `+0.0408` dedup (`51.4%` CatFail)
+4. **Capture-disjoint / time-disjoint small-label audit** (`n=900`): `labeled_k10` achieves **`0.8613` AUROC** dedup (`0.7888` raw) vs unlabeled `MMD 0.4765`, `KS 0.5205`, `rank-W1 0.4794`, `PSRI-PF 0.4723` (raw: `0.2831–0.5322`).
+5. **Reversal diagnosis** (`results/v11/v11_reversal_diagnosis.json`, 90 records): large negative MCCs (`-0.67` to `-0.88`) stem from benign/attack class-size inversions across labs (e.g., all 5/5 features flip between CTU IoT-23 and Farm-Flow) compounded by payload-vs-IP byte shifts.
+6. **Third real lab added & synthetic lab removed from all claims**: `Kitsune OS Scan` rejected after inspection (only `51` benign Zeek flows / `6` unique 5-tuples). Replaced with **`DAPT-2020`** (Arizona State University, USA — `10,659–11,684` real flows, `~70%` benign / `~30%` attack). **`lab3_synth_unseen` (`data/synthetic/pcaps/`) removed from all V11 claims.**
+7. **Git-timestamp protocol audit & STOP-gate disclosure**: all protocol YAMLs (`d5c0cb9`, `e97b328`, `c941790`, `c3d42b7`, `d65247b`) committed strictly before their experiment result commits; Stage 1 STOP waited for user approval, while Stages 2/3/4 STOPs proceeded continuously under the user's blanket `"ok caryy on with all the stages"` reply.
+
+### V11 Reproduction Commands
+```bash
+venv/bin/python -m unittest tests/test_stage1_invariants.py -v
+venv/bin/python -u experiments/v11_fix_unsw_rerun.py
+venv_tools/bin/python -u experiments/v11_extract_real_tools.py --validate --labs lab1_ctu_iot23 lab2_farmflow lab3_dapt2020_asu --workers 6
+venv/bin/python -u experiments/v11_real_tools_study.py
+venv/bin/python -u experiments/v11_python_ablations.py
+```

@@ -237,7 +237,12 @@ def _unlabeled_shift_scores(Xtr: np.ndarray, Xte: np.ndarray, seed: int = 42) ->
         rs = np.searchsorted(ref, Xtr[idx_s, j], side="right") / len(ref)
         rt = np.searchsorted(ref, Xte[idx_t, j], side="right") / len(ref)
         w1_vals.append(float(wasserstein_distance(rs, rt)))
-    psri = compute_psri_data_profile(Xtr[idx_s], Xte[idx_t], feature_names=FEATURES_5_CORE, seed=seed)
+    psri = compute_psri_data_profile(
+        pd.DataFrame(Xtr[idx_s], columns=FEATURES_5_CORE),
+        pd.DataFrame(Xte[idx_t], columns=FEATURES_5_CORE),
+        feature_cols=FEATURES_5_CORE,
+        seed=seed,
+    )
     return {
         "mmd": round(mmd, 5),
         "ks_mean": round(float(np.mean(ks_vals)), 5),
@@ -669,6 +674,9 @@ def main():
         modes_out[mode] = res
         splits_by_mode[mode] = sp
         rev_cands[mode] = rc
+        OUT_STUDY.parent.mkdir(parents=True, exist_ok=True)
+        with open(OUT_STUDY.with_suffix(".partial.json"), "w") as f:
+            json.dump({"modes": modes_out}, f, indent=2)
 
     print("\n================ DISJOINT SMALL-LABEL AUDIT ================")
     audits = {}

@@ -1,0 +1,196 @@
+{
+  "protocol": "configs/v11_real_tools_protocol.yaml",
+  "amendment": "configs/v11_lab3_amendment.yaml",
+  "pinned_tools": {
+    "zeek": "docker.io/zeek/zeek:7.0.5 (sha256:e91c03763aaa9f6ca5c9baaa1a868373c3e06422df8cd50977019c59b23905c3)",
+    "nfstream": "6.6.0 (venv_tools)",
+    "cicflowmeter": "0.5.0 (venv_tools; deterministic FlowSession + safe_min empty-forward guard + exact bit-for-bit O(log N) heap GC)"
+  },
+  "labs": {
+    "lab1_ctu_iot23": {
+      "tools": {
+        "zeek_7_0_5_ip": {
+          "parquet": "data/mapped/v11_real_tools/lab1_ctu_iot23__zeek_7_0_5_ip.parquet",
+          "n_flows": 1139683,
+          "n_benign": 454905,
+          "n_attack": 684778,
+          "prevalence": 0.60085,
+          "n_unique_5core": 28178,
+          "pct_unique_5core": 2.47
+        },
+        "zeek_7_0_5_payload": {
+          "parquet": "data/mapped/v11_real_tools/lab1_ctu_iot23__zeek_7_0_5_payload.parquet",
+          "n_flows": 1139683,
+          "n_benign": 454905,
+          "n_attack": 684778,
+          "prevalence": 0.60085,
+          "n_unique_5core": 28164,
+          "pct_unique_5core": 2.47
+        },
+        "nfstream_6_6_0_frame": {
+          "parquet": "data/mapped/v11_real_tools/lab1_ctu_iot23__nfstream_6_6_0_frame.parquet",
+          "n_flows": 684849,
+          "n_benign": 420532,
+          "n_attack": 264317,
+          "prevalence": 0.38595,
+          "n_unique_5core": 9988,
+          "pct_unique_5core": 1.46
+        },
+        "nfstream_6_6_0_ip": {
+          "parquet": "data/mapped/v11_real_tools/lab1_ctu_iot23__nfstream_6_6_0_ip.parquet",
+          "n_flows": 684849,
+          "n_benign": 420532,
+          "n_attack": 264317,
+          "prevalence": 0.38595,
+          "n_unique_5core": 9524,
+          "pct_unique_5core": 1.39
+        },
+        "cicflowmeter_0_5_0": {
+          "parquet": "data/mapped/v11_real_tools/lab1_ctu_iot23__cicflowmeter_0_5_0.parquet",
+          "n_flows": 687105,
+          "n_benign": 422780,
+          "n_attack": 264325,
+          "prevalence": 0.38469,
+          "n_unique_5core": 44485,
+          "pct_unique_5core": 6.47
+        }
+      }
+    },
+    "lab2_farmflow": {
+      "tools": {
+        "zeek_7_0_5_ip": {
+          "parquet": "data/mapped/v11_real_tools/lab2_farmflow__zeek_7_0_5_ip.parquet",
+          "n_flows": 80435,
+          "n_benign": 4297,
+          "n_attack": 76138,
+          "prevalence": 0.94658,
+          "n_unique_5core": 4689,
+          "pct_unique_5core": 5.83,
+          "runtime_s": 7.7,
+          "cfm_empty_fwd_bug_hits": 0
+        },
+        "zeek_7_0_5_payload": {
+          "parquet": "data/mapped/v11_real_tools/lab2_farmflow__zeek_7_0_5_payload.parquet",
+          "n_flows": 80435,
+          "n_benign": 4297,
+          "n_attack": 76138,
+          "prevalence": 0.94658,
+          "n_unique_5core": 4655,
+          "pct_unique_5core": 5.79,
+          "runtime_s": 7.7,
+          "cfm_empty_fwd_bug_hits": 0
+        },
+        "nfstream_6_6_0_frame": {
+          "parquet": "data/mapped/v11_real_tools/lab2_farmflow__nfstream_6_6_0_frame.parquet",
+          "n_flows": 80445,
+          "n_benign": 4343,
+          "n_attack": 76102,
+          "prevalence": 0.94601,
+          "n_unique_5core": 1229,
+          "pct_unique_5core": 1.53,
+          "runtime_s": 11.73,
+          "cfm_empty_fwd_bug_hits": 0
+        },
+        "nfstream_6_6_0_ip": {
+          "parquet": "data/mapped/v11_real_tools/lab2_farmflow__nfstream_6_6_0_ip.parquet",
+          "n_flows": 80445,
+          "n_benign": 4343,
+          "n_attack": 76102,
+          "prevalence": 0.94601,
+          "n_unique_5core": 1102,
+          "pct_unique_5core": 1.37,
+          "runtime_s": 11.66,
+          "cfm_empty_fwd_bug_hits": 0
+        },
+        "cicflowmeter_0_5_0": {
+          "parquet": "data/mapped/v11_real_tools/lab2_farmflow__cicflowmeter_0_5_0.parquet",
+          "n_flows": 82223,
+          "n_benign": 6053,
+          "n_attack": 76170,
+          "prevalence": 0.92638,
+          "n_unique_5core": 6861,
+          "pct_unique_5core": 8.34,
+          "runtime_s": 1006.35,
+          "cfm_empty_fwd_bug_hits": 0
+        }
+      },
+      "captures": [
+        "08_2022_Normal",
+        "08_2022_PortScan",
+        "09_2022_Normal",
+        "09_2022_PortScan"
+      ]
+    },
+    "lab3_dapt2020_asu": {
+      "tools": {
+        "zeek_7_0_5_ip": {
+          "parquet": "data/mapped/v11_real_tools/lab3_dapt2020_asu__zeek_7_0_5_ip.parquet",
+          "n_flows": 10659,
+          "n_benign": 7594,
+          "n_attack": 3065,
+          "prevalence": 0.28755,
+          "n_unique_5core": 9588,
+          "pct_unique_5core": 89.95,
+          "runtime_s": 10.99,
+          "cfm_empty_fwd_bug_hits": 0
+        },
+        "zeek_7_0_5_payload": {
+          "parquet": "data/mapped/v11_real_tools/lab3_dapt2020_asu__zeek_7_0_5_payload.parquet",
+          "n_flows": 10659,
+          "n_benign": 7594,
+          "n_attack": 3065,
+          "prevalence": 0.28755,
+          "n_unique_5core": 9581,
+          "pct_unique_5core": 89.89,
+          "runtime_s": 10.99,
+          "cfm_empty_fwd_bug_hits": 0
+        },
+        "nfstream_6_6_0_frame": {
+          "parquet": "data/mapped/v11_real_tools/lab3_dapt2020_asu__nfstream_6_6_0_frame.parquet",
+          "n_flows": 10599,
+          "n_benign": 7534,
+          "n_attack": 3065,
+          "prevalence": 0.28918,
+          "n_unique_5core": 5053,
+          "pct_unique_5core": 47.67,
+          "runtime_s": 3.87,
+          "cfm_empty_fwd_bug_hits": 0
+        },
+        "nfstream_6_6_0_ip": {
+          "parquet": "data/mapped/v11_real_tools/lab3_dapt2020_asu__nfstream_6_6_0_ip.parquet",
+          "n_flows": 10599,
+          "n_benign": 7534,
+          "n_attack": 3065,
+          "prevalence": 0.28918,
+          "n_unique_5core": 5053,
+          "pct_unique_5core": 47.67,
+          "runtime_s": 4.08,
+          "cfm_empty_fwd_bug_hits": 0
+        },
+        "cicflowmeter_0_5_0": {
+          "parquet": "data/mapped/v11_real_tools/lab3_dapt2020_asu__cicflowmeter_0_5_0.parquet",
+          "n_flows": 11684,
+          "n_benign": 8619,
+          "n_attack": 3065,
+          "prevalence": 0.26232,
+          "n_unique_5core": 11009,
+          "pct_unique_5core": 94.22,
+          "runtime_s": 321.99,
+          "cfm_empty_fwd_bug_hits": 0
+        }
+      },
+      "captures": [
+        "day1_edge_benign",
+        "day2_edge_recon"
+      ],
+      "labeling_metadata": {
+        "attacker_ips": [
+          "184.98.36.245",
+          "206.207.50.50"
+        ],
+        "benign_rule": "day1_edge.pcap (all Monday baseline) + day2_edge.pcap flows between 192.168.3.29 and non-attacker hosts (excluding ambiguous 209.147.138.*)",
+        "evidence": "Zeek http.log on day2_edge.pcap confirms 206.207.50.50 (gobuster/3.0.1, Nikto/2.1.6, sqlmap/1.2.7) and 184.98.36.245 (Nmap Scripting Engine on ports 9000/9001/9002/80); neither appears on Monday day1_edge.pcap."
+      }
+    }
+  }
+}
