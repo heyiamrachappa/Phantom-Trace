@@ -328,8 +328,10 @@ def run_cfm_worker(args_tuple):
 
 
 def run_cfm_ts_worker(args_tuple):
+    import heapq
     pcap_str, capture_id = args_tuple
     from scapy.utils import PcapReader, PcapNgReader
+    from cicflowmeter.constants import EXPIRED_UPDATE
     from cicflowmeter.flow_session import FlowSession
     from cicflowmeter.flow import Flow
     from cicflowmeter.features.flow_bytes import FlowBytes
@@ -346,6 +348,7 @@ def run_cfm_ts_worker(args_tuple):
 
     FlowBytes.get_min_forward_header_bytes = safe_min
     orig_get_data = Flow.get_data
+    orig_add = Flow.add_packet
 
     def get_data_with_ts(self, include_fields=None):
         d = orig_get_data(self, include_fields)
@@ -367,6 +370,51 @@ def run_cfm_ts_worker(args_tuple):
     try:
         session = FlowSession(output_mode="csv", output=tmp_name)
         session.output_writer = MemWriter()
+        idle_heap = []
+        long_set = set()
+        orig_gc = session.garbage_collect
+
+        class TrackedDict(dict):
+            def __setitem__(self, k, v):
+                v._v11_key = k
+                super().__setitem__(k, v)
+                heapq.heappush(idle_heap, (v.latest_timestamp, k))
+                if v.duration >= 90:
+                    long_set.add(k)
+
+        session.flows = TrackedDict()
+
+        def wrap_add(self, packet, direction):
+            orig_add(self, packet, direction)
+            k = getattr(self, "_v11_key", None)
+            if k is not None:
+                heapq.heappush(idle_heap, (self.latest_timestamp, k))
+                if self.duration >= 90:
+                    long_set.add(k)
+
+        Flow.add_packet = wrap_add
+
+        def exact_heap_gc(latest_time):
+            if latest_time is None:
+                return orig_gc(None)
+            while idle_heap and (latest_time - idle_heap[0][0]) >= EXPIRED_UPDATE:
+                ts, k = heapq.heappop(idle_heap)
+                f = session.flows.get(k)
+                if f is not None and f.latest_timestamp == ts:
+                    del session.flows[k]
+                    long_set.discard(k)
+                    session.output_writer.write(f.get_data(session.fields))
+            for k in list(long_set):
+                f = session.flows.get(k)
+                if f is None:
+                    long_set.discard(k)
+                elif f.duration >= 90:
+                    del session.flows[k]
+                    long_set.discard(k)
+                    session.output_writer.write(f.get_data(session.fields))
+
+        session.garbage_collect = exact_heap_gc
+
         reader_cls = PcapNgReader if pcap_str.endswith(".pcapng") else PcapReader
         with reader_cls(pcap_str) as pr:
             for pkt in pr:
@@ -376,6 +424,8 @@ def run_cfm_ts_worker(args_tuple):
                     continue
         session.flush_flows()
     finally:
+        Flow.add_packet = orig_add
+        Flow.get_data = orig_get_data
         if os.path.exists(tmp_name):
             os.remove(tmp_name)
     dt = time.time() - t0
@@ -407,9 +457,25 @@ def run_cfm_ts_worker(args_tuple):
     return capture_id, pd.DataFrame(out_rows), dt, hits["empty_fwd"]
 
 
-def attach_labels_from_map(df: pd.DataFrame, lmap: dict) -> pd.DataFrame:
+def attach_labels_from_map(df: pd.DataFrame, lmap) -> pd.DataFrame:
     if len(df) == 0:
         return df
+    if lmap == "dapt2020_day2_rule":
+        atk_ips = {"184.98.36.245", "206.207.50.50"}
+        amb_ips = {"209.147.138.38", "209.147.138.154"}
+        ys = []
+        for s, d in zip(df["src_ip"], df["dst_ip"]):
+            if s in atk_ips or d in atk_ips:
+                ys.append(1)
+            elif s in amb_ips or d in amb_ips:
+                ys.append(-1)
+            elif s == "192.168.3.29" or d == "192.168.3.29":
+                ys.append(0)
+            else:
+                ys.append(-1)
+        out = df.copy()
+        out["label"] = ys
+        return out[out["label"].isin([0, 1])].reset_index(drop=True)
     keys = [
         canon_key(s, sp, d, dp, pr)
         for s, sp, d, dp, pr in zip(df["src_ip"], df["src_port"], df["dst_ip"], df["dst_port"], df["proto"])
@@ -436,6 +502,20 @@ def get_lab_spec(lab: str):
             ("09_2022_PortScan", base / "09_2022_PortScan.pcap", 1, None),
         ]
         return caps, None
+    if lab == "lab3_dapt2020_asu":
+        base = ROOT / "data" / "external" / "dapt2020"
+        d1 = base / "day1_edge.pcap"
+        d2 = base / "day2_edge.pcap"
+        if not d1.exists() or not d2.exists():
+            raise FileNotFoundError(f"DAPT-2020 PCAPs missing in {base}")
+        return [
+            ("day1_edge_benign", d1, 0, None),
+            ("day2_edge_recon", d2, None, "dapt2020_day2_rule"),
+        ], {
+            "attacker_ips": ["184.98.36.245", "206.207.50.50"],
+            "benign_rule": "day1_edge.pcap (all Monday baseline) + day2_edge.pcap flows between 192.168.3.29 and non-attacker hosts (excluding ambiguous 209.147.138.*)",
+            "evidence": "Zeek http.log on day2_edge.pcap confirms 206.207.50.50 (gobuster/3.0.1, Nikto/2.1.6, sqlmap/1.2.7) and 184.98.36.245 (Nmap Scripting Engine on ports 9000/9001/9002/80); neither appears on Monday day1_edge.pcap.",
+        }
     if lab == "lab3_kitsune_bgu":
         base = ROOT / "data" / "external" / "kitsune"
         pcap = base / "OS_Scan_pcap.pcapng"
@@ -495,8 +575,8 @@ def extract_lab_all_tools(lab: str, run_cfm: bool = True, workers: int = 4) -> d
     caps, extra_stats = get_lab_spec(lab)
     summary = {"captures": [c[0] for c in caps], "tools": {}}
     if extra_stats is not None:
-        summary["kitsune_packet_label_alignment"] = extra_stats
-        print(f"  Kitsune label map: {json.dumps(extra_stats)}")
+        summary["labeling_metadata"] = extra_stats
+        print(f"  Labeling metadata: {json.dumps(extra_stats)}")
 
     zeek_ip_parts, zeek_pay_parts = [], []
     nf_frame_parts, nf_ip_parts = [], []
@@ -538,8 +618,27 @@ def extract_lab_all_tools(lab: str, run_cfm: bool = True, workers: int = 4) -> d
         "nfstream_6_6_0_ip": (pd.concat(nf_ip_parts, ignore_index=True), nf_i_t, 0),
     }
 
+    for tname, (df, dt, hits) in tool_dfs.items():
+        p = OUT_PARQUET_DIR / f"{lab}__{tname}.parquet"
+        df.to_parquet(p, index=False)
+        vc = df["label"].value_counts().to_dict() if len(df) else {}
+        summary["tools"][tname] = {
+            "parquet": str(p.relative_to(ROOT)),
+            "n_flows": int(len(df)),
+            "n_benign": int(vc.get(0, 0)),
+            "n_attack": int(vc.get(1, 0)),
+            "prevalence": round(float(df["label"].mean()), 5) if len(df) else 0.0,
+            "n_unique_5core": int(len(df.drop_duplicates(subset=FEATURES_5_CORE))) if len(df) else 0,
+            "runtime_s": round(dt, 2),
+            "cfm_empty_fwd_bug_hits": int(hits),
+        }
+        print(
+            f"  SAVED {tname}: n={len(df):,} (0:{vc.get(0,0):,}, 1:{vc.get(1,0):,}), "
+            f"uniq_5core={summary['tools'][tname]['n_unique_5core']:,}"
+        )
+
     if run_cfm:
-        print(f"  [{lab}] CICFlowMeter 0.5.0 (parallel workers={min(workers, len(caps))})...")
+        print(f"  [{lab}] CICFlowMeter 0.5.0 (exact heap GC, parallel workers={min(workers, len(caps))})...")
         cap_lookup = {c[0]: (c[2], c[3]) for c in caps}
         cfm_parts = []
         cfm_t = 0.0
@@ -556,9 +655,8 @@ def extract_lab_all_tools(lab: str, run_cfm: bool = True, workers: int = 4) -> d
                     cdf = attach_labels_from_map(cdf, lmap)
                 cfm_parts.append(cdf)
                 print(f"    CFM 0.5.0 [{cid}]: {len(cdf):,} labeled flows in {dtc:.2f}s (empty_fwd_hits={hitc})")
-        tool_dfs["cicflowmeter_0_5_0"] = (pd.concat(cfm_parts, ignore_index=True), cfm_t, cfm_hits)
-
-    for tname, (df, dt, hits) in tool_dfs.items():
+        tname = "cicflowmeter_0_5_0"
+        df = pd.concat(cfm_parts, ignore_index=True)
         p = OUT_PARQUET_DIR / f"{lab}__{tname}.parquet"
         df.to_parquet(p, index=False)
         vc = df["label"].value_counts().to_dict() if len(df) else {}
@@ -569,8 +667,8 @@ def extract_lab_all_tools(lab: str, run_cfm: bool = True, workers: int = 4) -> d
             "n_attack": int(vc.get(1, 0)),
             "prevalence": round(float(df["label"].mean()), 5) if len(df) else 0.0,
             "n_unique_5core": int(len(df.drop_duplicates(subset=FEATURES_5_CORE))) if len(df) else 0,
-            "runtime_s": round(dt, 2),
-            "cfm_empty_fwd_bug_hits": int(hits),
+            "runtime_s": round(cfm_t, 2),
+            "cfm_empty_fwd_bug_hits": int(cfm_hits),
         }
         print(
             f"  SAVED {tname}: n={len(df):,} (0:{vc.get(0,0):,}, 1:{vc.get(1,0):,}), "

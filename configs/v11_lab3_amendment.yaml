@@ -1,0 +1,53 @@
+# V11 Protocol Amendment — Lab 3 Replacement & Empirical Tool Semantics
+# Committed BEFORE running experiments/v11_real_tools_study.py.
+# Original frozen protocol configs/v11_real_tools_protocol.yaml (c3d42b7) is left untouched.
+
+amendment_date: "2026-12-28"
+parent_protocol: "configs/v11_real_tools_protocol.yaml (commit c3d42b7)"
+
+lab3_replacement:
+  rejected_candidate: "lab3_kitsune_bgu (Kitsune OS_Scan_pcap.pcapng, Ben-Gurion University)"
+  rejection_reason: >
+    Exact packet-label alignment verified (1,697,851 packets == 1,697,851 labels),
+    but Kitsune labels packets unidirectionally (192.168.2.7->192.168.2.1: 65,564 labeled 1;
+    replies 192.168.2.1->192.168.2.7: 65,550 labeled 0). Zeek 7.0.5 conn.log yields
+    65,548 attack flows and only 51 non-attacker flows (6 unique benign 5-tuples),
+    insufficient for balanced evaluation or disjoint small-label audits.
+  selected_lab3: "lab3_dapt2020_asu (DAPT-2020, Arizona State University, USA; Myneni et al., 2020)"
+  captures:
+    - "data/external/dapt2020/day1_edge.pcap (Monday benign baseline; 923 Zeek flows)"
+    - "data/external/dapt2020/day2_edge.pcap (Tuesday Reconnaissance; 9,736 labeled Zeek flows)"
+  labeling_rule:
+    attack_ips:
+      - "206.207.50.50 (Zeek http.log: gobuster/3.0.1, Nikto/2.1.6, sqlmap/1.2.7#stable; 0 flows on Monday)"
+      - "184.98.36.245 (Zeek http.log: Nmap Scripting Engine probing ports 9000/9001/9002/80; 0 flows on Monday)"
+    benign_rule: "All day1_edge.pcap flows + day2_edge.pcap flows involving 192.168.3.29 and non-attacker/non-ambiguous hosts"
+    excluded_ambiguous_ips: ["209.147.138.38", "209.147.138.154"]
+  disjoint_small_label_split:
+    kind: "chronological_time_disjoint inside day2_edge_recon"
+    median_attack_ts_cut: 1563330577
+    verified_zeek_balance:
+      early: {benign: 5083, attack: 1532}
+      late: {benign: 1460, attack: 1532}
+
+farmflow_clean_source_fix:
+  note: >
+    Stage 4 extracted both 5-second chopped PCAP chunks and *_original.pcap aggregates,
+    duplicating Port_Scanning flows. V11 extracts exclusively from the 4 continuous
+    *_original.pcap files (08_2022_Normal, 08_2022_PortScan, 09_2022_Normal, 09_2022_PortScan).
+
+verified_real_tool_semantics:
+  zeek_7_0_5:
+    zeek_7_0_5_ip: "orig_ip_bytes + resp_ip_bytes (IP layer), microsecond duration, dur/pkts IAT"
+    zeek_7_0_5_payload: "orig_bytes + resp_bytes (L4 payload), microsecond duration, dur/pkts IAT"
+  nfstream_6_6_0:
+    nfstream_6_6_0_frame: "default accounting_mode=0 (L2 frame bytes), bidirectional_mean_piat_ms/1000, integer-ms duration truncation"
+    nfstream_6_6_0_ip: "accounting_mode=1 (IP bytes), bidirectional_mean_piat_ms/1000, integer-ms duration truncation"
+  cicflowmeter_0_5_0:
+    bytes: "len(packet) L2 frame bytes (NOT L4 payload)"
+    upstream_bugs_observed:
+      - "Double-counts packet 1 of every flow (Flow.__init__ + FlowSession.process both call add_packet; exact_match=0.0%, ratio=0.5x vs Zeek/NFStream)."
+      - "Empty-forward ValueError in FlowBytes.get_min_forward_header_bytes() on expired-reverse flows (handled via safe_min returning 0 for that unused field only; hits logged)."
+      - "AsyncSniffer offline mode runs a wall-clock GC thread (bypassed by calling FlowSession.process + flush_flows directly)."
+      - "Quadratic O(N_flows * N_pkts) garbage_collect scan replaced with bit-for-bit identical O(log N) min-heap (verified True on 08_2022_PortScan.pcap)."
+      - "CLI --fields omitted throws AttributeError (bypassed via Python API)."

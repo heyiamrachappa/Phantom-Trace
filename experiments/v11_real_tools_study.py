@@ -343,6 +343,15 @@ def build_disjoint_target_partitions(lab: str, df_raw: pd.DataFrame, dedup: bool
             dl = df_raw[df_raw["capture_id"].str.startswith(m_lbl)].copy()
             de = df_raw[df_raw["capture_id"].str.startswith(m_ev)].copy()
             parts.append((pid, kind, dl, de))
+    elif lab == "lab3_dapt2020_asu":
+        d2 = df_raw[df_raw["capture_id"] == "day2_edge_recon"].copy()
+        atk_ts = d2.loc[d2["label"] == 1, "ts_start"].to_numpy(dtype=np.float64)
+        if len(atk_ts) >= 20:
+            t_cut = float(np.median(atk_ts))
+            early = d2[d2["ts_start"] < t_cut].copy()
+            late = d2[d2["ts_start"] > t_cut].copy()
+            parts.append(("early_to_late", "chronological_time_disjoint", early, late))
+            parts.append(("late_to_early", "chronological_time_disjoint", late, early))
     elif lab == "lab3_kitsune_bgu":
         atk_ts = df_raw.loc[df_raw["label"] == 1, "ts_start"].to_numpy(dtype=np.float64)
         if len(atk_ts) >= 20:
@@ -634,7 +643,7 @@ def run_mode(raw_dfs: dict, labs: list[str], tools: list[str], mode: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--labs", nargs="+", default=["lab1_ctu_iot23", "lab2_farmflow", "lab3_kitsune_bgu"])
+    ap.add_argument("--labs", nargs="+", default=["lab1_ctu_iot23", "lab2_farmflow", "lab3_dapt2020_asu"])
     ap.add_argument("--tools", nargs="+", default=ALL_TOOLS)
     args = ap.parse_args()
 
