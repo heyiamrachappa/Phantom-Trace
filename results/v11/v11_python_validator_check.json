@@ -1,0 +1,353 @@
+{
+  "validation_pcap": "data/external/farmflow/originals/08_2022_PortScan.pcap",
+  "cfm_empty_fwd_bug_hits": 0,
+  "note": "Empirically verified tool byte semantics: Zeek 7.0.5 conn.log provides both IP bytes (orig_ip_bytes+resp_ip_bytes) and L4 payload bytes (orig_bytes+resp_bytes); NFStream 6.6.0 default accounting_mode=0 outputs L2 frame bytes (accounting_mode=1 outputs IP bytes); Python cicflowmeter 0.5.0 outputs len(packet) L2 frame bytes (not L4 payload) and triggers an upstream ValueError in get_min_forward_header_bytes() on expired-reverse flows (handled via safe_min returning 0 for that unused header field only) and uses a wall-clock GC thread in AsyncSniffer offline mode (bypassed by calling FlowSession.process directly with PcapReader + flush_flows).",
+  "python_vs_real_tools": [
+    {
+      "pair": "python_vs_zeek_7_0_5_ip",
+      "python_unique_5tuples": 4643,
+      "real_unique_5tuples": 4625,
+      "matched_1to1_5tuples": 4625,
+      "features": {
+        "flow_duration": {
+          "spearman_rho": 0.999999,
+          "exact_match_pct": 99.935,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 1.1740112304687298e-07,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_packet_count": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_bytes": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_size_mean": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_interval_mean": {
+          "spearman_rho": 0.999999,
+          "exact_match_pct": 99.935,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 5.865631103515452e-08,
+          "median_ratio_py_over_real": 1.0
+        }
+      }
+    },
+    {
+      "pair": "python_vs_zeek_7_0_5_payload",
+      "python_unique_5tuples": 4643,
+      "real_unique_5tuples": 4625,
+      "matched_1to1_5tuples": 4625,
+      "features": {
+        "flow_duration": {
+          "spearman_rho": 0.999999,
+          "exact_match_pct": 99.935,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 1.1740112304687298e-07,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_packet_count": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_bytes": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 99.978,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_size_mean": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 99.978,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_interval_mean": {
+          "spearman_rho": 0.999999,
+          "exact_match_pct": 99.935,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 5.865631103515452e-08,
+          "median_ratio_py_over_real": 1.0
+        }
+      }
+    },
+    {
+      "pair": "python_vs_nfstream_6_6_0_frame",
+      "python_unique_5tuples": 4656,
+      "real_unique_5tuples": 4656,
+      "matched_1to1_5tuples": 4656,
+      "features": {
+        "flow_duration": {
+          "spearman_rho": 0.427528,
+          "exact_match_pct": 78.372,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.00033783912658691406,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_packet_count": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_bytes": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_size_mean": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_interval_mean": {
+          "spearman_rho": 0.426236,
+          "exact_match_pct": 78.372,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0003159642219543457,
+          "median_ratio_py_over_real": 1.0
+        }
+      }
+    },
+    {
+      "pair": "python_vs_nfstream_6_6_0_ip",
+      "python_unique_5tuples": 4656,
+      "real_unique_5tuples": 4656,
+      "matched_1to1_5tuples": 4656,
+      "features": {
+        "flow_duration": {
+          "spearman_rho": 0.427528,
+          "exact_match_pct": 78.372,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.00033783912658691406,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_packet_count": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_bytes": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_size_mean": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_interval_mean": {
+          "spearman_rho": 0.426236,
+          "exact_match_pct": 78.372,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0003159642219543457,
+          "median_ratio_py_over_real": 1.0
+        }
+      }
+    },
+    {
+      "pair": "python_vs_cicflowmeter_0_5_0_frame",
+      "python_unique_5tuples": 4646,
+      "real_unique_5tuples": 4649,
+      "matched_1to1_5tuples": 4646,
+      "features": {
+        "flow_duration": {
+          "spearman_rho": 0.999999,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 1.1940383956544968e-07,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_packet_count": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 0.0,
+          "median_abs_err": 1.0,
+          "p95_abs_err": 1.0,
+          "median_ratio_py_over_real": 0.50000000000025
+        },
+        "flow_bytes": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 0.0,
+          "median_abs_err": 60.0,
+          "p95_abs_err": 60.0,
+          "median_ratio_py_over_real": 0.5000000000000042
+        },
+        "flow_size_mean": {
+          "spearman_rho": 0.999158,
+          "exact_match_pct": 77.96,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.6666666666666643,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_interval_mean": {
+          "spearman_rho": 0.999948,
+          "exact_match_pct": 77.96,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.00010356074523925781,
+          "median_ratio_py_over_real": 1.0
+        }
+      }
+    }
+  ],
+  "real_tool_cross_checks": [
+    {
+      "pair": "zeek_7_0_5_ip_vs_nfstream_6_6_0_ip",
+      "python_unique_5tuples": 4625,
+      "real_unique_5tuples": 4656,
+      "matched_1to1_5tuples": 4625,
+      "features": {
+        "flow_duration": {
+          "spearman_rho": 0.401973,
+          "exact_match_pct": 78.465,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0003228000000000002,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_packet_count": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_bytes": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_size_mean": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_interval_mean": {
+          "spearman_rho": 0.401973,
+          "exact_match_pct": 78.422,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.00016680000000000064,
+          "median_ratio_py_over_real": 1.0
+        }
+      }
+    },
+    {
+      "pair": "nfstream_6_6_0_frame_vs_cicflowmeter_0_5_0_frame",
+      "python_unique_5tuples": 4656,
+      "real_unique_5tuples": 4649,
+      "matched_1to1_5tuples": 4649,
+      "features": {
+        "flow_duration": {
+          "spearman_rho": 0.419305,
+          "exact_match_pct": 78.339,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0003349999999970587,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_packet_count": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 0.0,
+          "median_abs_err": 1.0,
+          "p95_abs_err": 1.0,
+          "median_ratio_py_over_real": 0.50000000000025
+        },
+        "flow_bytes": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 0.0,
+          "median_abs_err": 60.0,
+          "p95_abs_err": 60.0,
+          "median_ratio_py_over_real": 0.5000000000000042
+        },
+        "flow_size_mean": {
+          "spearman_rho": 0.999161,
+          "exact_match_pct": 77.909,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.6666666666666643,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_interval_mean": {
+          "spearman_rho": 0.41852,
+          "exact_match_pct": 77.909,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.00017959999999999946,
+          "median_ratio_py_over_real": 1.0
+        }
+      }
+    },
+    {
+      "pair": "zeek_7_0_5_ip_vs_nfstream_6_6_0_frame",
+      "python_unique_5tuples": 4625,
+      "real_unique_5tuples": 4656,
+      "matched_1to1_5tuples": 4625,
+      "features": {
+        "flow_duration": {
+          "spearman_rho": 0.401973,
+          "exact_match_pct": 78.465,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0003228000000000002,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_packet_count": {
+          "spearman_rho": 1.0,
+          "exact_match_pct": 100.0,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.0,
+          "median_ratio_py_over_real": 1.0
+        },
+        "flow_bytes": {
+          "spearman_rho": 0.9994,
+          "exact_match_pct": 0.0,
+          "median_abs_err": 16.0,
+          "p95_abs_err": 28.0,
+          "median_ratio_py_over_real": 0.7333333333333378
+        },
+        "flow_size_mean": {
+          "spearman_rho": 0.9994,
+          "exact_match_pct": 0.0,
+          "median_abs_err": 16.0,
+          "p95_abs_err": 16.0,
+          "median_ratio_py_over_real": 0.7333333333333378
+        },
+        "flow_interval_mean": {
+          "spearman_rho": 0.401973,
+          "exact_match_pct": 78.422,
+          "median_abs_err": 0.0,
+          "p95_abs_err": 0.00016680000000000064,
+          "median_ratio_py_over_real": 1.0
+        }
+      }
+    }
+  ]
+}

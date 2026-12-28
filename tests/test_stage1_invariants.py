@@ -111,12 +111,29 @@ class TestUnitConversion(unittest.TestCase):
 
     @unittest.expectedFailure
     def test_unsw_iat_invariant_known_2x_bug(self):
-        """KNOWN STAGE-1 BUG: map_unsw_df averages per-direction (sinpkt+dinpkt)/2 -> ~2.14x dur/pkts."""
+        """Legacy frozen V8 split still holds the pre-fix 2.142x bug (kept untouched for audit provenance)."""
         df = load_split("unsw_to_cic", "train")
         nz = df[(df["flow_packet_count"] >= 4) & (df["flow_duration"] > 0.01)]
         ratio = nz["flow_interval_mean"] / (nz["flow_duration"] / nz["flow_packet_count"])
         med = float(ratio.median())
         self.assertLess(med, 1.4, msg=f"UNSW median iat/(dur/pkts)={med:.3f} (2x semantic bug)")
+
+    def test_unsw_iat_invariant_fixed_split_passes(self):
+        """V11 fixed UNSW splits and map_unsw_df satisfy the IAT invariant (~1.059x)."""
+        df = pd.read_parquet(ROOT / "data/mapped/unsw_fixed_splits/unsw_to_cic/train.parquet")
+        nz = df[(df["flow_packet_count"] >= 4) & (df["flow_duration"] > 0.01)]
+        ratio = nz["flow_interval_mean"] / (nz["flow_duration"] / nz["flow_packet_count"])
+        med = float(ratio.median())
+        self.assertGreater(med, 0.8, msg=f"Fixed UNSW median iat ratio unexpectedly low: {med}")
+        self.assertLess(med, 1.4, msg=f"Fixed UNSW median iat ratio unexpectedly high: {med}")
+
+        raw = pd.DataFrame([{
+            "dur": 2.0, "spkts": 3.0, "dpkts": 2.0, "sbytes": 300.0, "dbytes": 200.0,
+            "sinpkt": 900.0, "dinpkt": 1100.0, "smean": 100.0, "dmean": 100.0,
+            "state": "CON", "attack_cat": "Reconnaissance", "label": 1,
+        }])
+        mapped = map_unsw_df(raw, "Reconnaissance")
+        self.assertAlmostEqual(float(mapped["flow_interval_mean"].iloc[0]), 0.5, places=6)
 
 
 class TestLeakageIsolation(unittest.TestCase):
