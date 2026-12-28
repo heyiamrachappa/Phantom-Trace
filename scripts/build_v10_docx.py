@@ -171,8 +171,8 @@ def build_main_paper() -> None:
 
     add_p(
         doc,
-        "Rachappa R. Janakatti [ORCID: PENDING], [CONFIRM CO-AUTHOR SPELLING: Sushmita / Sushmitha; "
-        "email: sushmithamk/sushithamk — confirm], [Guide / Co-Author — confirm] | "
+        "Rachappa R. Janakatti [ORCID: PENDING], Sushmitha [surname/initials: confirm; email: sushmithamk — confirm domain; "
+        "ORCID: PENDING], [Guide / Co-Author — confirm] | "
         "Department of Computer Science and Engineering, BMS College of Engineering, Bengaluru, India | "
         "Target Journal: Computer Networks (Elsevier) — Research Article",
     )

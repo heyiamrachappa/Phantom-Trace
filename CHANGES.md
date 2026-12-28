@@ -114,7 +114,7 @@ venv/bin/python experiments/12_log1p_and_dos_cluster_cis.py
   - [CLAIM_TO_FILE_MAP.md](file:///home/spidey/PROJECTS/Phantom-Trace/CLAIM_TO_FILE_MAP.md)
 
 ### Tasks Still Pending User Input / Camera-Ready Verification
-- Confirm exact co-author spelling (**`Sushmita`** vs. **`Sushmitha`** / email `sushmithamk` vs. `sushithamk`) and roles/ORCIDs.
+- Co-author spelling confirmed as **`Sushmitha`** (`sushmithamk`); confirm full email domain, remaining co-authors, roles, and ORCIDs prior to submission.
 - Verify exact final DOI/authors for Reference `[12]` (MDPI exporter-provenance citation) before journal submission.
 - Acquire a 3rd independent real-world raw-PCAP capture lab if you wish to replace the `n=88` synthetic sanity suite (`lab3_synth_unseen`).
 - Note `.gitignore` ignores `*.docx` and `*.pdf`, so generated `.docx` files stay on disk locally without bloating git history.
