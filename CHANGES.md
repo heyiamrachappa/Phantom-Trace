@@ -93,3 +93,38 @@ venv/bin/python experiments/14_byte_definition_ablation.py
 # Task 5: log1p scaling baseline & DoS/DDoS stratified IP-cluster CIs
 venv/bin/python experiments/12_log1p_and_dos_cluster_cis.py
 ```
+
+---
+
+## 6. Stage 1–5 Complete Audit, Novelty Check, Multi-Extractor Study & V10 Tightening (`stage1-audit-and-errors`)
+
+**Branch:** `stage1-audit-and-errors` (branched from `journal-strengthening-v9`; NOT merged/pushed to `main`)
+
+### Deliverables Added
+- **Stage 1 Error Audit & Tests:** [STAGE1_AUDIT_REPORT.md](file:///home/spidey/PROJECTS/Phantom-Trace/STAGE1_AUDIT_REPORT.md), `experiments/stage1_reproduce_and_audit.py`, `results/audit/stage1_audit_results.json`, `tests/test_stage1_invariants.py` (13 tests, 1 `expectedFailure` flagging UNSW 2.142x IAT bug; 8/8 headline benchmark cells reproduced `Δ = 0.0000`).
+- **Stage 2 Novelty Check:** [STAGE2_NOVELTY_CHECK.md](file:///home/spidey/PROJECTS/Phantom-Trace/STAGE2_NOVELTY_CHECK.md) (verified comparison against HERA / Pinto et al. 2025, `flowlint` / Pietikäinen arXiv:2612.12931, MDPI 2024–2026 exporter studies, and Farm-Flow / Ferreira et al. 2025).
+- **Stage 3 Pilot (2 real labs × 2 extractors × 2 models):** Frozen `configs/stage3_pilot_protocol.yaml`, `src/pcap_extractors.py` (pure-Python libpcap + pcapng), `experiments/stage3_extractor_pilot.py`, `results/stage3/stage3_pilot_results.json`. Changing extractor alone on identical raw PCAPs drops mean MCC `+0.8513 → +0.2432` (ROC `0.9542 → 0.7301`).
+- **Stage 4 Full Study (3×3 matrix, 9 single-variable ablations, controls, small-label audit, low-prevalence alerts, stretch-goal test):** Frozen `configs/stage4_full_study_protocol.yaml`, `experiments/stage4_full_study.py`, `results/stage4/stage4_full_study_results.json`.
+  - Byte definition (`ip → payload`, `ip → frame`) and flow duplication (`95.7%–96.2%`) dominate transfer variance.
+  - Small labeled target sample beats all unlabeled shift metrics (`k=50: 0.8048`, `k=100: 0.9700` AUROC vs. `MMD 0.4001`, `r_w1 0.6335`, `PSRI-PF 0.6539`, `KS 0.7507`).
+  - Stretch-goal negative results on unseen `lab3_synth_unseen` (`n=88`): `RankECDF+CORAL` `0.0000`, `2-GMM` `-0.2002 / -0.2232`.
+- **Stage 5 Tightened Deliverables:**
+  - `scripts/make_v10_figures.py` → 5 redrawn 300-DPI PNG/PDF figures in `results/figures_v10/`
+  - `scripts/build_v10_docx.py` → `PhantomTrace_Tightened_V10.docx` (9-page tightened main paper, 1 RQ, 3 contributions, 3 models, ≤85-char Highlights, sequential `[1..21]` refs, AI declaration naming Claude + Gemini/Antigravity) and `PhantomTrace_Supplementary_V10.docx` (negative results: PSRI-PF, 1,500-cell adaptation, stretch methods, Task 4/5 summaries)
+  - [CLAIM_TO_FILE_MAP.md](file:///home/spidey/PROJECTS/Phantom-Trace/CLAIM_TO_FILE_MAP.md)
+
+### Tasks Still Pending User Input / Camera-Ready Verification
+- Confirm exact co-author spelling (**`Sushmita`** vs. **`Sushmitha`** / email `sushmithamk` vs. `sushithamk`) and roles/ORCIDs.
+- Verify exact final DOI/authors for Reference `[12]` (MDPI exporter-provenance citation) before journal submission.
+- Acquire a 3rd independent real-world raw-PCAP capture lab if you wish to replace the `n=88` synthetic sanity suite (`lab3_synth_unseen`).
+- Note `.gitignore` ignores `*.docx` and `*.pdf`, so generated `.docx` files stay on disk locally without bloating git history.
+
+### Stage 1–5 Reproduction Commands
+```bash
+venv/bin/python -m unittest tests/test_stage1_invariants.py -v
+venv/bin/python experiments/stage1_reproduce_and_audit.py
+venv/bin/python experiments/stage3_extractor_pilot.py
+venv/bin/python experiments/stage4_full_study.py
+venv/bin/python scripts/make_v10_figures.py
+venv/bin/python scripts/build_v10_docx.py
+```
