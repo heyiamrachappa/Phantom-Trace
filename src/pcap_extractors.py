@@ -55,7 +55,7 @@ def _parse_ipv4_packet(data: bytes, network: int, ts: float, origlen: int):
         off = 20
         if eth_type != 0x0800:
             return None
-    elif network in (101, 12):
+    elif network in (101, 12, 228):
         off = 0
     else:
         return None
