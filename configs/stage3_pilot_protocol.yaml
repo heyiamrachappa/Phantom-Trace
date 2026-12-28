@@ -1,0 +1,63 @@
+# Frozen Protocol — Stage 3 Pilot: Same Raw Captures, 2 Labs, 2 Extractors, 2 Models
+# Committed BEFORE executing experiments/stage3_extractor_pilot.py
+
+protocol_version: "stage3-pilot-v1.0-frozen"
+date_frozen: "2026-12-28"
+branch: "stage1-audit-and-errors"
+
+question: >-
+  Holding the exact raw PCAPs and binary ground-truth labels fixed, does changing ONLY
+  the flow extractor (Zeek-style IP-bytes & retransmit-dropped vs. CICFlowMeter-style
+  payload-bytes & all-packet IAT) change cross-lab transfer MCC/ROC-AUC?
+
+labs:
+  lab_1_ctu_iot23:
+    origin: "CTU Prague Stratosphere Lab (IoT-23)"
+    captures:
+      - "CTU-IoT-Malware-Capture-1-1 (Benign + PartOfAHorizontalPortScan)"
+      - "CTU-IoT-Malware-Capture-3-1 (Benign + PartOfAHorizontalPortScan)"
+    labeling: "Exact 5-tuple+time match to official conn.log.labeled"
+  lab_2_farmflow:
+    origin: "Polytechnic of Leiria (Farm-Flow, Zenodo 10.5281/zenodo.10964648)"
+    captures:
+      - "Captures/08_2022/Normal + Captures/08_2022/Port_Scanning (plus 09_2022 Normal/Port_Scanning capped deterministically)"
+    labeling: "Capture-folder ground truth (Normal=0, Port_Scanning=1)"
+
+extractors:
+  ext_a_zeek_ip:
+    byte_definition: "ip_level_bytes (IPv4 total length)"
+    iat_definition: "flow_duration / flow_packet_count (when pkts > 0)"
+    syn_retransmit_policy: "deduplicate exact duplicate TCP SYN retransmits within same 5-tuple/flow"
+    idle_timeout_s: 30.0
+    active_timeout_s: 120.0
+    fin_split: false
+  ext_b_cic_payload:
+    byte_definition: "l4_payload_bytes (IPv4 total length - IHL - L4 header)"
+    iat_definition: "exact mean inter-packet arrival time (seconds)"
+    syn_retransmit_policy: "keep all packets"
+    idle_timeout_s: 120.0
+    active_timeout_s: 120.0
+    fin_split: true
+
+features_shared_5:
+  - flow_duration
+  - flow_packet_count
+  - flow_bytes
+  - flow_size_mean
+  - flow_interval_mean
+
+models:
+  - random_forest   # locked from src/models.py
+  - xgboost         # locked from src/models.py
+
+seeds: [42, 7, 13, 99, 2024]
+max_train_per_lab: 10000
+max_val_per_lab: 2000
+max_test_per_lab: 20000
+target_labels_used_for_tuning: false
+
+combinations:
+  - "within_lab: (lab1, extA->extA), (lab1, extB->extB), (lab2, extA->extA), (lab2, extB->extB)"
+  - "same_lab_cross_extractor: (lab1, extA->extB), (lab1, extB->extA), (lab2, extA->extB), (lab2, extB->extA)"
+  - "cross_lab_matched_extractor: (lab1->lab2, extA), (lab1->lab2, extB), (lab2->lab1, extA), (lab2->lab1, extB)"
+  - "cross_lab_mismatched_extractor: (lab1 extA->lab2 extB), (lab1 extB->lab2 extA), (lab2 extA->lab1 extB), (lab2 extB->lab1 extA)"
