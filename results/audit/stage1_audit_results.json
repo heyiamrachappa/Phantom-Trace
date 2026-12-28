@@ -1,0 +1,1584 @@
+{
+  "stage": "Stage 1: Error Audit & Headline Reproduction",
+  "low_roc_count_lt_0_20": 148,
+  "low_roc_entries": [
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_cic",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.1217,
+      "mcc": -0.3015,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_cic",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.1868,
+      "mcc": -0.3123,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_cic",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.1968,
+      "mcc": -0.3333,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_cic",
+      "schema": "11_si",
+      "model": "random_forest",
+      "roc_auc": 0.1352,
+      "mcc": -0.3014,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_cic",
+      "schema": "11_si",
+      "model": "lightgbm",
+      "roc_auc": 0.1868,
+      "mcc": -0.3123,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "hikari_21_to_22_longitudinal",
+      "schema": "11_si",
+      "model": "autoencoder",
+      "roc_auc": 0.1265,
+      "mcc": -0.4422,
+      "f1": 0.0496
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "cic17_to_hikari21",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.1776,
+      "mcc": -0.2366,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "cic17_to_hikari21",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.159,
+      "mcc": -0.2521,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "cic17_to_hikari21",
+      "schema": "11_si",
+      "model": "lightgbm",
+      "roc_auc": 0.1366,
+      "mcc": -0.2396,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "cic17_to_hikari21",
+      "schema": "11_si",
+      "model": "svm",
+      "roc_auc": 0.1386,
+      "mcc": -0.2201,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_hikari21",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.1532,
+      "mcc": -0.2879,
+      "f1": 0.0007
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_hikari21",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.1383,
+      "mcc": -0.2202,
+      "f1": 0.0015
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_hikari21",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.1365,
+      "mcc": -0.2984,
+      "f1": 0.003
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_hikari21",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0909,
+      "mcc": -0.5536,
+      "f1": 0.0028
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_hikari21",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.1244,
+      "mcc": -0.3641,
+      "f1": 0.0041
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "unsw_to_hikari21",
+      "schema": "5_core",
+      "model": "ft_transformer",
+      "roc_auc": 0.1169,
+      "mcc": -0.2023,
+      "f1": 0.0223
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "cic18_to_hikari21",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.1622,
+      "mcc": 0.0272,
+      "f1": 0.5006
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "cic18_to_hikari21",
+      "schema": "5_core",
+      "model": "ft_transformer",
+      "roc_auc": 0.1674,
+      "mcc": -0.2557,
+      "f1": 0.0152
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "cic18_to_hikari21",
+      "schema": "11_si",
+      "model": "isolation_forest",
+      "roc_auc": 0.1806,
+      "mcc": 0.0721,
+      "f1": 0.5041
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "cic18_to_hikari21",
+      "schema": "11_si",
+      "model": "ft_transformer",
+      "roc_auc": 0.1986,
+      "mcc": -0.1889,
+      "f1": 0.0005
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "hikari21_to_cic17",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.026,
+      "mcc": -0.0432,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "hikari21_to_cic17",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0709,
+      "mcc": -0.077,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "hikari21_to_cic17",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0758,
+      "mcc": -0.101,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "lodo_to_hikari21",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.1981,
+      "mcc": -0.2997,
+      "f1": 0.0045
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "lodo_to_hikari21",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.1919,
+      "mcc": -0.3041,
+      "f1": 0.0025
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "lodo_to_hikari21",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.1849,
+      "mcc": -0.302,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "lodo_to_hikari21",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.1435,
+      "mcc": -0.3107,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "lodo_to_hikari21",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.1794,
+      "mcc": -0.623,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "lodo_to_hikari21",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.1306,
+      "mcc": -0.3614,
+      "f1": 0.0
+    },
+    {
+      "source": "primary_benchmark.json",
+      "cohort": "lodo_to_hikari21",
+      "schema": "5_core",
+      "model": "ft_transformer",
+      "roc_auc": 0.1702,
+      "mcc": -0.3139,
+      "f1": 0.0
+    },
+    {
+      "source": "dos_cross_dataset.json",
+      "cohort": "dos_unsw_to_cic",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.1362,
+      "mcc": -0.3454,
+      "f1": 0.0375
+    },
+    {
+      "source": "dos_cross_dataset.json",
+      "cohort": "dos_cic17_to_cic18",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0085,
+      "mcc": -0.0089,
+      "f1": 0.0
+    },
+    {
+      "source": "dos_cross_dataset.json",
+      "cohort": "dos_cic17_to_cic18",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0098,
+      "mcc": -0.0271,
+      "f1": 0.001
+    },
+    {
+      "source": "dos_cross_dataset.json",
+      "cohort": "dos_unsw_to_cic18",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.064,
+      "mcc": -0.553,
+      "f1": 0.0237
+    },
+    {
+      "source": "dos_cross_dataset.json",
+      "cohort": "dos_unsw_to_cic18",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0341,
+      "mcc": 0.0724,
+      "f1": 0.0447
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.0248,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.0251,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.0303,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0192,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0193,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.0231,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0211,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap1",
+      "schema": "11_si",
+      "model": "catboost",
+      "roc_auc": 0.0564,
+      "mcc": 0.0784,
+      "f1": 0.0214
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap1",
+      "schema": "11_si",
+      "model": "isolation_forest",
+      "roc_auc": 0.0201,
+      "mcc": -0.9379,
+      "f1": 0.0038
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.1082,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0485,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0249,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.0773,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0757,
+      "mcc": 0.0,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic17_to_iot23_cap34_dos",
+      "schema": "11_si",
+      "model": "isolation_forest",
+      "roc_auc": 0.1697,
+      "mcc": -0.3021,
+      "f1": 0.0277
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0279,
+      "mcc": -0.005,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.0268,
+      "mcc": 0.0,
+      "f1": 0.4774
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.1148,
+      "mcc": -0.3889,
+      "f1": 0.0453
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap1",
+      "schema": "11_si",
+      "model": "isolation_forest",
+      "roc_auc": 0.0187,
+      "mcc": 0.0001,
+      "f1": 0.4774
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.0894,
+      "mcc": 0.0,
+      "f1": 0.9799
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap3",
+      "schema": "11_si",
+      "model": "random_forest",
+      "roc_auc": 0.1723,
+      "mcc": 0.1998,
+      "f1": 0.885
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.1161,
+      "mcc": -0.3615,
+      "f1": 0.0005
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.1834,
+      "mcc": -0.1772,
+      "f1": 0.0747
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.1203,
+      "mcc": -0.4226,
+      "f1": 0.0151
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0191,
+      "mcc": -0.3337,
+      "f1": 0.0002
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap34_dos",
+      "schema": "11_si",
+      "model": "lightgbm",
+      "roc_auc": 0.1893,
+      "mcc": -0.3086,
+      "f1": 0.0137
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "cic18_to_iot23_cap34_dos",
+      "schema": "11_si",
+      "model": "isolation_forest",
+      "roc_auc": 0.094,
+      "mcc": -0.0542,
+      "f1": 0.1306
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "unsw_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0194,
+      "mcc": -0.8972,
+      "f1": 0.0389
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "unsw_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.0489,
+      "mcc": 0.0138,
+      "f1": 0.0206
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "unsw_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.071,
+      "mcc": -0.3063,
+      "f1": 0.052
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "unsw_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0518,
+      "mcc": -0.7843,
+      "f1": 0.0312
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "unsw_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.0611,
+      "mcc": -0.2653,
+      "f1": 0.0082
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "unsw_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0866,
+      "mcc": -0.31,
+      "f1": 0.3975
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "unsw_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.0287,
+      "mcc": -0.2745,
+      "f1": 0.0014
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "unsw_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.0467,
+      "mcc": -0.3581,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "unsw_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.0639,
+      "mcc": -0.3196,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "unsw_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0277,
+      "mcc": -0.3659,
+      "f1": 0.0019
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.0281,
+      "mcc": -0.93,
+      "f1": 0.0001
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.0282,
+      "mcc": -0.93,
+      "f1": 0.0001
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.0284,
+      "mcc": -0.93,
+      "f1": 0.0001
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0284,
+      "mcc": -0.93,
+      "f1": 0.0001
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0286,
+      "mcc": -0.9299,
+      "f1": 0.0001
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.0183,
+      "mcc": -0.9287,
+      "f1": 0.0012
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0286,
+      "mcc": -0.9259,
+      "f1": 0.0038
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "autoencoder",
+      "roc_auc": 0.0251,
+      "mcc": -0.9099,
+      "f1": 0.0209
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "ft_transformer",
+      "roc_auc": 0.0278,
+      "mcc": -0.9149,
+      "f1": 0.0136
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "isolation_forest",
+      "roc_auc": 0.1097,
+      "mcc": -0.073,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "ton_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "autoencoder",
+      "roc_auc": 0.1962,
+      "mcc": -0.6084,
+      "f1": 0.0982
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.1445,
+      "mcc": 0.0117,
+      "f1": 0.0005
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap1",
+      "schema": "11_si",
+      "model": "catboost",
+      "roc_auc": 0.0303,
+      "mcc": -0.003,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap1",
+      "schema": "11_si",
+      "model": "svm",
+      "roc_auc": 0.034,
+      "mcc": -0.0018,
+      "f1": 0.0012
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap1",
+      "schema": "11_si",
+      "model": "isolation_forest",
+      "roc_auc": 0.0198,
+      "mcc": -0.9276,
+      "f1": 0.0128
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap1",
+      "schema": "11_si",
+      "model": "mlp",
+      "roc_auc": 0.037,
+      "mcc": 0.0014,
+      "f1": 0.0017
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap3",
+      "schema": "11_si",
+      "model": "svm",
+      "roc_auc": 0.1353,
+      "mcc": -0.0252,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap3",
+      "schema": "11_si",
+      "model": "isolation_forest",
+      "roc_auc": 0.0768,
+      "mcc": -0.457,
+      "f1": 0.0021
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap3",
+      "schema": "11_si",
+      "model": "mlp",
+      "roc_auc": 0.0013,
+      "mcc": -0.0262,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap34_dos",
+      "schema": "11_si",
+      "model": "svm",
+      "roc_auc": 0.013,
+      "mcc": -0.1051,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap34_dos",
+      "schema": "11_si",
+      "model": "isolation_forest",
+      "roc_auc": 0.1218,
+      "mcc": -0.4575,
+      "f1": 0.0082
+    },
+    {
+      "source": "v9_external_iot23_validation.json",
+      "cohort": "hikari21_to_iot23_cap34_dos",
+      "schema": "11_si",
+      "model": "mlp",
+      "roc_auc": 0.0084,
+      "mcc": -0.1051,
+      "f1": 0.0
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.0377,
+      "mcc": 0.0782,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.0362,
+      "mcc": -0.9224,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.0372,
+      "mcc": 0.0787,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0331,
+      "mcc": 0.0781,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0521,
+      "mcc": -0.9037,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0532,
+      "mcc": -0.8929,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.0242,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.0248,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.0302,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0196,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0192,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.021,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.0829,
+      "mcc": 0.0398,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.053,
+      "mcc": 0.0709,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0581,
+      "mcc": 0.07,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0501,
+      "mcc": -0.8918,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0827,
+      "mcc": -0.1149,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0198,
+      "mcc": -0.8966,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0741,
+      "mcc": -0.3067,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "ton_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.0367,
+      "mcc": -0.0272,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "ton_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.031,
+      "mcc": -0.0275,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "ton_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.0282,
+      "mcc": -0.93,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "ton_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.0282,
+      "mcc": -0.93,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "ton_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.0284,
+      "mcc": -0.9301,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "ton_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0283,
+      "mcc": -0.93,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "ton_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0284,
+      "mcc": -0.93,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "ton_ip_src_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0288,
+      "mcc": -0.9269,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "hikari21_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.0417,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "hikari21_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.0639,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "hikari21_to_iot23_cap1",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0563,
+      "mcc": 0.0098,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.1822,
+      "mcc": 0.0152,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.065,
+      "mcc": -0.6092,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0801,
+      "mcc": -0.676,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.099,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.039,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0249,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "cic17_payload_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0736,
+      "mcc": 0.0,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.0212,
+      "mcc": -0.0705,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.0698,
+      "mcc": -0.0588,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.0294,
+      "mcc": -0.0547,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0158,
+      "mcc": -0.0725,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:payload_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0988,
+      "mcc": 0.2482,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "svm",
+      "roc_auc": 0.0518,
+      "mcc": -0.7843,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap3",
+      "schema": "5_core",
+      "model": "mlp",
+      "roc_auc": 0.0653,
+      "mcc": -0.3268,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "random_forest",
+      "roc_auc": 0.0264,
+      "mcc": -0.2702,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "xgboost",
+      "roc_auc": 0.046,
+      "mcc": -0.3683,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "lightgbm",
+      "roc_auc": 0.0562,
+      "mcc": -0.3512,
+      "f1": null
+    },
+    {
+      "source": "v9_byte_definition_ablation.json:ip_bytes",
+      "cohort": "unsw_ip_src_to_iot23_cap34_dos",
+      "schema": "5_core",
+      "model": "catboost",
+      "roc_auc": 0.0269,
+      "mcc": -0.3675,
+      "f1": null
+    },
+    {
+      "source": "unit_cleaning_dedup.json:raw_vs_cleaned_cic",
+      "cohort": "unsw_to_clean_cic_5core",
+      "schema": "-",
+      "model": "random_forest",
+      "roc_auc": 0.1217,
+      "mcc": -0.3015,
+      "f1": 0.0
+    },
+    {
+      "source": "unit_cleaning_dedup.json:raw_vs_cleaned_cic",
+      "cohort": "unsw_to_clean_cic_5core",
+      "schema": "-",
+      "model": "lightgbm",
+      "roc_auc": 0.1868,
+      "mcc": -0.3123,
+      "f1": 0.0
+    },
+    {
+      "source": "unit_cleaning_dedup.json:raw_vs_cleaned_cic",
+      "cohort": "unsw_to_clean_cic_5core",
+      "schema": "-",
+      "model": "catboost",
+      "roc_auc": 0.1968,
+      "mcc": -0.3333,
+      "f1": 0.0
+    },
+    {
+      "source": "unit_cleaning_dedup.json:raw_vs_cleaned_cic",
+      "cohort": "unsw_to_raw_cic_5core",
+      "schema": "-",
+      "model": "random_forest",
+      "roc_auc": 0.156,
+      "mcc": -0.3122,
+      "f1": 0.0
+    },
+    {
+      "source": "unit_cleaning_dedup.json:unit_ablation",
+      "cohort": "unsw_to_cic_si_11",
+      "schema": "-",
+      "model": "random_forest",
+      "roc_auc": 0.1352,
+      "mcc": -0.3014,
+      "f1": 0.0
+    },
+    {
+      "source": "unit_cleaning_dedup.json:unit_ablation",
+      "cohort": "unsw_to_cic_uncorrected_11",
+      "schema": "-",
+      "model": "random_forest",
+      "roc_auc": 0.1424,
+      "mcc": -0.2667,
+      "f1": 0.0003
+    }
+  ],
+  "iot23_cap1_payload_diagnosis": {
+    "n_matched_flows": 608524,
+    "by_proto": {
+      "UDP": {
+        "n_flows": 402377,
+        "payload_exact_match_pct": 0.48,
+        "z_payload_zero_pct": 99.51,
+        "pcap_payload_zero_pct": 0.0,
+        "ip_exact_match_pct": 99.88,
+        "pkts_exact_match_pct": 99.88,
+        "top_payload_diffs_zeek_minus_pcap": {
+          "-12.0": 399640,
+          "0.0": 1945,
+          "-144.0": 479,
+          "-48.0": 290,
+          "-3552.0": 2
+        },
+        "top_ip_diffs_zeek_minus_pcap": {
+          "0.0": 401875,
+          "-152.0": 479,
+          "-3496.0": 2,
+          "-228.0": 1,
+          "-8132.0": 1
+        }
+      },
+      "TCP": {
+        "n_flows": 206147,
+        "payload_exact_match_pct": 99.68,
+        "z_payload_zero_pct": 95.79,
+        "pcap_payload_zero_pct": 95.74,
+        "ip_exact_match_pct": 8.38,
+        "pkts_exact_match_pct": 8.38,
+        "top_payload_diffs_zeek_minus_pcap": {
+          "0.0": 205488,
+          "-36.0": 154,
+          "-1.0": 119,
+          "-18.0": 27,
+          "-135.0": 26
+        },
+        "top_ip_diffs_zeek_minus_pcap": {
+          "-120.0": 187965,
+          "0.0": 17284,
+          "-60.0": 362,
+          "-40.0": 183,
+          "-100.0": 71
+        }
+      }
+    },
+    "root_cause_summary": "UDP (66.1%): 399,640 1-pkt benign 12B-payload UDP flows have z_payload_bytes=0 in Zeek (99.51% zero) while PCAP extracts 12B payload (dp=-12.0) and matches IP bytes 99.88%. TCP (33.9%): payload matches Zeek 99.68%, while 187,965 flows (91.2%) have di=-120.0 (2 extra 60B TCP SYN retransmits seen in PCAP but omitted by Zeek)."
+  },
+  "feature_definition_diagnoses": {
+    "unsw_iat_bug": {
+      "median_iat_over_dur_per_pkt": 2.142,
+      "p25": 2.045,
+      "p75": 2.224,
+      "frac_gt_1_8": 0.9385,
+      "frac_lt_0_6": 0.0131,
+      "cause": "src/features.py:map_unsw_df averages per-direction (sinpkt + dinpkt) / 2 instead of bidirectional dur / (spkts + dpkts - 1)."
+    },
+    "cic18_dos_zero_bytes": {
+      "Benign": {
+        "n": 60000,
+        "median_pkts": 8.0,
+        "median_bytes": 1286.0,
+        "median_dur_s": 4.3016,
+        "pct_zero_bytes": 0.97
+      },
+      "DoS attacks-Hulk": {
+        "n": 30640,
+        "median_pkts": 2.0,
+        "median_bytes": 0.0,
+        "median_dur_s": 0.0132,
+        "pct_zero_bytes": 94.47
+      },
+      "DoS attacks-SlowHTTPTest": {
+        "n": 9360,
+        "median_pkts": 2.0,
+        "median_bytes": 0.0,
+        "median_dur_s": 0.0,
+        "pct_zero_bytes": 100.0
+      }
+    },
+    "cic17_dos_medians": {
+      "BENIGN": {
+        "n": 5000,
+        "median_pkts": 4.0,
+        "median_bytes": 306.0,
+        "median_dur_s": 0.0617
+      },
+      "DoS GoldenEye": {
+        "n": 239,
+        "median_pkts": 14.0,
+        "median_bytes": 11990.0,
+        "median_dur_s": 11.807
+      },
+      "DoS Hulk": {
+        "n": 4588,
+        "median_pkts": 14.0,
+        "median_bytes": 11948.0,
+        "median_dur_s": 0.163
+      },
+      "DoS Slowhttptest": {
+        "n": 51,
+        "median_pkts": 7.0,
+        "median_bytes": 536.0,
+        "median_dur_s": 108.8187
+      },
+      "DoS Slowloris": {
+        "n": 122,
+        "median_pkts": 16.0,
+        "median_bytes": 2318.0,
+        "median_dur_s": 102.6822
+      }
+    }
+  },
+  "headline_reproduction": [
+    {
+      "cohort": "time_wise",
+      "schema": "5_core",
+      "model": "xgboost",
+      "n_seeds": 10,
+      "reproduced_mcc": 0.9756,
+      "saved_mcc": 0.9756,
+      "delta_mcc": 0.0,
+      "reproduced_roc_auc": 0.9982,
+      "saved_roc_auc": 0.9982,
+      "delta_roc_auc": -0.0,
+      "reproduced_fpr": 0.0043,
+      "saved_fpr": 0.0043,
+      "delta_fpr": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "time_wise",
+      "schema": "5_core",
+      "model": "svm",
+      "n_seeds": 1,
+      "reproduced_mcc": 0.9781,
+      "saved_mcc": 0.9781,
+      "delta_mcc": 0.0,
+      "reproduced_roc_auc": 0.9977,
+      "saved_roc_auc": 0.9977,
+      "delta_roc_auc": 0.0,
+      "reproduced_fpr": 0.0153,
+      "saved_fpr": 0.0153,
+      "delta_fpr": -0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "unsw_to_cic",
+      "schema": "5_core",
+      "model": "xgboost",
+      "n_seeds": 10,
+      "reproduced_mcc": -0.3259,
+      "saved_mcc": -0.3259,
+      "delta_mcc": -0.0,
+      "reproduced_roc_auc": 0.3241,
+      "saved_roc_auc": 0.3241,
+      "delta_roc_auc": -0.0,
+      "reproduced_fpr": 0.2507,
+      "saved_fpr": 0.2507,
+      "delta_fpr": -0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "unsw_to_cic",
+      "schema": "5_core",
+      "model": "svm",
+      "n_seeds": 1,
+      "reproduced_mcc": 0.4733,
+      "saved_mcc": 0.4733,
+      "delta_mcc": -0.0,
+      "reproduced_roc_auc": 0.9968,
+      "saved_roc_auc": 0.9968,
+      "delta_roc_auc": -0.0,
+      "reproduced_fpr": 0.5507,
+      "saved_fpr": 0.5507,
+      "delta_fpr": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "unsw_to_cic",
+      "schema": "11_si",
+      "model": "svm",
+      "n_seeds": 1,
+      "reproduced_mcc": -0.1085,
+      "saved_mcc": -0.1085,
+      "delta_mcc": 0.0,
+      "reproduced_roc_auc": 0.4731,
+      "saved_roc_auc": 0.4731,
+      "delta_roc_auc": 0.0,
+      "reproduced_fpr": 0.0328,
+      "saved_fpr": 0.0328,
+      "delta_fpr": -0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "hikari_21_to_22_longitudinal",
+      "schema": "11_si",
+      "model": "svm",
+      "n_seeds": 1,
+      "reproduced_mcc": 0.7836,
+      "saved_mcc": 0.7836,
+      "delta_mcc": -0.0,
+      "reproduced_roc_auc": 0.9855,
+      "saved_roc_auc": 0.9855,
+      "delta_roc_auc": 0.0,
+      "reproduced_fpr": 0.0011,
+      "saved_fpr": 0.0011,
+      "delta_fpr": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "hikari_21_to_22_longitudinal",
+      "schema": "5_core",
+      "model": "xgboost",
+      "n_seeds": 10,
+      "reproduced_mcc": 0.557,
+      "saved_mcc": 0.557,
+      "delta_mcc": -0.0,
+      "reproduced_roc_auc": 0.8463,
+      "saved_roc_auc": 0.8463,
+      "delta_roc_auc": -0.0,
+      "reproduced_fpr": 0.0081,
+      "saved_fpr": 0.0081,
+      "delta_fpr": -0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "host_wise_balanced",
+      "schema": "5_core",
+      "model": "random_forest",
+      "n_seeds": 10,
+      "reproduced_mcc": 0.6186,
+      "saved_mcc": 0.6186,
+      "delta_mcc": -0.0,
+      "reproduced_roc_auc": 0.9001,
+      "saved_roc_auc": 0.9001,
+      "delta_roc_auc": 0.0,
+      "reproduced_fpr": 0.2752,
+      "saved_fpr": 0.2752,
+      "delta_fpr": 0.0,
+      "exact_match": true
+    }
+  ],
+  "runtime_s": 40.4
+}
