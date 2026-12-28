@@ -29,12 +29,49 @@ experiments/v12_run_all.py runtime: 2338.4s (~39m01s), exit code: 0
   - Exp 4: 660 rows (paired 5-core vs 17 widened features, identical splits & seeds)
   - Exp 5: k in {5,10,20,50,100}, 2,160 disjoint cells per k, 20 draws per cell, mixed-class & zero-attack regimes
 
-=== Clean-Clone Verification Test (/tmp/pt_clean_clone_check) ===
-bash -n reproduce_all_tables.sh: PASS
-clean-clone imports: PASS
--rw-rw-r-- 1 spidey spidey 300 Dec 28 19:14 requirements-tools.txt
--rw-rw-r-- 1 spidey spidey 295 Dec 28 19:14 requirements.txt
-Clean clone note: verified clean local git clone + bash syntax + module imports; full 39-min rerun was NOT duplicated after the just-completed 2338.4s run on identical code.
+=== Full End-to-End Clean-Clone Reproduction (/tmp/phantom_trace_clean_clone) ===
+Cloned commit: 4ee2486be240424251799b512a76f91c2de56262 (branch v11-fixes-and-real-tools, --depth 1, zero symlinks; 25/25 tracked Parquets present)
+Command: PYTHON_BIN=/home/spidey/PROJECTS/Phantom-Trace/venv/bin/python ./reproduce_all_tables.sh
+Environment note: fresh git clone of the repository; PYTHON_BIN pointed to the host's existing pinned venv (Python 3.14.4, same package versions listed above; pip install was not re-run).
+Start (UTC): 2026-12-28T14:17:43Z
+End (UTC):   2026-12-28T14:53:49Z
+Script elapsed: 2165s (~36m05s; internal v12_run_all.py: 2163.5s), exit code: 0
+Total task duration (incl. git clone & checks): 36m41s
+
+Clean-clone vs committed comparison (results/v12_revision/):
+  - SHA-256 BIT-FOR-BIT EXACT MATCH (11/13 files):
+      exp1_session_split_summary.csv     EXACT_MATCH
+      exp1_cross_source_pairs.csv        EXACT_MATCH
+      exp2_sources_inventory.csv         EXACT_MATCH
+      exp3_feature_shift_mechanism.csv   EXACT_MATCH
+      exp4_widened_features_spec.md      EXACT_MATCH
+      exp4_5core_vs_widened_mcc.csv      EXACT_MATCH
+      exp5_kflow_sweep.csv               EXACT_MATCH
+      exp5_zero_attack_regime.csv        EXACT_MATCH
+      fig_exp1_mcc_summary.png           EXACT_MATCH
+      fig_exp3_mechanism.png             EXACT_MATCH
+      fig_exp5_kflow_curves.png          EXACT_MATCH
+  - Numeric diff (2/13 CSVs — ONLY random_forest roc_mean; all other metrics EXACT):
+      exp2_5source_transfer_matrix.csv   shape=(2100,14), str_cols_exact=True
+        mcc_mean: EXACT | mcc_std: EXACT | fpr_mean: EXACT | f1_mean: EXACT | cat_fail: EXACT
+        roc_mean: 41/2100 rows differ (41/41 random_forest; 38 all_rows, 3 dedup),
+                  median |diff|=3.464e-08, p95=5.866e-06, max=1.659e-03
+                  (max row 1226: all_rows lab1_ctu_iot23 cicflowmeter_0_5_0 -> nfstream_6_6_0_ip,
+                   orig=0.650808 vs clean_clone=0.649149, diff=-1.658941e-03)
+      exp1_within_source_by_source.csv   shape=(36,9), str_cols_exact=True
+        n: EXACT | mcc_mean: EXACT | fpr_mean: EXACT | cat_fail: EXACT
+        roc_mean: 1/36 row differs (all_rows lab1_ctu_iot23 within_source_cross_tool random_forest:
+                  orig=0.369727 vs clean_clone=0.369686, diff=-4.132687e-05)
+  - Verified root cause: src/models.py:160 fits RandomForestClassifier(n_estimators=100,
+    class_weight="balanced", random_state=seed, n_jobs=-1). Multi-threaded float64 tree-sum
+    reduction order introduces ULP-level jitter in predict_proba, verified on row 1226
+    (5 repeats: n_jobs=1 -> 1 unique value 0.64914967, spread=0.000000e+00;
+     n_jobs=-1 -> 5 unique values, spread=9.496413e-07), breaking exact probability ties in
+    roc_auc_score across massive duplicate clusters in all_rows (on row 1226, 14,148-14,200
+    attack flows share the single top probability bin with 1-10 benign flows; seed=2024
+    alone has full_tie_swing=0.016648).
+  - Committed CSVs and src/models.py were kept unmodified so the frozen code and saved
+    artifacts remain strictly consistent.
 
 === Output File Checksums (SHA-256) ===
 64c00909a9fe609a4f48a1592a78371d4db0da3280bd846b6d10ada4c48ca842  results/v12_revision/exp1_cross_source_pairs.csv
