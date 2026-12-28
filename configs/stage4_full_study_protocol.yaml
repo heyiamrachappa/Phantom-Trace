@@ -1,0 +1,77 @@
+# Frozen Protocol — Stage 4 Full Multi-Extractor, Single-Variable Ablation & Control Study
+# Committed BEFORE executing experiments/stage4_full_study.py
+
+protocol_version: "stage4-full-v1.0-frozen"
+date_frozen: "2026-12-28"
+branch: "stage1-audit-and-errors"
+
+labs_and_testbeds:
+  lab1_ctu_iot23: "CTU Prague Stratosphere Lab (IoT-23 Capture-1-1 & Capture-3-1 real PCAPs)"
+  lab2_farmflow: "Polytechnic of Leiria (Farm-Flow 08_2022 + 09_2022 Normal & Port_Scanning real PCAPs)"
+  lab3_synth_unseen: "Controlled 9-PCAP synthetic testbed (HELD OUT UNSEEN; evaluated once at end). Note: 2 independent real labs + 1 controlled synthetic testbed."
+
+extractors_3:
+  ext_a_zeek_ip:
+    byte_mode: "ip"
+    iat_mode: "dur_over_pkts"
+    idle_timeout_s: 30.0
+    active_timeout_s: 120.0
+    fin_split: false
+    dedup_syn_retransmit: true
+    direction_mode: "bidir"
+    dedup_flows: false
+  ext_b_cic_payload:
+    byte_mode: "payload"
+    iat_mode: "exact"
+    idle_timeout_s: 120.0
+    active_timeout_s: 120.0
+    fin_split: true
+    dedup_syn_retransmit: false
+    direction_mode: "bidir"
+    dedup_flows: false
+  ext_c_netflow_frame:
+    byte_mode: "frame"
+    iat_mode: "dur_over_pkts"
+    idle_timeout_s: 60.0
+    active_timeout_s: 120.0
+    fin_split: false
+    dedup_syn_retransmit: false
+    direction_mode: "bidir"
+    dedup_flows: false
+
+single_variable_ablations_from_ext_a:
+  - "byte_mode: ip -> payload, frame"
+  - "idle_timeout_s: 30 -> 60, 120"
+  - "direction_mode: bidir -> unidir"
+  - "dedup_flows: false -> true"
+  - "fin_split: false -> true"
+  - "iat_mode: dur_over_pkts -> exact"
+  - "dedup_syn_retransmit: true -> false"
+
+models_primary:
+  - random_forest
+  - xgboost
+  - logistic_regression
+
+controls:
+  - "within_lab_same_extractor"
+  - "shuffled_train_labels"
+  - "majority_dummy"
+  - "single_feature_flow_bytes_threshold"
+
+small_labeled_target_sample_audit:
+  k_values: [10, 25, 50, 100]
+  n_draws: 20
+  comparison: "AUROC for detecting unsafe transfer (MCC < 0.20) vs unlabeled MMD, KS, r_w1, and PSRI_PF"
+
+low_prevalence_alerts:
+  prevalences: [0.001, 0.01, 0.05, 0.10]
+  metrics: ["alerts_per_10k", "fpr", "precision", "mcc"]
+
+resampling:
+  unit: "transfer cell (capture/lab pair level, NOT flow level)"
+  n_boot: 2000
+  seed: 42
+
+seeds: [42, 7, 13, 99, 2024]
+target_labels_used_for_tuning: false

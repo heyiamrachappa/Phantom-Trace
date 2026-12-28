@@ -1,0 +1,729 @@
+{
+  "protocol_ref": "configs/stage3_pilot_protocol.yaml",
+  "seeds": [
+    42,
+    7,
+    13,
+    99,
+    2024
+  ],
+  "models": [
+    "random_forest",
+    "xgboost"
+  ],
+  "dataset_stats": {
+    "lab1_iot23__ext_a_zeek_ip": {
+      "total_flows": 279139,
+      "pos_rate": 0.5016,
+      "n_train": 10000,
+      "n_val": 2000,
+      "n_test": 20000,
+      "dup_pct_5core": 96.12
+    },
+    "lab1_iot23__ext_b_cic_payload": {
+      "total_flows": 285326,
+      "pos_rate": 0.5169,
+      "n_train": 10000,
+      "n_val": 2000,
+      "n_test": 20000,
+      "dup_pct_5core": 88.03
+    },
+    "lab2_farmflow__ext_a_zeek_ip": {
+      "total_flows": 158877,
+      "pos_rate": 0.9683,
+      "n_train": 10000,
+      "n_val": 2000,
+      "n_test": 20000,
+      "dup_pct_5core": 95.14
+    },
+    "lab2_farmflow__ext_b_cic_payload": {
+      "total_flows": 160579,
+      "pos_rate": 0.9626,
+      "n_train": 10000,
+      "n_val": 2000,
+      "n_test": 20000,
+      "dup_pct_5core": 95.55
+    }
+  },
+  "regime_averages": {
+    "within_lab_same_ext": {
+      "n_cells": 8,
+      "mean_mcc": 0.8513,
+      "mean_roc_auc": 0.9542
+    },
+    "same_lab_cross_ext": {
+      "n_cells": 8,
+      "mean_mcc": 0.2432,
+      "mean_roc_auc": 0.7301
+    },
+    "cross_lab_same_ext": {
+      "n_cells": 8,
+      "mean_mcc": -0.1455,
+      "mean_roc_auc": 0.3677
+    },
+    "cross_lab_cross_ext": {
+      "n_cells": 8,
+      "mean_mcc": -0.2074,
+      "mean_roc_auc": 0.1476
+    }
+  },
+  "combinations": {
+    "lab1_iot23:ext_a_zeek_ip -> lab1_iot23:ext_a_zeek_ip": {
+      "regime": "within_lab_same_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": 0.951,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.9808,
+            "std": 0.0003
+          },
+          "fpr": {
+            "mean": 0.0421,
+            "std": 0.0
+          },
+          "f1": {
+            "mean": 0.9756,
+            "std": 0.0
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": 0.9515,
+            "std": 0.0002
+          },
+          "roc_auc": {
+            "mean": 0.9827,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.0427,
+            "std": 0.0003
+          },
+          "f1": {
+            "mean": 0.9759,
+            "std": 0.0001
+          }
+        }
+      }
+    },
+    "lab1_iot23:ext_a_zeek_ip -> lab1_iot23:ext_b_cic_payload": {
+      "regime": "same_lab_cross_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": -0.0163,
+            "std": 0.0198
+          },
+          "roc_auc": {
+            "mean": 0.9123,
+            "std": 0.0034
+          },
+          "fpr": {
+            "mean": 0.007,
+            "std": 0.0021
+          },
+          "f1": {
+            "mean": 0.0087,
+            "std": 0.0025
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": -0.0543,
+            "std": 0.0108
+          },
+          "roc_auc": {
+            "mean": 0.9224,
+            "std": 0.0075
+          },
+          "fpr": {
+            "mean": 0.008,
+            "std": 0.002
+          },
+          "f1": {
+            "mean": 0.0015,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "lab1_iot23:ext_a_zeek_ip -> lab2_farmflow:ext_a_zeek_ip": {
+      "regime": "cross_lab_same_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": -0.7434,
+            "std": 0.0012
+          },
+          "roc_auc": {
+            "mean": 0.1748,
+            "std": 0.0009
+          },
+          "fpr": {
+            "mean": 0.8158,
+            "std": 0.0008
+          },
+          "f1": {
+            "mean": 0.0231,
+            "std": 0.0002
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": -0.521,
+            "std": 0.0002
+          },
+          "roc_auc": {
+            "mean": 0.2048,
+            "std": 0.0246
+          },
+          "fpr": {
+            "mean": 0.7609,
+            "std": 0.0
+          },
+          "f1": {
+            "mean": 0.0759,
+            "std": 0.0001
+          }
+        }
+      }
+    },
+    "lab1_iot23:ext_a_zeek_ip -> lab2_farmflow:ext_b_cic_payload": {
+      "regime": "cross_lab_cross_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": -0.2189,
+            "std": 0.1616
+          },
+          "roc_auc": {
+            "mean": 0.1456,
+            "std": 0.0013
+          },
+          "fpr": {
+            "mean": 0.1031,
+            "std": 0.1176
+          },
+          "f1": {
+            "mean": 0.0028,
+            "std": 0.0019
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": -0.049,
+            "std": 0.0026
+          },
+          "roc_auc": {
+            "mean": 0.1416,
+            "std": 0.0008
+          },
+          "fpr": {
+            "mean": 0.0094,
+            "std": 0.0
+          },
+          "f1": {
+            "mean": 0.0016,
+            "std": 0.0002
+          }
+        }
+      }
+    },
+    "lab1_iot23:ext_b_cic_payload -> lab1_iot23:ext_a_zeek_ip": {
+      "regime": "same_lab_cross_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": 0.1081,
+            "std": 0.0017
+          },
+          "roc_auc": {
+            "mean": 0.4983,
+            "std": 0.0006
+          },
+          "fpr": {
+            "mean": 0.0003,
+            "std": 0.0
+          },
+          "f1": {
+            "mean": 0.0468,
+            "std": 0.0012
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": 0.1042,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.0847,
+            "std": 0.0064
+          },
+          "fpr": {
+            "mean": 0.0003,
+            "std": 0.0
+          },
+          "f1": {
+            "mean": 0.0437,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "lab1_iot23:ext_b_cic_payload -> lab1_iot23:ext_b_cic_payload": {
+      "regime": "within_lab_same_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": 0.9349,
+            "std": 0.0011
+          },
+          "roc_auc": {
+            "mean": 0.9852,
+            "std": 0.0002
+          },
+          "fpr": {
+            "mean": 0.0472,
+            "std": 0.0002
+          },
+          "f1": {
+            "mean": 0.9687,
+            "std": 0.0005
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": 0.9488,
+            "std": 0.0005
+          },
+          "roc_auc": {
+            "mean": 0.9913,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.048,
+            "std": 0.0003
+          },
+          "f1": {
+            "mean": 0.9753,
+            "std": 0.0003
+          }
+        }
+      }
+    },
+    "lab1_iot23:ext_b_cic_payload -> lab2_farmflow:ext_a_zeek_ip": {
+      "regime": "cross_lab_cross_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": -0.7117,
+            "std": 0.0014
+          },
+          "roc_auc": {
+            "mean": 0.0205,
+            "std": 0.0024
+          },
+          "fpr": {
+            "mean": 0.7596,
+            "std": 0.0042
+          },
+          "f1": {
+            "mean": 0.0224,
+            "std": 0.0003
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": -0.4471,
+            "std": 0.112
+          },
+          "roc_auc": {
+            "mean": 0.1634,
+            "std": 0.0426
+          },
+          "fpr": {
+            "mean": 0.6938,
+            "std": 0.0266
+          },
+          "f1": {
+            "mean": 0.1037,
+            "std": 0.0415
+          }
+        }
+      }
+    },
+    "lab1_iot23:ext_b_cic_payload -> lab2_farmflow:ext_b_cic_payload": {
+      "regime": "cross_lab_same_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": 0.0309,
+            "std": 0.0022
+          },
+          "roc_auc": {
+            "mean": 0.7796,
+            "std": 0.0238
+          },
+          "fpr": {
+            "mean": 0.935,
+            "std": 0.0022
+          },
+          "f1": {
+            "mean": 0.9647,
+            "std": 0.0
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": 0.0325,
+            "std": 0.0001
+          },
+          "roc_auc": {
+            "mean": 0.2687,
+            "std": 0.0239
+          },
+          "fpr": {
+            "mean": 0.9339,
+            "std": 0.0
+          },
+          "f1": {
+            "mean": 0.9649,
+            "std": 0.0001
+          }
+        }
+      }
+    },
+    "lab2_farmflow:ext_a_zeek_ip -> lab1_iot23:ext_a_zeek_ip": {
+      "regime": "cross_lab_same_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": 0.0638,
+            "std": 0.0032
+          },
+          "roc_auc": {
+            "mean": 0.5024,
+            "std": 0.0005
+          },
+          "fpr": {
+            "mean": 0.9863,
+            "std": 0.0003
+          },
+          "f1": {
+            "mean": 0.668,
+            "std": 0.0002
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": 0.0661,
+            "std": 0.0059
+          },
+          "roc_auc": {
+            "mean": 0.9402,
+            "std": 0.0014
+          },
+          "fpr": {
+            "mean": 0.9825,
+            "std": 0.0001
+          },
+          "f1": {
+            "mean": 0.6681,
+            "std": 0.0004
+          }
+        }
+      }
+    },
+    "lab2_farmflow:ext_a_zeek_ip -> lab1_iot23:ext_b_cic_payload": {
+      "regime": "cross_lab_cross_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": -0.0397,
+            "std": 0.0042
+          },
+          "roc_auc": {
+            "mean": 0.0745,
+            "std": 0.0041
+          },
+          "fpr": {
+            "mean": 0.9992,
+            "std": 0.0003
+          },
+          "f1": {
+            "mean": 0.6775,
+            "std": 0.0002
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": -0.0499,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.071,
+            "std": 0.0035
+          },
+          "fpr": {
+            "mean": 0.9986,
+            "std": 0.0
+          },
+          "f1": {
+            "mean": 0.6761,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "lab2_farmflow:ext_a_zeek_ip -> lab2_farmflow:ext_a_zeek_ip": {
+      "regime": "within_lab_same_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": 0.8161,
+            "std": 0.0018
+          },
+          "roc_auc": {
+            "mean": 0.9951,
+            "std": 0.0
+          },
+          "fpr": {
+            "mean": 0.1658,
+            "std": 0.0033
+          },
+          "f1": {
+            "mean": 0.994,
+            "std": 0.0001
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": 0.8273,
+            "std": 0.0023
+          },
+          "roc_auc": {
+            "mean": 0.9966,
+            "std": 0.0001
+          },
+          "fpr": {
+            "mean": 0.1314,
+            "std": 0.0046
+          },
+          "f1": {
+            "mean": 0.9942,
+            "std": 0.0001
+          }
+        }
+      }
+    },
+    "lab2_farmflow:ext_a_zeek_ip -> lab2_farmflow:ext_b_cic_payload": {
+      "regime": "same_lab_cross_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": 0.3824,
+            "std": 0.0422
+          },
+          "roc_auc": {
+            "mean": 0.8637,
+            "std": 0.0001
+          },
+          "fpr": {
+            "mean": 0.7922,
+            "std": 0.0421
+          },
+          "f1": {
+            "mean": 0.9837,
+            "std": 0.0005
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": 0.6928,
+            "std": 0.0087
+          },
+          "roc_auc": {
+            "mean": 0.8635,
+            "std": 0.0006
+          },
+          "fpr": {
+            "mean": 0.332,
+            "std": 0.0202
+          },
+          "f1": {
+            "mean": 0.9891,
+            "std": 0.0002
+          }
+        }
+      }
+    },
+    "lab2_farmflow:ext_b_cic_payload -> lab1_iot23:ext_a_zeek_ip": {
+      "regime": "cross_lab_cross_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": -0.071,
+            "std": 0.0017
+          },
+          "roc_auc": {
+            "mean": 0.5016,
+            "std": 0.0008
+          },
+          "fpr": {
+            "mean": 0.9993,
+            "std": 0.0
+          },
+          "f1": {
+            "mean": 0.6608,
+            "std": 0.0002
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": -0.0721,
+            "std": 0.0013
+          },
+          "roc_auc": {
+            "mean": 0.0628,
+            "std": 0.0016
+          },
+          "fpr": {
+            "mean": 0.9993,
+            "std": 0.0
+          },
+          "f1": {
+            "mean": 0.6606,
+            "std": 0.0002
+          }
+        }
+      }
+    },
+    "lab2_farmflow:ext_b_cic_payload -> lab1_iot23:ext_b_cic_payload": {
+      "regime": "cross_lab_same_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": -0.044,
+            "std": 0.001
+          },
+          "roc_auc": {
+            "mean": 0.0305,
+            "std": 0.0059
+          },
+          "fpr": {
+            "mean": 0.997,
+            "std": 0.0001
+          },
+          "f1": {
+            "mean": 0.6757,
+            "std": 0.0001
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": -0.0489,
+            "std": 0.0103
+          },
+          "roc_auc": {
+            "mean": 0.0407,
+            "std": 0.0023
+          },
+          "fpr": {
+            "mean": 0.9932,
+            "std": 0.0056
+          },
+          "f1": {
+            "mean": 0.6735,
+            "std": 0.0025
+          }
+        }
+      }
+    },
+    "lab2_farmflow:ext_b_cic_payload -> lab2_farmflow:ext_a_zeek_ip": {
+      "regime": "same_lab_cross_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": -0.0559,
+            "std": 0.0107
+          },
+          "roc_auc": {
+            "mean": 0.7028,
+            "std": 0.0648
+          },
+          "fpr": {
+            "mean": 0.2196,
+            "std": 0.0204
+          },
+          "f1": {
+            "mean": 0.2074,
+            "std": 0.0004
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": 0.7848,
+            "std": 0.0062
+          },
+          "roc_auc": {
+            "mean": 0.9933,
+            "std": 0.0011
+          },
+          "fpr": {
+            "mean": 0.1938,
+            "std": 0.0143
+          },
+          "f1": {
+            "mean": 0.9929,
+            "std": 0.0001
+          }
+        }
+      }
+    },
+    "lab2_farmflow:ext_b_cic_payload -> lab2_farmflow:ext_b_cic_payload": {
+      "regime": "within_lab_same_ext",
+      "models": {
+        "random_forest": {
+          "mcc": {
+            "mean": 0.6756,
+            "std": 0.0041
+          },
+          "roc_auc": {
+            "mean": 0.8332,
+            "std": 0.0023
+          },
+          "fpr": {
+            "mean": 0.4113,
+            "std": 0.0061
+          },
+          "f1": {
+            "mean": 0.9893,
+            "std": 0.0001
+          }
+        },
+        "xgboost": {
+          "mcc": {
+            "mean": 0.7051,
+            "std": 0.004
+          },
+          "roc_auc": {
+            "mean": 0.8689,
+            "std": 0.001
+          },
+          "fpr": {
+            "mean": 0.3636,
+            "std": 0.0073
+          },
+          "f1": {
+            "mean": 0.99,
+            "std": 0.0001
+          }
+        }
+      }
+    }
+  },
+  "runtime_s": 23.4
+}
