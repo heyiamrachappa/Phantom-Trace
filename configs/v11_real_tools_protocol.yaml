@@ -1,0 +1,55 @@
+# Frozen Protocol — V11 Real-Tool Multi-Extractor, Dedup, Disjoint Audit & 3rd Real Lab
+# Committed BEFORE executing v11 real-tool extraction or evaluation.
+
+protocol_version: "v11-real-tools-frozen"
+date_frozen: "2026-12-28"
+branch: "v11-fixes-and-real-tools"
+
+real_tools_pinned:
+  zeek:
+    image: "docker.io/zeek/zeek:7.0.5"
+    digest: "sha256:e91c03763aaa9f6ca5c9baaa1a868373c3e06422df8cd50977019c59b23905c3"
+    output: "conn.log (orig_ip_bytes+resp_ip_bytes, orig_pkts+resp_pkts, duration, dur/pkts IAT)"
+  nfstream:
+    version: "6.6.0"
+    env: "venv_tools"
+    output: "bidirectional_bytes (IP), bidirectional_packets, bidirectional_duration_ms/1000, bidirectional_mean_piat_ms/1000"
+  cicflowmeter:
+    version: "0.5.0"
+    env: "venv_tools"
+    output: "totlen_fwd+bwd (payload/raw), tot_fwd+bwd_pkts, flow_duration, flow_iat_mean"
+
+python_ablation_validation:
+  purpose: "Use src/pcap_extractors.py ONLY for single-setting ablations, validated via Spearman rho & exact/median error against real Zeek 7.0.5, NFStream 6.6.0, and CICFlowMeter 0.5.0."
+
+three_real_capture_labs:
+  lab1_ctu_iot23:
+    institution: "CTU Prague Stratosphere Lab (Czech Republic)"
+    captures: ["CTU-IoT-Malware-Capture-1-1", "CTU-IoT-Malware-Capture-3-1"]
+    attack_class: "PortScan (PartOfAHorizontalPortScan) vs Benign"
+  lab2_farmflow:
+    institution: "Polytechnic of Leiria (Portugal)"
+    captures: ["08_2022 Normal & Port_Scanning", "09_2022 Normal & Port_Scanning"]
+    attack_class: "Port_Scanning vs Normal"
+  lab3_kitsune_bgu:
+    institution: "Ben-Gurion University of the Negev (Israel, Mirsky et al., NDSS 2018)"
+    captures: ["OS_Scan_pcap.pcapng + OS_Scan_labels.csv"]
+    attack_class: "OS Scan (nmap Reconnaissance) vs Benign"
+
+synthetic_lab_removed: "data/synthetic/pcaps/ (lab3_synth_unseen) is REMOVED from all V11 claims."
+
+deduplication_policy:
+  rule: "Report every main result BOTH with full data AND with strict exact-5-core deduplication."
+  leakage_guarantee: "When deduplicating, deduplicate globally BEFORE splitting into train, val, labelled-audit, and test so ZERO identical 5-core feature tuples cross any split boundary."
+
+small_label_audit_policy:
+  split: "Capture-disjoint (or chronological time-disjoint when single capture) — labelled target sample D_label and evaluation set D_eval share ZERO captures, ZERO time windows, and ZERO duplicate 5-core feature tuples."
+  k_values: [10, 25, 50, 100]
+  n_draws: 20
+
+models:
+  - random_forest
+  - xgboost
+  - logistic_regression
+seeds: [42, 7, 13, 99, 2024]
+target_labels_used_for_tuning: false

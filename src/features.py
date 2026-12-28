@@ -142,10 +142,9 @@ def map_unsw_df(
     out["flow_size_mean"] = (out["flow_bytes"] / pkt_safe).fillna(0.0)
     out["flow_size_var"] = 0.0
 
-    sinpkt = _pick_col(sub, "sintpkt", "sinpkt", "Sintpkt").clip(lower=0.0)
-    dinpkt = _pick_col(sub, "dintpkt", "dinpkt", "Dintpkt").clip(lower=0.0)
-    iat_ms = (sinpkt + dinpkt) / 2.0
-    out["flow_interval_mean"] = (iat_ms / 1000.0) if unit_mode == "si" else iat_ms
+    total_pkts = out["flow_packet_count"]
+    iat_s = np.where(total_pkts >= 2, out["flow_duration"] / np.maximum(total_pkts - 1.0, 1.0), 0.0)
+    out["flow_interval_mean"] = iat_s if unit_mode == "si" else (iat_s * 1000.0)
     out["flow_interval_var"] = 0.0
 
     out["label"] = (sub["attack_cat"].str.lower() == attack_cat_target.lower()).astype(int)
